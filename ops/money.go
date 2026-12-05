@@ -70,7 +70,6 @@ func (a Dec) Div(n int64) Dec {
 	return Dec(q)
 }
 
-// toCents is a times b divided by d (a Dec's units), rounded to the cent half away from zero.
 func (a Dec) toCents(b Dec, d uint64) (Dec, error) {
 	c, err := a.mulDiv(b, d*(unit/100))
 	if err != nil {

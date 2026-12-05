@@ -6,7 +6,6 @@ import (
 	"github.com/ZhijieGears/taxcalc/gen"
 )
 
-// VAT is the same for every country: a category names the rule vat.<category> of the country's package.
 func VAT(string) (func(*Rules, gen.VatItem) gen.VatResult, bool) { return vat, true }
 
 func vatInvalid(f *fields) gen.VatResult {
@@ -42,7 +41,8 @@ func vat(rules *Rules, it gen.VatItem) gen.VatResult {
 	}
 }
 
-// vatOf rounds the tax to the cent once, from the exact product.
+// vatOf: the tax in a price with the tax is price × rate ÷ (100 + rate), from 销售额＝含税销售额÷（1+税率） of
+// 《营业税改征增值税试点实施办法》 (财税〔2016〕36号 附件1) 第二十三条.
 func vatOf(amount, rate Dec, includesTax bool) (net, tax, gross Dec, err error) {
 	if !includesTax {
 		if tax, err = amount.toCents(rate, magnitude(Whole(100))); err != nil {

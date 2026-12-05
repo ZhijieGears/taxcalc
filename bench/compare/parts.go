@@ -56,7 +56,6 @@ func repoRoot() string {
 	}
 }
 
-// decoded keeps each case's item decoded into its contract type, so a timed call does not decode it.
 var decoded sync.Map
 
 func itemOf[T any](c map[string]any) *T {

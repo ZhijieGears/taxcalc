@@ -101,7 +101,6 @@ func (r *Rules) At(name, region string, d int64) *Rule {
 	return nil
 }
 
-// Known tells whether the package has the nationwide rule in any period.
 func (r *Rules) Known(name string) bool { return len(r.byKey[name]) > 0 }
 
 type Using struct {
