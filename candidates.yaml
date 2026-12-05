@@ -1,0 +1,7 @@
+# The record of launchpad docs/platform/gears.md section 2.3, in the fields of devkit's README (candidates.yaml).
+lang: go
+functions:
+  "个人所得税：按国家的代扣与年度计算；由税后反算税前": []
+  "社会保险与住房公积金类缴费：按国家与地区的基数与比例": []
+  "各种法定规费（按国家与地区）": []
+  "增值税或销售税、印花税、企业所得税预缴（按国家与地区）": []
