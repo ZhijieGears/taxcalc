@@ -102,9 +102,9 @@ func (a Dec) mulDiv(b Dec, d uint64) (Dec, error) {
 
 func magnitude(d Dec) uint64 {
 	if d < 0 {
-		return uint64(-(d + 1)) + 1 //nolint:gosec
+		return uint64(-(d + 1)) + 1 //nolint:gosec // -(d+1) is not negative for d < 0, even for math.MinInt64
 	}
-	return uint64(d) //nolint:gosec
+	return uint64(d)
 }
 
 func abs64(n int64) int64 {

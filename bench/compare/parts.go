@@ -128,7 +128,13 @@ var Parts = []Part{
 		Candidates: []Candidate{{Name: Own, Footprint: "own", Run: OwnGross}},
 	},
 	{
-		Name: "增值税计算", File: "calculate-vat.json", Input: []string{"item"},
+		Name: "中国增值税计算", File: "calculate-vat.json", Input: []string{"item"},
+		Select:     func(c map[string]any) bool { return country(c) == "CN" },
+		Candidates: []Candidate{{Name: Own, Footprint: "own", Run: OwnVat}},
+	},
+	{
+		Name: "西班牙增值税计算", File: "calculate-vat.json", Input: []string{"item"},
+		Select:     func(c map[string]any) bool { return country(c) == "ES" },
 		Candidates: []Candidate{{Name: Own, Footprint: "own", Run: OwnVat}},
 	},
 }
