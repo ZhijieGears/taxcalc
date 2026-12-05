@@ -6,6 +6,20 @@
 - 单独运行：`gear-taxcalc serve --socket PATH` 或 `--port N`，有数据时加 `--data DIR`，有模型时加 `--models DIR`，配置用 `--config FILE`；`/healthz`、`/manifest` 与 `Gear-Timeout` 头来自 [gearkit](https://github.com/ZhijieGears/gearkit)。
 - 加载单位（数据包、原始文件、模型与从代码或数据建出来的东西）在 `New` 里登记进 `gearkit.Units`，默认启动时加载，配置的 `lazy` 改成第一次用到时；测试在两种方式下各跑一遍。数据包与原始文件的构建程序在 `data/`：`go run ./data/build`（用法见 gearkit 的 README）。
 
+## 操作
+
+| 操作 | 做什么 | 国家 |
+| --- | --- | --- |
+| `withholdIncomeTax` | 支付给居民个人时预扣的个人所得税 | CN |
+| `assessIncomeTax` | 居民个人一个纳税年度的个人所得税（年度汇算） | CN |
+| `grossFromNet` | 由到手反算税前 | CN |
+| `calculateVat` | 一笔金额按类别在当天的税率算增值税，含税或不含税 | CN、ES |
+
+- 每个操作收国家与一批项，按项返回结果；一项算不了是正常的结果（`valid: false` 与问题），不是错误。国家没有规则是 `gear.invalid_request`，规则的数据包没装是 `gear.data_missing`。
+- 规则、税率、门槛与基数都在数据包 `taxrules-country-<CC>`（`data/taxrules.go` 与 `data/taxrules_<cc>.go` 转录，来源存档在 `data/taxrules/sources`）：每条规则带有效期，按项的日期取；结果列出用到的每条规则、它的有效期与出处，以及数据包的版本。构建时核对每份来源里有它的文号，规则里的每个数都出现在它引的来源里，税率表的速算扣除数与门槛、税率相符。
+- 只有调用方知道的事实（申报了哪些扣除、是否适用某项优惠）是项的字段，不替调用方推定。
+- 金额是十进制字符串（最多两位小数），不用浮点；中间结果精确保留，只在结果说明的那一步四舍五入到分。
+
 功能目录分给这个 Gear 的功能：
 
 - 个人所得税：按国家的代扣与年度计算；由税后反算税前
@@ -16,6 +30,8 @@
 每个功能做到了哪一步、依据哪些标准与法规、五类候选找到了什么、比过哪些、选了哪个：[`candidates.yaml`](candidates.yaml)（写法见 devkit 的 README）。
 
 ## 候选与选择
+
+中国的个人所得税三部分（预扣预缴、年度汇算、由税后反算税前）还在比：找到的现成实现都只带当年一套规则、不注出处，多数没有许可证或停止维护，唯一较新的 npm 包 china-iit-engine 用浮点、按元舍入，全年一次性奖金用错了税率表（`candidates.yaml`）；它的差分参照程序在 `bench/reference/china-iit-engine.mjs`。增值税计算（中国、西班牙）找到的都只是税率数据，不计算：多数只有当前一套税率、没有历史，带历史的 ibericode/vat-rates 缺西班牙 2012 年以前的税率，都没有中国的低税率、服务税率与征收率。读数待测。
 
 用 devkit 的 `gearbench` 量（用法与 `bench/` 的约定见 devkit 的 README），原始输出在 `bench/results/`。`bench/compare/parts.go` 列出每个部分的用例与 Go 的对比程序跑的候选（还在竞争、有的用例不过的写 `Same: true`；用例要靠程序生成的——太大不便提交，或由参数造出来——写 `Generate`，生成的接在文件里的用例之后；结果不能按 JSON 原样比的——像素、有损编码——写 `Check`，代替原样比较），别的语言按原生方式量的候选列在 `bench/native.yaml`。
 

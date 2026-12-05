@@ -8,6 +8,12 @@ import (
 	"reflect"
 	"slices"
 	"strings"
+	"sync"
+
+	"github.com/ZhijieGears/taxcalc/gen"
+	"github.com/ZhijieGears/taxcalc/ops"
+
+	"github.com/ZhijieGears/taxcalc/bench/packs"
 )
 
 const Own = "自己写"
@@ -29,7 +35,104 @@ type Part struct {
 	Check      func(got any, k map[string]any) bool
 }
 
-var Parts []Part
+var rules = sync.OnceValue(func() map[string]*ops.Rules { return packs.Rules(repoRoot()) })
+
+// repoRoot is the Gear's root, the nearest directory up with its go.mod: the compare tests run in bench/compare,
+// the footprint programs in bench (devkit v0.12.3 gearbench).
+func repoRoot() string {
+	dir, err := os.Getwd()
+	if err != nil {
+		panic(err)
+	}
+	for {
+		if b, err := os.ReadFile(filepath.Join(dir, "go.mod")); err == nil && strings.HasPrefix(string(b), "module github.com/ZhijieGears/taxcalc\n") {
+			return dir
+		}
+		up := filepath.Dir(dir)
+		if up == dir {
+			panic("no go.mod of the Gear above " + dir)
+		}
+		dir = up
+	}
+}
+
+// decoded keeps each case's item decoded into its contract type, so a timed call does not decode it.
+var decoded sync.Map
+
+func itemOf[T any](c map[string]any) *T {
+	key := reflect.ValueOf(c).Pointer()
+	if v, ok := decoded.Load(key); ok {
+		if t, ok := v.(*T); ok {
+			return t
+		}
+	}
+	b, err := json.Marshal(c["item"])
+	if err != nil {
+		panic(err)
+	}
+	t := new(T)
+	if err := json.Unmarshal(b, t); err != nil {
+		panic(err)
+	}
+	decoded.Store(key, t)
+	return t
+}
+
+func country(c map[string]any) string {
+	p, _ := c["params"].(map[string]any)
+	s, _ := p["country"].(string)
+	return s
+}
+
+func incomeType(types ...string) func(map[string]any) bool {
+	return func(c map[string]any) bool {
+		it, _ := c["item"].(map[string]any)
+		s, _ := it["income_type"].(string)
+		return country(c) == "CN" && slices.Contains(types, s)
+	}
+}
+
+func OwnWithholding(c map[string]any) any {
+	f, _ := ops.Withholder(country(c))
+	return f(rules()[country(c)], *itemOf[gen.WithholdingItem](c))
+}
+
+func OwnAnnual(c map[string]any) any {
+	f, _ := ops.Assessor(country(c))
+	return f(rules()[country(c)], *itemOf[gen.AnnualItem](c))
+}
+
+func OwnGross(c map[string]any) any {
+	f, _ := ops.Grosser(country(c))
+	return f(rules()[country(c)], *itemOf[gen.GrossFromNetItem](c))
+}
+
+func OwnVat(c map[string]any) any {
+	f, _ := ops.VAT(country(c))
+	return f(rules()[country(c)], *itemOf[gen.VatItem](c))
+}
+
+var Parts = []Part{
+	{
+		Name: "中国个人所得税预扣预缴", File: "withhold-income-tax.json", Input: []string{"item"},
+		Select:     incomeType("wages", "annual_bonus", "labour", "author", "royalty"),
+		Candidates: []Candidate{{Name: Own, Footprint: "own", Run: OwnWithholding}},
+	},
+	{
+		Name: "中国综合所得年度汇算", File: "assess-income-tax.json", Input: []string{"item"},
+		Select:     func(c map[string]any) bool { return country(c) == "CN" },
+		Candidates: []Candidate{{Name: Own, Footprint: "own", Run: OwnAnnual}},
+	},
+	{
+		Name: "中国由税后反算税前", File: "gross-from-net.json", Input: []string{"item"},
+		Select:     func(c map[string]any) bool { return country(c) == "CN" },
+		Candidates: []Candidate{{Name: Own, Footprint: "own", Run: OwnGross}},
+	},
+	{
+		Name: "增值税计算", File: "calculate-vat.json", Input: []string{"item"},
+		Candidates: []Candidate{{Name: Own, Footprint: "own", Run: OwnVat}},
+	},
+}
 
 func Find(names []string) ([]Part, error) {
 	if len(names) == 0 {

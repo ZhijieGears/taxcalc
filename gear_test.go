@@ -18,17 +18,49 @@ import (
 	"testing"
 
 	gearkit "github.com/ZhijieGears/gearkit/go"
-	"github.com/ZhijieGears/gearkit/go/datapack"
+	"github.com/ZhijieGears/gearkit/go/datapack/build"
 	"go.yaml.in/yaml/v4"
+
+	"github.com/ZhijieGears/taxcalc/data"
 )
 
-func dataDir(t *testing.T) string {
-	t.Helper()
-	dir := t.TempDir()
-	if err := datapack.Install(dir, Manifest); err != nil {
-		t.Fatal(err)
+var packageSources = map[string]string{
+	"taxrules": filepath.Join("data", "taxrules", "sources"),
+}
+
+var builtData string
+
+func TestMain(m *testing.M) {
+	os.Exit(func() int {
+		cache, err := os.MkdirTemp("", "taxcalc-cache")
+		if err != nil {
+			panic(err)
+		}
+		defer func() { _ = os.RemoveAll(cache) }()
+		if err := os.Setenv("XDG_CACHE_HOME", cache); err != nil {
+			panic(err)
+		}
+		if builtData, err = os.MkdirTemp("", "taxcalc-data"); err != nil {
+			panic(err)
+		}
+		defer func() { _ = os.RemoveAll(builtData) }()
+		for name, src := range packageSources {
+			if err := build.Run(Manifest, data.Recipes(), []string{"build", name, src, builtData}, io.Discard); err != nil {
+				panic(err)
+			}
+		}
+		return m.Run()
+	}())
+}
+
+func dataDir(*testing.T) string { return builtData }
+
+func TestPackagesAreTheReleasedOnes(t *testing.T) {
+	for name := range packageSources {
+		if err := build.Run(Manifest, data.Recipes(), []string{"release", name, builtData}, io.Discard); err != nil {
+			t.Errorf("%s: %v", name, err)
+		}
 	}
-	return dir
 }
 
 func serverWith(t *testing.T, dir string, c gearkit.Config) *httptest.Server {
@@ -64,7 +96,12 @@ func paths(t *testing.T) map[string]string {
 var batch = map[string]struct {
 	field string
 	item  []string
-}{}
+}{
+	"withholdIncomeTax": {"items", []string{"item"}},
+	"assessIncomeTax":   {"items", []string{"item"}},
+	"grossFromNet":      {"items", []string{"item"}},
+	"calculateVat":      {"items", []string{"item"}},
+}
 
 func item(c map[string]any, keys []string) any {
 	if len(keys) == 1 {
@@ -200,7 +237,6 @@ func casesOverHTTP(t *testing.T, s *httptest.Server, paths map[string]string, fi
 	}
 }
 
-// postBatch sends cases as one request of the batch field and compares each result.
 func postBatch(t *testing.T, s *httptest.Server, path, op, key, field string, keys []string, cases []map[string]any) {
 	t.Helper()
 	req := map[string]any{}
@@ -230,8 +266,6 @@ func postBatch(t *testing.T, s *httptest.Server, path, op, key, field string, ke
 	}
 }
 
-// maxItems reads the contract's maxItems of the batch field in the request body of path, following $ref; without
-// one, a batch holds every case.
 func maxItems(t *testing.T, path, field string) int {
 	t.Helper()
 	b, err := os.ReadFile(filepath.Join("contract", "openapi.yaml"))
@@ -268,7 +302,11 @@ func maxItems(t *testing.T, path, field string) int {
 var rejected = []struct {
 	name, path string
 	body       any
-}{}
+}{
+	{"country without rules", "/income-tax/withholding", map[string]any{"country": "FR", "items": []any{}}},
+	{"too many items", "/income-tax/annual", map[string]any{"country": "CN", "items": make([]map[string]any, 1001)}},
+	{"item without its required field", "/income-tax/gross-from-net", map[string]any{"country": "CN", "items": []any{map[string]any{"date": "2026-01-01", "income_type": "wages"}}}},
+}
 
 func TestRejectedRequests(t *testing.T) {
 	server := sync.OnceValue(func() *httptest.Server { return serverWith(t, dataDir(t), gearkit.Config{}) })

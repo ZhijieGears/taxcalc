@@ -3,7 +3,11 @@ category: D3
 language: go
 license: Apache-2.0
 contract: contract/openapi.yaml
-operations: {}
+operations:
+  withholdIncomeTax: {call: request}
+  assessIncomeTax: {call: request}
+  grossFromNet: {call: request}
+  calculateVat: {call: request}
 config:
   type: object
   additionalProperties: false
@@ -14,7 +18,23 @@ config:
       description: Load units loaded on first use instead of at start-up, as path.Match patterns (gearkit's serve --config FILE).
 health: /healthz
 models: []
-data: []
+data:
+  - name: taxrules-country-CN
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/taxcalc/releases/download/data/taxrules/2026.12.05/taxrules-country-CN.gpk
+    size: 9009
+    sha256: e8a17826a5efe09b0fa3ca1282d3e529d87dbc6224ae6de40bb3e68f4370f923
+    license: public domain
+    attribution: ""
+  - name: taxrules-country-ES
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/taxcalc/releases/download/data/taxrules/2026.12.05/taxrules-country-ES.gpk
+    size: 775
+    sha256: 8f35a42d350c0757d787811500f5da4b1e6a37d184b77fda08634c70a2082d7d
+    attribution: ""
+    license: public domain
 provided: []
 services: []
 needs: []

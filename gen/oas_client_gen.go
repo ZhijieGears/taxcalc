@@ -4,8 +4,20 @@ package gen
 
 import (
 	"context"
+	"io"
 	"net/url"
 	"strings"
+	"time"
+
+	"github.com/go-faster/errors"
+	ht "github.com/ogen-go/ogen/http"
+	"github.com/ogen-go/ogen/otelogen"
+	"github.com/ogen-go/ogen/uri"
+	"go.opentelemetry.io/otel/attribute"
+	"go.opentelemetry.io/otel/codes"
+	"go.opentelemetry.io/otel/metric"
+	semconv "go.opentelemetry.io/otel/semconv/v1.39.0"
+	"go.opentelemetry.io/otel/trace"
 )
 
 func trimTrailingSlashes(u *url.URL) {
@@ -15,6 +27,65 @@ func trimTrailingSlashes(u *url.URL) {
 
 // Invoker invokes operations described by OpenAPI v3 specification.
 type Invoker interface {
+	// AssessIncomeTax invokes assessIncomeTax operation.
+	//
+	// CN (中华人民共和国个人所得税法 第六条, from tax year 2019): the annual
+	// reconciliation of the comprehensive income (综合所得汇算清缴). The income amount is wages
+	// plus 80% of labour, author and royalty income, author income reduced to 70% of that; taxable_income
+	// is the income amount less exempt income, the basic deduction of 60000 and the deduction fields, and
+	// tax is the scale applied to it less reliefs, rounded to the cent. balance is tax less prepaid:
+	// positive to pay, negative to be refunded. A one-off annual bonus the person chose to tax apart
+	// (withholdIncomeTax annual_bonus) is not part of wages here. The rules are those in force on the last
+	// day of the year.
+	//
+	// POST /income-tax/annual
+	AssessIncomeTax(ctx context.Context, request *AnnualRequest) (*AssessIncomeTaxOK, error)
+	// CalculateVat invokes calculateVat operation.
+	//
+	// The rate is that of the category in force on date. includes_tax false: amount is the price without
+	// the tax, tax is amount times the rate, rounded to the cent, and gross is amount plus tax.
+	// includes_tax true: amount is the price with the tax, tax is amount times rate / (100 + rate),
+	// rounded to the cent, and net is amount less tax (the 销售额＝含税销售额÷（1+税率） of
+	// 财税〔2016〕36号 附件1 第二十三条 and 第三十五条). Whether a sale falls in a
+	// category, and whether the seller qualifies for a reduced rate, are the caller's. CN: general
+	// (一般税率), low (低税率 of goods such as food and transport), services (6%), zero,
+	// small_scale (小规模纳税人的征收率) and small_scale_reduced (1% of 财政部
+	// 税务总局公告2023年第19号, 2024-01-01 to 2027-12-31). ES (Impuesto sobre el Valor Añadido):
+	// general, reduced, super_reduced; IVA does not apply in the Canary Islands, Ceuta and Melilla (Ley
+	// 37/1992 artículo 3), and whether a sale is made in its territory is the caller's.
+	//
+	// POST /vat
+	CalculateVat(ctx context.Context, request *VatRequest) (*CalculateVatOK, error)
+	// GrossFromNet invokes grossFromNet operation.
+	//
+	// The smallest gross (to the cent) whose net pay reaches net, where net pay is gross less
+	// pay_deductions (what else is deducted from this pay, such as the person's social contributions) less
+	// the tax withholdIncomeTax gives for it. net in the result is the net pay of that gross, which can
+	// exceed the net asked for by the rounding of the tax, or by more where the tax jumps (an annual bonus
+	// just above a bracket of the monthly table leaves less than one just below it). CN: income_type wages
+	// or annual_bonus, with the fields of withholdIncomeTax; for wages income_before is the year's income
+	// with this payer before this month and the deduction fields are the totals including this month.
+	//
+	// POST /income-tax/gross-from-net
+	GrossFromNet(ctx context.Context, request *GrossFromNetRequest) (*GrossFromNetOK, error)
+	// WithholdIncomeTax invokes withholdIncomeTax operation.
+	//
+	// CN (国家税务总局公告2018年第61号, from 2019-01-01): income_type wages uses the cumulative
+	// withholding method (累计预扣法): income and the deduction fields are the year's totals with
+	// this payer up to and including this month, months is the number of months the person has worked for
+	// this payer this year (the basic deduction is 5000 per month), full_year_deduction applies the 60000
+	// of 国家税务总局公告2020年第19号 from January (from 2021-01-01; the caller knows whether
+	// the person qualifies), and withheld is the tax already withheld this year before this month. The tax
+	// of the period is the cumulative tax less reliefs and withheld; when that is negative, tax is 0
+	// (暂不退税). annual_bonus is a one-off annual bonus taxed apart from the comprehensive income
+	// (财税〔2018〕164号 and its extensions, until 2027-12-31): income divided by 12 picks the rate
+	// and the quick deduction of the monthly table. labour, author and royalty are one payment
+	// (每次收入): its income amount is income less 800 when income is at most 4000, less 20% above;
+	// author income amounts are reduced to 70%; labour uses 预扣率表二, author and royalty 20%. Taxes
+	// are rounded to the cent; taxable_income is exact.
+	//
+	// POST /income-tax/withholding
+	WithholdIncomeTax(ctx context.Context, request *WithholdingRequest) (*WithholdIncomeTaxOK, error)
 }
 
 // Client implements OAS client.
@@ -54,4 +125,371 @@ func (c *Client) requestURL(ctx context.Context) *url.URL {
 		return c.serverURL
 	}
 	return u
+}
+
+// AssessIncomeTax invokes assessIncomeTax operation.
+//
+// CN (中华人民共和国个人所得税法 第六条, from tax year 2019): the annual
+// reconciliation of the comprehensive income (综合所得汇算清缴). The income amount is wages
+// plus 80% of labour, author and royalty income, author income reduced to 70% of that; taxable_income
+// is the income amount less exempt income, the basic deduction of 60000 and the deduction fields, and
+// tax is the scale applied to it less reliefs, rounded to the cent. balance is tax less prepaid:
+// positive to pay, negative to be refunded. A one-off annual bonus the person chose to tax apart
+// (withholdIncomeTax annual_bonus) is not part of wages here. The rules are those in force on the last
+// day of the year.
+//
+// POST /income-tax/annual
+func (c *Client) AssessIncomeTax(ctx context.Context, request *AnnualRequest) (*AssessIncomeTaxOK, error) {
+	res, err := c.sendAssessIncomeTax(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendAssessIncomeTax(ctx context.Context, request *AnnualRequest) (res *AssessIncomeTaxOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("assessIncomeTax"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/income-tax/annual"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, AssessIncomeTaxOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/income-tax/annual"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeAssessIncomeTaxRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeAssessIncomeTaxResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// CalculateVat invokes calculateVat operation.
+//
+// The rate is that of the category in force on date. includes_tax false: amount is the price without
+// the tax, tax is amount times the rate, rounded to the cent, and gross is amount plus tax.
+// includes_tax true: amount is the price with the tax, tax is amount times rate / (100 + rate),
+// rounded to the cent, and net is amount less tax (the 销售额＝含税销售额÷（1+税率） of
+// 财税〔2016〕36号 附件1 第二十三条 and 第三十五条). Whether a sale falls in a
+// category, and whether the seller qualifies for a reduced rate, are the caller's. CN: general
+// (一般税率), low (低税率 of goods such as food and transport), services (6%), zero,
+// small_scale (小规模纳税人的征收率) and small_scale_reduced (1% of 财政部
+// 税务总局公告2023年第19号, 2024-01-01 to 2027-12-31). ES (Impuesto sobre el Valor Añadido):
+// general, reduced, super_reduced; IVA does not apply in the Canary Islands, Ceuta and Melilla (Ley
+// 37/1992 artículo 3), and whether a sale is made in its territory is the caller's.
+//
+// POST /vat
+func (c *Client) CalculateVat(ctx context.Context, request *VatRequest) (*CalculateVatOK, error) {
+	res, err := c.sendCalculateVat(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendCalculateVat(ctx context.Context, request *VatRequest) (res *CalculateVatOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("calculateVat"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/vat"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, CalculateVatOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/vat"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeCalculateVatRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeCalculateVatResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// GrossFromNet invokes grossFromNet operation.
+//
+// The smallest gross (to the cent) whose net pay reaches net, where net pay is gross less
+// pay_deductions (what else is deducted from this pay, such as the person's social contributions) less
+// the tax withholdIncomeTax gives for it. net in the result is the net pay of that gross, which can
+// exceed the net asked for by the rounding of the tax, or by more where the tax jumps (an annual bonus
+// just above a bracket of the monthly table leaves less than one just below it). CN: income_type wages
+// or annual_bonus, with the fields of withholdIncomeTax; for wages income_before is the year's income
+// with this payer before this month and the deduction fields are the totals including this month.
+//
+// POST /income-tax/gross-from-net
+func (c *Client) GrossFromNet(ctx context.Context, request *GrossFromNetRequest) (*GrossFromNetOK, error) {
+	res, err := c.sendGrossFromNet(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendGrossFromNet(ctx context.Context, request *GrossFromNetRequest) (res *GrossFromNetOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("grossFromNet"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/income-tax/gross-from-net"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, GrossFromNetOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/income-tax/gross-from-net"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeGrossFromNetRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeGrossFromNetResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// WithholdIncomeTax invokes withholdIncomeTax operation.
+//
+// CN (国家税务总局公告2018年第61号, from 2019-01-01): income_type wages uses the cumulative
+// withholding method (累计预扣法): income and the deduction fields are the year's totals with
+// this payer up to and including this month, months is the number of months the person has worked for
+// this payer this year (the basic deduction is 5000 per month), full_year_deduction applies the 60000
+// of 国家税务总局公告2020年第19号 from January (from 2021-01-01; the caller knows whether
+// the person qualifies), and withheld is the tax already withheld this year before this month. The tax
+// of the period is the cumulative tax less reliefs and withheld; when that is negative, tax is 0
+// (暂不退税). annual_bonus is a one-off annual bonus taxed apart from the comprehensive income
+// (财税〔2018〕164号 and its extensions, until 2027-12-31): income divided by 12 picks the rate
+// and the quick deduction of the monthly table. labour, author and royalty are one payment
+// (每次收入): its income amount is income less 800 when income is at most 4000, less 20% above;
+// author income amounts are reduced to 70%; labour uses 预扣率表二, author and royalty 20%. Taxes
+// are rounded to the cent; taxable_income is exact.
+//
+// POST /income-tax/withholding
+func (c *Client) WithholdIncomeTax(ctx context.Context, request *WithholdingRequest) (*WithholdIncomeTaxOK, error) {
+	res, err := c.sendWithholdIncomeTax(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendWithholdIncomeTax(ctx context.Context, request *WithholdingRequest) (res *WithholdIncomeTaxOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("withholdIncomeTax"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/income-tax/withholding"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, WithholdIncomeTaxOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/income-tax/withholding"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeWithholdIncomeTaxRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeWithholdIncomeTaxResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
 }

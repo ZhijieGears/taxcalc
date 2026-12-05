@@ -2,9 +2,153 @@ openapi: 3.0.3
 info:
   title: taxcalc
   version: 0.1.0
+  description: |
+    Statutory tax and contribution calculation. Every operation takes the country (ISO 3166-1 alpha-2) and a batch of
+    items, and returns one result per item, in the same order. An item that cannot be calculated is a normal result
+    (valid: false with the problems found), not an error; errors are only for requests that cannot be processed at
+    all (gear.invalid_request for a country this Gear has no rules for, gear.data_missing for a country whose rules
+    package is not installed).
+
+    Rules, rates, thresholds and bases come from the country's rules package (taxrules-country-<CC>), which carries
+    their full history: each item is calculated with the rules in force on its date. Every result lists the rules it
+    used, each with its period and the official documents it was transcribed from, and the version of the package
+    (rules_version). The facts only the caller knows (which deductions a person declared, which preferential policy a
+    company qualifies for, a contribution rate the employer chose) are fields of the item, never assumed.
+
+    Amounts are decimal strings in the currency's major unit with at most two decimals (1234.56), never floating
+    point. Rates are percentages as decimal strings (3, 0.05). Intermediate amounts are kept exact; amounts are rounded
+    to the cent, half away from zero, only where a result says so.
   license:
     name: Apache-2.0
-paths: {}
+paths:
+  /income-tax/withholding:
+    post:
+      operationId: withholdIncomeTax
+      summary: Income tax a payer withholds on a payment to a resident individual
+      description: |
+        CN (国家税务总局公告2018年第61号, from 2019-01-01): income_type wages uses the cumulative withholding method
+        (累计预扣法): income and the deduction fields are the year's totals with this payer up to and including this
+        month, months is the number of months the person has worked for this payer this year (the basic deduction is
+        5000 per month), full_year_deduction applies the 60000 of 国家税务总局公告2020年第19号 from January (from
+        2021-01-01; the caller knows whether the person qualifies), and withheld is the tax already withheld this year
+        before this month. The tax of the period is the cumulative tax less reliefs and withheld; when that is
+        negative, tax is 0 (暂不退税). annual_bonus is a one-off annual bonus taxed apart from the comprehensive income
+        (财税〔2018〕164号 and its extensions, until 2027-12-31): income divided by 12 picks the rate and the quick
+        deduction of the monthly table. labour, author and royalty are one payment (每次收入): its income amount is
+        income less 800 when income is at most 4000, less 20% above; author income amounts are reduced to 70%; labour
+        uses 预扣率表二, author and royalty 20%.
+        Taxes are rounded to the cent; taxable_income is exact.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/WithholdingRequest'}
+      responses:
+        '200':
+          description: One result per item
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/WithholdingResult'}
+        default: {$ref: '#/components/responses/Problem'}
+  /income-tax/annual:
+    post:
+      operationId: assessIncomeTax
+      summary: A resident individual's income tax for a tax year
+      description: |
+        CN (中华人民共和国个人所得税法 第六条, from tax year 2019): the annual reconciliation of the comprehensive
+        income (综合所得汇算清缴). The income amount is wages plus 80% of labour, author and royalty income, author
+        income reduced to 70% of that; taxable_income is the income amount less exempt income, the basic deduction of
+        60000 and the deduction fields, and tax is the scale applied to it less reliefs, rounded to the cent. balance
+        is tax less prepaid: positive to pay, negative to be refunded. A one-off annual bonus the person chose to tax
+        apart (withholdIncomeTax annual_bonus) is not part of wages here. The rules are those in force on the last day
+        of the year.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/AnnualRequest'}
+      responses:
+        '200':
+          description: One result per item
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/AnnualResult'}
+        default: {$ref: '#/components/responses/Problem'}
+  /income-tax/gross-from-net:
+    post:
+      operationId: grossFromNet
+      summary: The gross pay that leaves a given net pay after the income tax withheld
+      description: |
+        The smallest gross (to the cent) whose net pay reaches net, where net pay is gross less pay_deductions (what
+        else is deducted from this pay, such as the person's social contributions) less the tax withholdIncomeTax
+        gives for it. net in the result is the net pay of that gross, which can exceed the net asked for by the
+        rounding of the tax, or by more where the tax jumps (an annual bonus just above a bracket of the monthly table
+        leaves less than one just below it).
+        CN: income_type wages or annual_bonus, with the fields of withholdIncomeTax; for wages income_before is the
+        year's income with this payer before this month and the deduction fields are the totals including this month.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/GrossFromNetRequest'}
+      responses:
+        '200':
+          description: One result per item
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/GrossFromNetResult'}
+        default: {$ref: '#/components/responses/Problem'}
+  /vat:
+    post:
+      operationId: calculateVat
+      summary: Value added tax (or sales tax) of an amount at the rate of a category
+      description: |
+        The rate is that of the category in force on date. includes_tax false: amount is the price without the tax, tax
+        is amount times the rate, rounded to the cent, and gross is amount plus tax. includes_tax true: amount is the
+        price with the tax, tax is amount times rate / (100 + rate), rounded to the cent, and net is amount less tax
+        (the 销售额＝含税销售额÷（1+税率） of 财税〔2016〕36号 附件1 第二十三条 and 第三十五条). Whether a sale falls in a
+        category, and whether the seller qualifies for a reduced rate, are the caller's.
+        CN: general (一般税率), low (低税率 of goods such as food and transport), services (6%), zero, small_scale
+        (小规模纳税人的征收率) and small_scale_reduced (1% of 财政部 税务总局公告2023年第19号, 2024-01-01 to
+        2027-12-31). ES (Impuesto sobre el Valor Añadido): general, reduced, super_reduced; IVA does not apply in the
+        Canary Islands, Ceuta and Melilla (Ley 37/1992 artículo 3), and whether a sale is made in its territory is the
+        caller's.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/VatRequest'}
+      responses:
+        '200':
+          description: One result per item
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/VatResult'}
+        default: {$ref: '#/components/responses/Problem'}
 components:
   responses:
     Problem:
@@ -26,3 +170,219 @@ components:
           type: boolean
           description: True when the same request may succeed later (unavailable, timed out); false when it never will
         detail: {type: string}
+    Money:
+      type: string
+      description: An amount in the currency's major unit, a decimal string with at most two decimals (-12.5, 1234.56).
+    Exact:
+      type: string
+      description: An exact decimal amount, at least two decimals, more where the calculation gives them (560.0056).
+    Rate:
+      type: string
+      description: A percentage as a decimal string (3, 0.05).
+    ItemProblem:
+      type: object
+      required: [code, field]
+      properties:
+        code: {$ref: '#/components/schemas/ProblemCode'}
+        field:
+          type: string
+          description: The item's field the problem is in.
+    ProblemCode:
+      type: string
+      description: |
+        A problem found in an item. The set grows as countries and operations are added: clients treat a code they do
+        not know as "the item cannot be calculated for another reason".
+        amount: not an amount (a decimal string with at most two decimals), or negative where it cannot be.
+        date: not a date in the form YYYY-MM-DD.
+        range: no rules of the country are in force on the item's date.
+        income_type: not an income type of the country for this operation.
+        months: not a number of months from 1 to 12.
+        missing: the field is required for this income type.
+        unused: the field does not apply to this income type; it is not ignored, so that a mistake is not hidden.
+        category: not a tax category of the country.
+      x-extensible-enum: [amount, date, range, income_type, months, missing, unused, category]
+    Citation:
+      type: object
+      required: [title, url]
+      properties:
+        title: {type: string}
+        url: {type: string}
+    RuleUsed:
+      type: object
+      required: [rule, region, valid_from, valid_until, sources]
+      properties:
+        rule:
+          type: string
+          description: The rule's name in the rules package (iit.comprehensive.scale).
+        region:
+          type: string
+          description: The region the rule is for; empty for a nationwide rule.
+        valid_from:
+          type: string
+          description: The first day the rule is in force (YYYY-MM-DD); empty when the package gives no start.
+        valid_until:
+          type: string
+          description: The day it stops being in force (YYYY-MM-DD, not included); empty while it has no end.
+        sources:
+          type: array
+          items: {$ref: '#/components/schemas/Citation'}
+    WithholdingRequest:
+      type: object
+      required: [country, items]
+      properties:
+        country: {type: string, description: 'ISO 3166-1 alpha-2'}
+        items:
+          type: array
+          maxItems: 1000
+          items: {$ref: '#/components/schemas/WithholdingItem'}
+    WithholdingItem:
+      type: object
+      required: [date, income_type, income]
+      properties:
+        date: {type: string, description: The payment date (YYYY-MM-DD); it picks the rules and the tax year.}
+        income_type: {type: string, description: 'CN: wages, annual_bonus, labour, author, royalty.'}
+        income: {$ref: '#/components/schemas/Money'}
+        exempt_income: {$ref: '#/components/schemas/Money'}
+        special_deductions: {$ref: '#/components/schemas/Money'}
+        special_additional_deductions: {$ref: '#/components/schemas/Money'}
+        other_deductions: {$ref: '#/components/schemas/Money'}
+        reliefs: {$ref: '#/components/schemas/Money'}
+        withheld: {$ref: '#/components/schemas/Money'}
+        months: {type: integer}
+        full_year_deduction: {type: boolean}
+    WithholdingResult:
+      type: object
+      required: [valid, problems, tax, taxable_income, rate, quick_deduction, cumulative_tax, rules, rules_version]
+      properties:
+        valid: {type: boolean}
+        problems:
+          type: array
+          items: {$ref: '#/components/schemas/ItemProblem'}
+        tax: {$ref: '#/components/schemas/Money'}
+        taxable_income: {$ref: '#/components/schemas/Exact'}
+        rate: {$ref: '#/components/schemas/Rate'}
+        quick_deduction: {$ref: '#/components/schemas/Money'}
+        cumulative_tax:
+          type: string
+          description: 'Wages: the cumulative tax less reliefs, before withheld is taken off; empty for the other types.'
+        rules:
+          type: array
+          items: {$ref: '#/components/schemas/RuleUsed'}
+        rules_version: {type: string, description: The version of the rules package used.}
+    AnnualRequest:
+      type: object
+      required: [country, items]
+      properties:
+        country: {type: string, description: 'ISO 3166-1 alpha-2'}
+        items:
+          type: array
+          maxItems: 1000
+          items: {$ref: '#/components/schemas/AnnualItem'}
+    AnnualItem:
+      type: object
+      required: [year]
+      properties:
+        year: {type: integer}
+        wages: {$ref: '#/components/schemas/Money'}
+        labour: {$ref: '#/components/schemas/Money'}
+        author: {$ref: '#/components/schemas/Money'}
+        royalty: {$ref: '#/components/schemas/Money'}
+        exempt_income: {$ref: '#/components/schemas/Money'}
+        special_deductions: {$ref: '#/components/schemas/Money'}
+        special_additional_deductions: {$ref: '#/components/schemas/Money'}
+        other_deductions: {$ref: '#/components/schemas/Money'}
+        donations: {$ref: '#/components/schemas/Money'}
+        reliefs: {$ref: '#/components/schemas/Money'}
+        prepaid: {$ref: '#/components/schemas/Money'}
+    AnnualResult:
+      type: object
+      required: [valid, problems, income_amount, taxable_income, rate, quick_deduction, tax, balance, rules, rules_version]
+      properties:
+        valid: {type: boolean}
+        problems:
+          type: array
+          items: {$ref: '#/components/schemas/ItemProblem'}
+        income_amount: {$ref: '#/components/schemas/Exact'}
+        taxable_income: {$ref: '#/components/schemas/Exact'}
+        rate: {$ref: '#/components/schemas/Rate'}
+        quick_deduction: {$ref: '#/components/schemas/Money'}
+        tax: {$ref: '#/components/schemas/Money'}
+        balance: {$ref: '#/components/schemas/Money'}
+        rules:
+          type: array
+          items: {$ref: '#/components/schemas/RuleUsed'}
+        rules_version: {type: string}
+    GrossFromNetRequest:
+      type: object
+      required: [country, items]
+      properties:
+        country: {type: string, description: 'ISO 3166-1 alpha-2'}
+        items:
+          type: array
+          maxItems: 1000
+          items: {$ref: '#/components/schemas/GrossFromNetItem'}
+    GrossFromNetItem:
+      type: object
+      required: [date, income_type, net]
+      properties:
+        date: {type: string}
+        income_type: {type: string}
+        net: {$ref: '#/components/schemas/Money'}
+        pay_deductions: {$ref: '#/components/schemas/Money'}
+        income_before: {$ref: '#/components/schemas/Money'}
+        exempt_income: {$ref: '#/components/schemas/Money'}
+        special_deductions: {$ref: '#/components/schemas/Money'}
+        special_additional_deductions: {$ref: '#/components/schemas/Money'}
+        other_deductions: {$ref: '#/components/schemas/Money'}
+        reliefs: {$ref: '#/components/schemas/Money'}
+        withheld: {$ref: '#/components/schemas/Money'}
+        months: {type: integer}
+        full_year_deduction: {type: boolean}
+    GrossFromNetResult:
+      type: object
+      required: [valid, problems, gross, tax, net, rules, rules_version]
+      properties:
+        valid: {type: boolean}
+        problems:
+          type: array
+          items: {$ref: '#/components/schemas/ItemProblem'}
+        gross: {$ref: '#/components/schemas/Money'}
+        tax: {$ref: '#/components/schemas/Money'}
+        net: {$ref: '#/components/schemas/Money'}
+        rules:
+          type: array
+          items: {$ref: '#/components/schemas/RuleUsed'}
+        rules_version: {type: string}
+    VatRequest:
+      type: object
+      required: [country, items]
+      properties:
+        country: {type: string, description: 'ISO 3166-1 alpha-2'}
+        items:
+          type: array
+          maxItems: 1000
+          items: {$ref: '#/components/schemas/VatItem'}
+    VatItem:
+      type: object
+      required: [date, category, amount, includes_tax]
+      properties:
+        date: {type: string, description: The date the tax falls due (YYYY-MM-DD); it picks the rate.}
+        category: {type: string, description: The country's tax category (see the operation).}
+        amount: {$ref: '#/components/schemas/Money'}
+        includes_tax: {type: boolean, description: Whether amount is the price with the tax.}
+    VatResult:
+      type: object
+      required: [valid, problems, rate, net, tax, gross, rules, rules_version]
+      properties:
+        valid: {type: boolean}
+        problems:
+          type: array
+          items: {$ref: '#/components/schemas/ItemProblem'}
+        rate: {$ref: '#/components/schemas/Rate'}
+        net: {$ref: '#/components/schemas/Money'}
+        tax: {$ref: '#/components/schemas/Money'}
+        gross: {$ref: '#/components/schemas/Money'}
+        rules:
+          type: array
+          items: {$ref: '#/components/schemas/RuleUsed'}
+        rules_version: {type: string}

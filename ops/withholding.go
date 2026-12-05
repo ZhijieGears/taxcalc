@@ -1,0 +1,20 @@
+package ops
+
+import "github.com/ZhijieGears/taxcalc/gen"
+
+func Withholder(country string) (func(*Rules, gen.WithholdingItem) gen.WithholdingResult, bool) {
+	switch country {
+	case "CN":
+		return withholdCN, true
+	}
+	return nil, false
+}
+
+func withholdingInvalid(f *fields) gen.WithholdingResult {
+	return gen.WithholdingResult{Problems: f.problems, Rules: []gen.RuleUsed{}}
+}
+
+func withholdingResult(u *Using, r gen.WithholdingResult) gen.WithholdingResult {
+	r.Valid, r.Problems, r.Rules, r.RulesVersion = true, []gen.ItemProblem{}, u.used, u.rules.Version
+	return r
+}

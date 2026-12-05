@@ -1,0 +1,155 @@
+package ops
+
+import (
+	"errors"
+	"math"
+	"math/bits"
+	"strconv"
+	"strings"
+)
+
+// Dec is an exact decimal in millionths: amounts given to the cent, multiplied by percentages with up to four
+// decimals and by shares, stay exact. Its range is ±9.2 × 10^12; amounts read from requests stay below 10^12, so
+// sums of a few of them stay within it, and an overflow is an error, never a wrapped value.
+type Dec int64
+
+const unit = 1_000_000
+
+var errRange = errors.New("amount out of range")
+
+func ParseMoney(s string) (Dec, bool) {
+	return parseDec(s, 2)
+}
+
+func ParseDec(s string) (Dec, bool) {
+	return parseDec(s, 6)
+}
+
+func parseDec(s string, places int) (Dec, bool) {
+	neg := strings.HasPrefix(s, "-")
+	s = strings.TrimPrefix(s, "-")
+	whole, frac, dot := strings.Cut(s, ".")
+	if whole == "" || len(whole) > 12 || dot && (frac == "" || len(frac) > places) || !digits(whole) || !digits(frac) {
+		return 0, false
+	}
+	w, _ := strconv.ParseInt(whole, 10, 64)
+	f := int64(0)
+	if frac != "" {
+		f, _ = strconv.ParseInt(frac+strings.Repeat("0", 6-len(frac)), 10, 64)
+	}
+	d := Dec(w*unit + f)
+	if neg {
+		d = -d
+	}
+	return d, true
+}
+
+func digits(s string) bool {
+	return !strings.ContainsFunc(s, func(r rune) bool { return r < '0' || r > '9' })
+}
+
+func Whole(n int64) Dec { return Dec(n * unit) }
+
+func (a Dec) Mul(b Dec) (Dec, error) {
+	return a.mulDiv(b, unit)
+}
+
+func (a Dec) Pct(p Dec) (Dec, error) {
+	return a.mulDiv(p, 100*unit)
+}
+
+func (a Dec) Div(n int64) Dec {
+	q, r := int64(a)/n, int64(a)%n
+	if 2*abs64(r) >= n {
+		if a < 0 {
+			q--
+		} else {
+			q++
+		}
+	}
+	return Dec(q)
+}
+
+// toCents is a times b divided by d (a Dec's units), rounded to the cent half away from zero.
+func (a Dec) toCents(b Dec, d uint64) (Dec, error) {
+	c, err := a.mulDiv(b, d*(unit/100))
+	if err != nil {
+		return 0, err
+	}
+	if c > math.MaxInt64/(unit/100) || c < math.MinInt64/(unit/100) {
+		return 0, errRange
+	}
+	return c * (unit / 100), nil
+}
+
+func (a Dec) mulDiv(b Dec, d uint64) (Dec, error) {
+	neg := (a < 0) != (b < 0)
+	hi, lo := bits.Mul64(magnitude(a), magnitude(b))
+	if hi >= d {
+		return 0, errRange
+	}
+	q, r := bits.Div64(hi, lo, d)
+	if r >= d-r {
+		q++
+	}
+	if q > math.MaxInt64 {
+		return 0, errRange
+	}
+	if neg {
+		return -Dec(q), nil
+	}
+	return Dec(q), nil
+}
+
+func magnitude(d Dec) uint64 {
+	if d < 0 {
+		return uint64(-(d + 1)) + 1 //nolint:gosec
+	}
+	return uint64(d) //nolint:gosec
+}
+
+func abs64(n int64) int64 {
+	if n < 0 {
+		return -n
+	}
+	return n
+}
+
+func (a Dec) Add(b Dec) (Dec, error) {
+	s := a + b
+	if (a > 0 && b > 0 && s < 0) || (a < 0 && b < 0 && s >= 0) {
+		return 0, errRange
+	}
+	return s, nil
+}
+
+func (a Dec) Cents() Dec {
+	return a.Div(10_000) * 10_000
+}
+
+func (a Dec) Money() string {
+	return a.Cents().format(2)
+}
+
+func (a Dec) Exact() string {
+	s := a.format(6)
+	for strings.HasSuffix(s, "0") && len(s)-strings.Index(s, ".") > 3 {
+		s = s[:len(s)-1]
+	}
+	return s
+}
+
+func (a Dec) Rate() string {
+	s := strings.TrimRight(a.format(6), "0")
+	return strings.TrimSuffix(s, ".")
+}
+
+func (a Dec) format(places int) string {
+	sign := ""
+	n := int64(a)
+	if n < 0 {
+		sign, n = "-", -n
+	}
+	frac := strconv.FormatInt(n%unit+unit, 10)[1:]
+	return sign + strconv.FormatInt(n/unit, 10) + "." + frac[:places]
+}

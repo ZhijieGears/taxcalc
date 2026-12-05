@@ -1,0 +1,556 @@
+{
+ "operation": "assessIncomeTax",
+ "note": "中国：综合所得年度汇算（中华人民共和国个人所得税法 第六条，个人所得税综合所得汇算清缴管理办法 国家税务总局令第57号 第三条的公式）。期望值由独立的 Decimal 实现按公式算出；税额舍入到分。",
+ "cases": [
+  {
+   "params": {
+    "country": "CN"
+   },
+   "item": {
+    "year": 2025,
+    "wages": "360000",
+    "special_deductions": "48000",
+    "special_additional_deductions": "24000",
+    "prepaid": "29000"
+   },
+   "note": "只有工资：360000 − 60000 − 专项扣除 48000 − 专项附加扣除 24000 = 228000，20% 档减 16920",
+   "valid": true,
+   "problems": [],
+   "income_amount": "360000.00",
+   "taxable_income": "228000.00",
+   "rate": "20",
+   "quick_deduction": "16920.00",
+   "tax": "28680.00",
+   "balance": "-320.00",
+   "rules": [
+    {
+     "rule": "iit.comprehensive.income_amount",
+     "region": "",
+     "valid_from": "2019-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "中华人民共和国个人所得税法（2018年修正）",
+       "url": "https://jiangsu.chinatax.gov.cn/art/2018/8/31/art_23636_1794.html"
+      },
+      {
+       "title": "个人所得税扣缴申报管理办法（试行）（国家税务总局公告2018年第61号）",
+       "url": "https://www.gov.cn/gongbao/content/2019/content_5386991.htm"
+      }
+     ]
+    },
+    {
+     "rule": "iit.comprehensive.basic_deduction",
+     "region": "",
+     "valid_from": "2019-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "中华人民共和国个人所得税法（2018年修正）",
+       "url": "https://jiangsu.chinatax.gov.cn/art/2018/8/31/art_23636_1794.html"
+      },
+      {
+       "title": "个人所得税综合所得汇算清缴管理办法（国家税务总局令第57号）",
+       "url": "https://www.gov.cn/zhengce/202502/content_7006605.htm"
+      }
+     ]
+    },
+    {
+     "rule": "iit.comprehensive.scale",
+     "region": "",
+     "valid_from": "2019-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "中华人民共和国个人所得税法（2018年修正）",
+       "url": "https://jiangsu.chinatax.gov.cn/art/2018/8/31/art_23636_1794.html"
+      },
+      {
+       "title": "个人所得税扣缴申报管理办法（试行）（国家税务总局公告2018年第61号）",
+       "url": "https://www.gov.cn/gongbao/content/2019/content_5386991.htm"
+      }
+     ]
+    }
+   ],
+   "rules_version": "2026.12.05"
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "item": {
+    "year": 2025,
+    "wages": "120000",
+    "labour": "30000",
+    "author": "10000",
+    "royalty": "5000",
+    "special_deductions": "12000",
+    "prepaid": "3000"
+   },
+   "note": "工资与劳务报酬、稿酬、特许权使用费：劳务与特许权按 80%，稿酬再按 70%",
+   "valid": true,
+   "problems": [],
+   "income_amount": "153600.00",
+   "taxable_income": "81600.00",
+   "rate": "10",
+   "quick_deduction": "2520.00",
+   "tax": "5640.00",
+   "balance": "2640.00",
+   "rules": [
+    {
+     "rule": "iit.comprehensive.income_amount",
+     "region": "",
+     "valid_from": "2019-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "中华人民共和国个人所得税法（2018年修正）",
+       "url": "https://jiangsu.chinatax.gov.cn/art/2018/8/31/art_23636_1794.html"
+      },
+      {
+       "title": "个人所得税扣缴申报管理办法（试行）（国家税务总局公告2018年第61号）",
+       "url": "https://www.gov.cn/gongbao/content/2019/content_5386991.htm"
+      }
+     ]
+    },
+    {
+     "rule": "iit.comprehensive.basic_deduction",
+     "region": "",
+     "valid_from": "2019-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "中华人民共和国个人所得税法（2018年修正）",
+       "url": "https://jiangsu.chinatax.gov.cn/art/2018/8/31/art_23636_1794.html"
+      },
+      {
+       "title": "个人所得税综合所得汇算清缴管理办法（国家税务总局令第57号）",
+       "url": "https://www.gov.cn/zhengce/202502/content_7006605.htm"
+      }
+     ]
+    },
+    {
+     "rule": "iit.comprehensive.scale",
+     "region": "",
+     "valid_from": "2019-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "中华人民共和国个人所得税法（2018年修正）",
+       "url": "https://jiangsu.chinatax.gov.cn/art/2018/8/31/art_23636_1794.html"
+      },
+      {
+       "title": "个人所得税扣缴申报管理办法（试行）（国家税务总局公告2018年第61号）",
+       "url": "https://www.gov.cn/gongbao/content/2019/content_5386991.htm"
+      }
+     ]
+    }
+   ],
+   "rules_version": "2026.12.05"
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "item": {
+    "year": 2025,
+    "wages": "96000"
+   },
+   "note": "应纳税所得额正好 36000 元：3%",
+   "valid": true,
+   "problems": [],
+   "income_amount": "96000.00",
+   "taxable_income": "36000.00",
+   "rate": "3",
+   "quick_deduction": "0.00",
+   "tax": "1080.00",
+   "balance": "1080.00",
+   "rules": [
+    {
+     "rule": "iit.comprehensive.income_amount",
+     "region": "",
+     "valid_from": "2019-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "中华人民共和国个人所得税法（2018年修正）",
+       "url": "https://jiangsu.chinatax.gov.cn/art/2018/8/31/art_23636_1794.html"
+      },
+      {
+       "title": "个人所得税扣缴申报管理办法（试行）（国家税务总局公告2018年第61号）",
+       "url": "https://www.gov.cn/gongbao/content/2019/content_5386991.htm"
+      }
+     ]
+    },
+    {
+     "rule": "iit.comprehensive.basic_deduction",
+     "region": "",
+     "valid_from": "2019-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "中华人民共和国个人所得税法（2018年修正）",
+       "url": "https://jiangsu.chinatax.gov.cn/art/2018/8/31/art_23636_1794.html"
+      },
+      {
+       "title": "个人所得税综合所得汇算清缴管理办法（国家税务总局令第57号）",
+       "url": "https://www.gov.cn/zhengce/202502/content_7006605.htm"
+      }
+     ]
+    },
+    {
+     "rule": "iit.comprehensive.scale",
+     "region": "",
+     "valid_from": "2019-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "中华人民共和国个人所得税法（2018年修正）",
+       "url": "https://jiangsu.chinatax.gov.cn/art/2018/8/31/art_23636_1794.html"
+      },
+      {
+       "title": "个人所得税扣缴申报管理办法（试行）（国家税务总局公告2018年第61号）",
+       "url": "https://www.gov.cn/gongbao/content/2019/content_5386991.htm"
+      }
+     ]
+    }
+   ],
+   "rules_version": "2026.12.05"
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "item": {
+    "year": 2025,
+    "wages": "96000.01"
+   },
+   "note": "应纳税所得额 36000.01 元：10% 档",
+   "valid": true,
+   "problems": [],
+   "income_amount": "96000.01",
+   "taxable_income": "36000.01",
+   "rate": "10",
+   "quick_deduction": "2520.00",
+   "tax": "1080.00",
+   "balance": "1080.00",
+   "rules": [
+    {
+     "rule": "iit.comprehensive.income_amount",
+     "region": "",
+     "valid_from": "2019-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "中华人民共和国个人所得税法（2018年修正）",
+       "url": "https://jiangsu.chinatax.gov.cn/art/2018/8/31/art_23636_1794.html"
+      },
+      {
+       "title": "个人所得税扣缴申报管理办法（试行）（国家税务总局公告2018年第61号）",
+       "url": "https://www.gov.cn/gongbao/content/2019/content_5386991.htm"
+      }
+     ]
+    },
+    {
+     "rule": "iit.comprehensive.basic_deduction",
+     "region": "",
+     "valid_from": "2019-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "中华人民共和国个人所得税法（2018年修正）",
+       "url": "https://jiangsu.chinatax.gov.cn/art/2018/8/31/art_23636_1794.html"
+      },
+      {
+       "title": "个人所得税综合所得汇算清缴管理办法（国家税务总局令第57号）",
+       "url": "https://www.gov.cn/zhengce/202502/content_7006605.htm"
+      }
+     ]
+    },
+    {
+     "rule": "iit.comprehensive.scale",
+     "region": "",
+     "valid_from": "2019-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "中华人民共和国个人所得税法（2018年修正）",
+       "url": "https://jiangsu.chinatax.gov.cn/art/2018/8/31/art_23636_1794.html"
+      },
+      {
+       "title": "个人所得税扣缴申报管理办法（试行）（国家税务总局公告2018年第61号）",
+       "url": "https://www.gov.cn/gongbao/content/2019/content_5386991.htm"
+      }
+     ]
+    }
+   ],
+   "rules_version": "2026.12.05"
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "item": {
+    "year": 2025,
+    "wages": "50000",
+    "prepaid": "120"
+   },
+   "note": "收入不超过扣除：税额 0，预缴的全部退回（balance 为负）",
+   "valid": true,
+   "problems": [],
+   "income_amount": "50000.00",
+   "taxable_income": "-10000.00",
+   "rate": "3",
+   "quick_deduction": "0.00",
+   "tax": "0.00",
+   "balance": "-120.00",
+   "rules": [
+    {
+     "rule": "iit.comprehensive.income_amount",
+     "region": "",
+     "valid_from": "2019-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "中华人民共和国个人所得税法（2018年修正）",
+       "url": "https://jiangsu.chinatax.gov.cn/art/2018/8/31/art_23636_1794.html"
+      },
+      {
+       "title": "个人所得税扣缴申报管理办法（试行）（国家税务总局公告2018年第61号）",
+       "url": "https://www.gov.cn/gongbao/content/2019/content_5386991.htm"
+      }
+     ]
+    },
+    {
+     "rule": "iit.comprehensive.basic_deduction",
+     "region": "",
+     "valid_from": "2019-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "中华人民共和国个人所得税法（2018年修正）",
+       "url": "https://jiangsu.chinatax.gov.cn/art/2018/8/31/art_23636_1794.html"
+      },
+      {
+       "title": "个人所得税综合所得汇算清缴管理办法（国家税务总局令第57号）",
+       "url": "https://www.gov.cn/zhengce/202502/content_7006605.htm"
+      }
+     ]
+    },
+    {
+     "rule": "iit.comprehensive.scale",
+     "region": "",
+     "valid_from": "2019-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "中华人民共和国个人所得税法（2018年修正）",
+       "url": "https://jiangsu.chinatax.gov.cn/art/2018/8/31/art_23636_1794.html"
+      },
+      {
+       "title": "个人所得税扣缴申报管理办法（试行）（国家税务总局公告2018年第61号）",
+       "url": "https://www.gov.cn/gongbao/content/2019/content_5386991.htm"
+      }
+     ]
+    }
+   ],
+   "rules_version": "2026.12.05"
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "item": {
+    "year": 2025,
+    "wages": "500000",
+    "exempt_income": "10000",
+    "special_deductions": "60000",
+    "special_additional_deductions": "36000",
+    "other_deductions": "12000",
+    "donations": "20000",
+    "reliefs": "1000",
+    "prepaid": "50000"
+   },
+   "note": "捐赠、其他扣除、免税收入与减免税额",
+   "valid": true,
+   "problems": [],
+   "income_amount": "500000.00",
+   "taxable_income": "302000.00",
+   "rate": "25",
+   "quick_deduction": "31920.00",
+   "tax": "42580.00",
+   "balance": "-7420.00",
+   "rules": [
+    {
+     "rule": "iit.comprehensive.income_amount",
+     "region": "",
+     "valid_from": "2019-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "中华人民共和国个人所得税法（2018年修正）",
+       "url": "https://jiangsu.chinatax.gov.cn/art/2018/8/31/art_23636_1794.html"
+      },
+      {
+       "title": "个人所得税扣缴申报管理办法（试行）（国家税务总局公告2018年第61号）",
+       "url": "https://www.gov.cn/gongbao/content/2019/content_5386991.htm"
+      }
+     ]
+    },
+    {
+     "rule": "iit.comprehensive.basic_deduction",
+     "region": "",
+     "valid_from": "2019-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "中华人民共和国个人所得税法（2018年修正）",
+       "url": "https://jiangsu.chinatax.gov.cn/art/2018/8/31/art_23636_1794.html"
+      },
+      {
+       "title": "个人所得税综合所得汇算清缴管理办法（国家税务总局令第57号）",
+       "url": "https://www.gov.cn/zhengce/202502/content_7006605.htm"
+      }
+     ]
+    },
+    {
+     "rule": "iit.comprehensive.scale",
+     "region": "",
+     "valid_from": "2019-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "中华人民共和国个人所得税法（2018年修正）",
+       "url": "https://jiangsu.chinatax.gov.cn/art/2018/8/31/art_23636_1794.html"
+      },
+      {
+       "title": "个人所得税扣缴申报管理办法（试行）（国家税务总局公告2018年第61号）",
+       "url": "https://www.gov.cn/gongbao/content/2019/content_5386991.htm"
+      }
+     ]
+    }
+   ],
+   "rules_version": "2026.12.05"
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "item": {
+    "year": 2025,
+    "wages": "2000000",
+    "prepaid": "700000"
+   },
+   "note": "最高档",
+   "valid": true,
+   "problems": [],
+   "income_amount": "2000000.00",
+   "taxable_income": "1940000.00",
+   "rate": "45",
+   "quick_deduction": "181920.00",
+   "tax": "691080.00",
+   "balance": "-8920.00",
+   "rules": [
+    {
+     "rule": "iit.comprehensive.income_amount",
+     "region": "",
+     "valid_from": "2019-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "中华人民共和国个人所得税法（2018年修正）",
+       "url": "https://jiangsu.chinatax.gov.cn/art/2018/8/31/art_23636_1794.html"
+      },
+      {
+       "title": "个人所得税扣缴申报管理办法（试行）（国家税务总局公告2018年第61号）",
+       "url": "https://www.gov.cn/gongbao/content/2019/content_5386991.htm"
+      }
+     ]
+    },
+    {
+     "rule": "iit.comprehensive.basic_deduction",
+     "region": "",
+     "valid_from": "2019-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "中华人民共和国个人所得税法（2018年修正）",
+       "url": "https://jiangsu.chinatax.gov.cn/art/2018/8/31/art_23636_1794.html"
+      },
+      {
+       "title": "个人所得税综合所得汇算清缴管理办法（国家税务总局令第57号）",
+       "url": "https://www.gov.cn/zhengce/202502/content_7006605.htm"
+      }
+     ]
+    },
+    {
+     "rule": "iit.comprehensive.scale",
+     "region": "",
+     "valid_from": "2019-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "中华人民共和国个人所得税法（2018年修正）",
+       "url": "https://jiangsu.chinatax.gov.cn/art/2018/8/31/art_23636_1794.html"
+      },
+      {
+       "title": "个人所得税扣缴申报管理办法（试行）（国家税务总局公告2018年第61号）",
+       "url": "https://www.gov.cn/gongbao/content/2019/content_5386991.htm"
+      }
+     ]
+    }
+   ],
+   "rules_version": "2026.12.05"
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "item": {
+    "year": 2018,
+    "wages": "100000"
+   },
+   "note": "2018 纳税年度没有这套规则：range",
+   "valid": false,
+   "problems": [
+    {
+     "code": "range",
+     "field": "year"
+    }
+   ],
+   "income_amount": "",
+   "taxable_income": "",
+   "rate": "",
+   "quick_deduction": "",
+   "tax": "",
+   "balance": "",
+   "rules": [],
+   "rules_version": ""
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "item": {
+    "year": 2025,
+    "wages": "abc"
+   },
+   "note": "金额不合法",
+   "valid": false,
+   "problems": [
+    {
+     "code": "amount",
+     "field": "wages"
+    }
+   ],
+   "income_amount": "",
+   "taxable_income": "",
+   "rate": "",
+   "quick_deduction": "",
+   "tax": "",
+   "balance": "",
+   "rules": [],
+   "rules_version": ""
+  }
+ ]
+}

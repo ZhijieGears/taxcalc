@@ -1,0 +1,1410 @@
+{
+ "operation": "withholdIncomeTax",
+ "note": "中国：工资薪金的累计预扣法（国家税务总局公告2018年第61号 第六条与预扣率表一，公告2020年第19号）、全年一次性奖金单独计税（财税〔2018〕164号与月度税率表，公告2021年第42号、2023年第30号）、劳务报酬、稿酬与特许权使用费的预扣（公告2018年第61号 第八条与预扣率表二）。前三条是公开的例题；其余由公式在边界上构造，期望值由独立的 Decimal 实现算出。税额舍入到分（四舍五入）。",
+ "cases": [
+  {
+   "params": {
+    "country": "CN"
+   },
+   "item": {
+    "date": "2019-01-28",
+    "income_type": "wages",
+    "income": "30000",
+    "months": 1,
+    "special_deductions": "4500",
+    "special_additional_deductions": "2000",
+    "withheld": "0"
+   },
+   "note": "例题：某职员每月应发工资30000元，专项扣除4500元，专项附加扣除2000元（中国政府网 2019-02-19《工资一样税不相同，玄机在这》，https://www.gov.cn/zhengce/2019-02/19/content_5366661.htm）：第1个月 555.00 元",
+   "valid": true,
+   "problems": [],
+   "tax": "555.00",
+   "taxable_income": "18500.00",
+   "rate": "3",
+   "quick_deduction": "0.00",
+   "cumulative_tax": "555.00",
+   "rules": [
+    {
+     "rule": "iit.wages.monthly_deduction",
+     "region": "",
+     "valid_from": "2019-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "个人所得税扣缴申报管理办法（试行）（国家税务总局公告2018年第61号）",
+       "url": "https://www.gov.cn/gongbao/content/2019/content_5386991.htm"
+      }
+     ]
+    },
+    {
+     "rule": "iit.wages.withholding_scale",
+     "region": "",
+     "valid_from": "2019-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "个人所得税扣缴申报管理办法（试行）（国家税务总局公告2018年第61号）",
+       "url": "https://www.gov.cn/gongbao/content/2019/content_5386991.htm"
+      }
+     ]
+    }
+   ],
+   "rules_version": "2026.12.05"
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "item": {
+    "date": "2019-02-28",
+    "income_type": "wages",
+    "income": "60000",
+    "months": 2,
+    "special_deductions": "9000",
+    "special_additional_deductions": "4000",
+    "withheld": "555"
+   },
+   "note": "例题：某职员每月应发工资30000元，专项扣除4500元，专项附加扣除2000元（中国政府网 2019-02-19《工资一样税不相同，玄机在这》，https://www.gov.cn/zhengce/2019-02/19/content_5366661.htm）：第2个月 625.00 元",
+   "valid": true,
+   "problems": [],
+   "tax": "625.00",
+   "taxable_income": "37000.00",
+   "rate": "10",
+   "quick_deduction": "2520.00",
+   "cumulative_tax": "1180.00",
+   "rules": [
+    {
+     "rule": "iit.wages.monthly_deduction",
+     "region": "",
+     "valid_from": "2019-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "个人所得税扣缴申报管理办法（试行）（国家税务总局公告2018年第61号）",
+       "url": "https://www.gov.cn/gongbao/content/2019/content_5386991.htm"
+      }
+     ]
+    },
+    {
+     "rule": "iit.wages.withholding_scale",
+     "region": "",
+     "valid_from": "2019-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "个人所得税扣缴申报管理办法（试行）（国家税务总局公告2018年第61号）",
+       "url": "https://www.gov.cn/gongbao/content/2019/content_5386991.htm"
+      }
+     ]
+    }
+   ],
+   "rules_version": "2026.12.05"
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "item": {
+    "date": "2019-03-28",
+    "income_type": "wages",
+    "income": "90000",
+    "months": 3,
+    "special_deductions": "13500",
+    "special_additional_deductions": "6000",
+    "withheld": "1180"
+   },
+   "note": "例题：某职员每月应发工资30000元，专项扣除4500元，专项附加扣除2000元（中国政府网 2019-02-19《工资一样税不相同，玄机在这》，https://www.gov.cn/zhengce/2019-02/19/content_5366661.htm）：第3个月 1850.00 元",
+   "valid": true,
+   "problems": [],
+   "tax": "1850.00",
+   "taxable_income": "55500.00",
+   "rate": "10",
+   "quick_deduction": "2520.00",
+   "cumulative_tax": "3030.00",
+   "rules": [
+    {
+     "rule": "iit.wages.monthly_deduction",
+     "region": "",
+     "valid_from": "2019-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "个人所得税扣缴申报管理办法（试行）（国家税务总局公告2018年第61号）",
+       "url": "https://www.gov.cn/gongbao/content/2019/content_5386991.htm"
+      }
+     ]
+    },
+    {
+     "rule": "iit.wages.withholding_scale",
+     "region": "",
+     "valid_from": "2019-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "个人所得税扣缴申报管理办法（试行）（国家税务总局公告2018年第61号）",
+       "url": "https://www.gov.cn/gongbao/content/2019/content_5386991.htm"
+      }
+     ]
+    }
+   ],
+   "rules_version": "2026.12.05"
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "item": {
+    "date": "2026-03-31",
+    "income_type": "wages",
+    "income": "51000",
+    "months": 3
+   },
+   "note": "累计应纳税所得额正好 36000 元：仍是 3% 档（预扣率表一“不超过36000元”）",
+   "valid": true,
+   "problems": [],
+   "tax": "1080.00",
+   "taxable_income": "36000.00",
+   "rate": "3",
+   "quick_deduction": "0.00",
+   "cumulative_tax": "1080.00",
+   "rules": [
+    {
+     "rule": "iit.wages.monthly_deduction",
+     "region": "",
+     "valid_from": "2019-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "个人所得税扣缴申报管理办法（试行）（国家税务总局公告2018年第61号）",
+       "url": "https://www.gov.cn/gongbao/content/2019/content_5386991.htm"
+      }
+     ]
+    },
+    {
+     "rule": "iit.wages.withholding_scale",
+     "region": "",
+     "valid_from": "2019-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "个人所得税扣缴申报管理办法（试行）（国家税务总局公告2018年第61号）",
+       "url": "https://www.gov.cn/gongbao/content/2019/content_5386991.htm"
+      }
+     ]
+    }
+   ],
+   "rules_version": "2026.12.05"
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "item": {
+    "date": "2026-03-31",
+    "income_type": "wages",
+    "income": "51000.01",
+    "months": 3
+   },
+   "note": "累计应纳税所得额 36000.01 元：进入 10% 档，36000.01×10%−2520=1080.001，舍入到分 1080.00",
+   "valid": true,
+   "problems": [],
+   "tax": "1080.00",
+   "taxable_income": "36000.01",
+   "rate": "10",
+   "quick_deduction": "2520.00",
+   "cumulative_tax": "1080.00",
+   "rules": [
+    {
+     "rule": "iit.wages.monthly_deduction",
+     "region": "",
+     "valid_from": "2019-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "个人所得税扣缴申报管理办法（试行）（国家税务总局公告2018年第61号）",
+       "url": "https://www.gov.cn/gongbao/content/2019/content_5386991.htm"
+      }
+     ]
+    },
+    {
+     "rule": "iit.wages.withholding_scale",
+     "region": "",
+     "valid_from": "2019-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "个人所得税扣缴申报管理办法（试行）（国家税务总局公告2018年第61号）",
+       "url": "https://www.gov.cn/gongbao/content/2019/content_5386991.htm"
+      }
+     ]
+    }
+   ],
+   "rules_version": "2026.12.05"
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "item": {
+    "date": "2026-12-31",
+    "income_type": "wages",
+    "income": "1060000",
+    "months": 12
+   },
+   "note": "最高档：累计应纳税所得额 1000000 元，45% 减 181920",
+   "valid": true,
+   "problems": [],
+   "tax": "268080.00",
+   "taxable_income": "1000000.00",
+   "rate": "45",
+   "quick_deduction": "181920.00",
+   "cumulative_tax": "268080.00",
+   "rules": [
+    {
+     "rule": "iit.wages.monthly_deduction",
+     "region": "",
+     "valid_from": "2019-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "个人所得税扣缴申报管理办法（试行）（国家税务总局公告2018年第61号）",
+       "url": "https://www.gov.cn/gongbao/content/2019/content_5386991.htm"
+      }
+     ]
+    },
+    {
+     "rule": "iit.wages.withholding_scale",
+     "region": "",
+     "valid_from": "2019-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "个人所得税扣缴申报管理办法（试行）（国家税务总局公告2018年第61号）",
+       "url": "https://www.gov.cn/gongbao/content/2019/content_5386991.htm"
+      }
+     ]
+    }
+   ],
+   "rules_version": "2026.12.05"
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "item": {
+    "date": "2026-01-31",
+    "income_type": "wages",
+    "income": "3000",
+    "months": 1
+   },
+   "note": "累计应纳税所得额为负：税额为 0",
+   "valid": true,
+   "problems": [],
+   "tax": "0.00",
+   "taxable_income": "-2000.00",
+   "rate": "3",
+   "quick_deduction": "0.00",
+   "cumulative_tax": "0.00",
+   "rules": [
+    {
+     "rule": "iit.wages.monthly_deduction",
+     "region": "",
+     "valid_from": "2019-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "个人所得税扣缴申报管理办法（试行）（国家税务总局公告2018年第61号）",
+       "url": "https://www.gov.cn/gongbao/content/2019/content_5386991.htm"
+      }
+     ]
+    },
+    {
+     "rule": "iit.wages.withholding_scale",
+     "region": "",
+     "valid_from": "2019-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "个人所得税扣缴申报管理办法（试行）（国家税务总局公告2018年第61号）",
+       "url": "https://www.gov.cn/gongbao/content/2019/content_5386991.htm"
+      }
+     ]
+    }
+   ],
+   "rules_version": "2026.12.05"
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "item": {
+    "date": "2026-06-30",
+    "income_type": "wages",
+    "income": "60000",
+    "months": 6,
+    "special_deductions": "6000",
+    "withheld": "2000"
+   },
+   "note": "本期余额为负（前几月多预扣）：暂不退税，本期 0（公告2018年第61号 第六条）",
+   "valid": true,
+   "problems": [],
+   "tax": "0.00",
+   "taxable_income": "24000.00",
+   "rate": "3",
+   "quick_deduction": "0.00",
+   "cumulative_tax": "720.00",
+   "rules": [
+    {
+     "rule": "iit.wages.monthly_deduction",
+     "region": "",
+     "valid_from": "2019-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "个人所得税扣缴申报管理办法（试行）（国家税务总局公告2018年第61号）",
+       "url": "https://www.gov.cn/gongbao/content/2019/content_5386991.htm"
+      }
+     ]
+    },
+    {
+     "rule": "iit.wages.withholding_scale",
+     "region": "",
+     "valid_from": "2019-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "个人所得税扣缴申报管理办法（试行）（国家税务总局公告2018年第61号）",
+       "url": "https://www.gov.cn/gongbao/content/2019/content_5386991.htm"
+      }
+     ]
+    }
+   ],
+   "rules_version": "2026.12.05"
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "item": {
+    "date": "2026-04-30",
+    "income_type": "wages",
+    "income": "80000",
+    "months": 4,
+    "special_deductions": "8000",
+    "special_additional_deductions": "4000",
+    "other_deductions": "1000",
+    "exempt_income": "2000",
+    "reliefs": "300",
+    "withheld": "1000"
+   },
+   "note": "累计减免税额从累计税额中减去",
+   "valid": true,
+   "problems": [],
+   "tax": "680.00",
+   "taxable_income": "45000.00",
+   "rate": "10",
+   "quick_deduction": "2520.00",
+   "cumulative_tax": "1680.00",
+   "rules": [
+    {
+     "rule": "iit.wages.monthly_deduction",
+     "region": "",
+     "valid_from": "2019-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "个人所得税扣缴申报管理办法（试行）（国家税务总局公告2018年第61号）",
+       "url": "https://www.gov.cn/gongbao/content/2019/content_5386991.htm"
+      }
+     ]
+    },
+    {
+     "rule": "iit.wages.withholding_scale",
+     "region": "",
+     "valid_from": "2019-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "个人所得税扣缴申报管理办法（试行）（国家税务总局公告2018年第61号）",
+       "url": "https://www.gov.cn/gongbao/content/2019/content_5386991.htm"
+      }
+     ]
+    }
+   ],
+   "rules_version": "2026.12.05"
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "item": {
+    "date": "2026-05-31",
+    "income_type": "wages",
+    "income": "50000",
+    "months": 5,
+    "full_year_deduction": true
+   },
+   "note": "公告2020年第19号：上年各月在本单位申报且全年收入不超过6万元的，1月起累计减除费用按60000元；累计收入未超过6万元的月份不预扣",
+   "valid": true,
+   "problems": [],
+   "tax": "0.00",
+   "taxable_income": "-10000.00",
+   "rate": "3",
+   "quick_deduction": "0.00",
+   "cumulative_tax": "0.00",
+   "rules": [
+    {
+     "rule": "iit.wages.monthly_deduction",
+     "region": "",
+     "valid_from": "2019-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "个人所得税扣缴申报管理办法（试行）（国家税务总局公告2018年第61号）",
+       "url": "https://www.gov.cn/gongbao/content/2019/content_5386991.htm"
+      }
+     ]
+    },
+    {
+     "rule": "iit.wages.full_year_deduction",
+     "region": "",
+     "valid_from": "2021-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "国家税务总局关于进一步简便优化部分纳税人个人所得税预扣预缴方法的公告（国家税务总局公告2020年第19号）",
+       "url": "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5194953/content.html"
+      }
+     ]
+    },
+    {
+     "rule": "iit.wages.withholding_scale",
+     "region": "",
+     "valid_from": "2019-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "个人所得税扣缴申报管理办法（试行）（国家税务总局公告2018年第61号）",
+       "url": "https://www.gov.cn/gongbao/content/2019/content_5386991.htm"
+      }
+     ]
+    }
+   ],
+   "rules_version": "2026.12.05"
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "item": {
+    "date": "2026-07-31",
+    "income_type": "wages",
+    "income": "70000",
+    "months": 7,
+    "full_year_deduction": true
+   },
+   "note": "公告2020年第19号：累计收入超过6万元的当月起预扣",
+   "valid": true,
+   "problems": [],
+   "tax": "300.00",
+   "taxable_income": "10000.00",
+   "rate": "3",
+   "quick_deduction": "0.00",
+   "cumulative_tax": "300.00",
+   "rules": [
+    {
+     "rule": "iit.wages.monthly_deduction",
+     "region": "",
+     "valid_from": "2019-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "个人所得税扣缴申报管理办法（试行）（国家税务总局公告2018年第61号）",
+       "url": "https://www.gov.cn/gongbao/content/2019/content_5386991.htm"
+      }
+     ]
+    },
+    {
+     "rule": "iit.wages.full_year_deduction",
+     "region": "",
+     "valid_from": "2021-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "国家税务总局关于进一步简便优化部分纳税人个人所得税预扣预缴方法的公告（国家税务总局公告2020年第19号）",
+       "url": "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5194953/content.html"
+      }
+     ]
+    },
+    {
+     "rule": "iit.wages.withholding_scale",
+     "region": "",
+     "valid_from": "2019-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "个人所得税扣缴申报管理办法（试行）（国家税务总局公告2018年第61号）",
+       "url": "https://www.gov.cn/gongbao/content/2019/content_5386991.htm"
+      }
+     ]
+    }
+   ],
+   "rules_version": "2026.12.05"
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "item": {
+    "date": "2020-07-31",
+    "income_type": "wages",
+    "income": "70000",
+    "months": 7,
+    "full_year_deduction": true
+   },
+   "note": "公告2020年第19号自2021-01-01起施行，2020 年用它报 range",
+   "valid": false,
+   "problems": [
+    {
+     "code": "range",
+     "field": "full_year_deduction"
+    }
+   ],
+   "tax": "",
+   "taxable_income": "",
+   "rate": "",
+   "quick_deduction": "",
+   "cumulative_tax": "",
+   "rules": [],
+   "rules_version": ""
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "item": {
+    "date": "2018-12-31",
+    "income_type": "wages",
+    "income": "70000",
+    "months": 12
+   },
+   "note": "2019-01-01 以前没有累计预扣法的规则：range",
+   "valid": false,
+   "problems": [
+    {
+     "code": "range",
+     "field": "date"
+    }
+   ],
+   "tax": "",
+   "taxable_income": "",
+   "rate": "",
+   "quick_deduction": "",
+   "cumulative_tax": "",
+   "rules": [],
+   "rules_version": ""
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "item": {
+    "date": "2026-01-31",
+    "income_type": "wages",
+    "income": "10000"
+   },
+   "note": "工资缺 months",
+   "valid": false,
+   "problems": [
+    {
+     "code": "missing",
+     "field": "months"
+    }
+   ],
+   "tax": "",
+   "taxable_income": "",
+   "rate": "",
+   "quick_deduction": "",
+   "cumulative_tax": "",
+   "rules": [],
+   "rules_version": ""
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "item": {
+    "date": "2026-01-31",
+    "income_type": "wages",
+    "income": "10000",
+    "months": 13
+   },
+   "note": "months 超出 1–12",
+   "valid": false,
+   "problems": [
+    {
+     "code": "months",
+     "field": "months"
+    }
+   ],
+   "tax": "",
+   "taxable_income": "",
+   "rate": "",
+   "quick_deduction": "",
+   "cumulative_tax": "",
+   "rules": [],
+   "rules_version": ""
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "item": {
+    "date": "2026-02-30",
+    "income_type": "wages",
+    "income": "10000.001",
+    "months": 1,
+    "special_deductions": "-1"
+   },
+   "note": "金额超过两位小数、负数、日期不合法",
+   "valid": false,
+   "problems": [
+    {
+     "code": "date",
+     "field": "date"
+    },
+    {
+     "code": "amount",
+     "field": "income"
+    },
+    {
+     "code": "amount",
+     "field": "special_deductions"
+    }
+   ],
+   "tax": "",
+   "taxable_income": "",
+   "rate": "",
+   "quick_deduction": "",
+   "cumulative_tax": "",
+   "rules": [],
+   "rules_version": ""
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "item": {
+    "date": "2026-01-31",
+    "income_type": "dividend",
+    "income": "10000"
+   },
+   "note": "不认识的所得类型",
+   "valid": false,
+   "problems": [
+    {
+     "code": "income_type",
+     "field": "income_type"
+    }
+   ],
+   "tax": "",
+   "taxable_income": "",
+   "rate": "",
+   "quick_deduction": "",
+   "cumulative_tax": "",
+   "rules": [],
+   "rules_version": ""
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "item": {
+    "date": "2026-01-20",
+    "income_type": "annual_bonus",
+    "income": "36000"
+   },
+   "note": "全年一次性奖金 36000 元：除以 12 得 3000，仍是 3% 档（财税〔2018〕164号 一（一）与公告2023年第30号）",
+   "valid": true,
+   "problems": [],
+   "tax": "1080.00",
+   "taxable_income": "36000.00",
+   "rate": "3",
+   "quick_deduction": "0.00",
+   "cumulative_tax": "",
+   "rules": [
+    {
+     "rule": "iit.bonus.scale",
+     "region": "",
+     "valid_from": "2024-01-01",
+     "valid_until": "2028-01-01",
+     "sources": [
+      {
+       "title": "财政部 税务总局关于延续实施全年一次性奖金个人所得税政策的公告（财政部 税务总局公告2023年第30号）",
+       "url": "https://www.gov.cn/zhengce/zhengceku/202308/content_6900595.htm"
+      },
+      {
+       "title": "按月换算后的综合所得税率表（财税〔2018〕164号附件）",
+       "url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5202364/5202364/files/%E6%8C%89%E6%9C%88%E6%8D%A2%E7%AE%97%E5%90%8E%E7%9A%84%E7%BB%BC%E5%90%88%E6%89%80%E5%BE%97%E7%A8%8E%E7%8E%87%E8%A1%A8.docx"
+      }
+     ]
+    }
+   ],
+   "rules_version": "2026.12.05"
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "item": {
+    "date": "2026-01-20",
+    "income_type": "annual_bonus",
+    "income": "36000.12"
+   },
+   "note": "36000.12 元：除以 12 得 3000.01，进入 10% 档减 210（财税〔2018〕164号 一（一）与公告2023年第30号）",
+   "valid": true,
+   "problems": [],
+   "tax": "3390.01",
+   "taxable_income": "36000.12",
+   "rate": "10",
+   "quick_deduction": "210.00",
+   "cumulative_tax": "",
+   "rules": [
+    {
+     "rule": "iit.bonus.scale",
+     "region": "",
+     "valid_from": "2024-01-01",
+     "valid_until": "2028-01-01",
+     "sources": [
+      {
+       "title": "财政部 税务总局关于延续实施全年一次性奖金个人所得税政策的公告（财政部 税务总局公告2023年第30号）",
+       "url": "https://www.gov.cn/zhengce/zhengceku/202308/content_6900595.htm"
+      },
+      {
+       "title": "按月换算后的综合所得税率表（财税〔2018〕164号附件）",
+       "url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5202364/5202364/files/%E6%8C%89%E6%9C%88%E6%8D%A2%E7%AE%97%E5%90%8E%E7%9A%84%E7%BB%BC%E5%90%88%E6%89%80%E5%BE%97%E7%A8%8E%E7%8E%87%E8%A1%A8.docx"
+      }
+     ]
+    }
+   ],
+   "rules_version": "2026.12.05"
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "item": {
+    "date": "2026-01-20",
+    "income_type": "annual_bonus",
+    "income": "144000"
+   },
+   "note": "144000 元：12000，10% 档（财税〔2018〕164号 一（一）与公告2023年第30号）",
+   "valid": true,
+   "problems": [],
+   "tax": "14190.00",
+   "taxable_income": "144000.00",
+   "rate": "10",
+   "quick_deduction": "210.00",
+   "cumulative_tax": "",
+   "rules": [
+    {
+     "rule": "iit.bonus.scale",
+     "region": "",
+     "valid_from": "2024-01-01",
+     "valid_until": "2028-01-01",
+     "sources": [
+      {
+       "title": "财政部 税务总局关于延续实施全年一次性奖金个人所得税政策的公告（财政部 税务总局公告2023年第30号）",
+       "url": "https://www.gov.cn/zhengce/zhengceku/202308/content_6900595.htm"
+      },
+      {
+       "title": "按月换算后的综合所得税率表（财税〔2018〕164号附件）",
+       "url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5202364/5202364/files/%E6%8C%89%E6%9C%88%E6%8D%A2%E7%AE%97%E5%90%8E%E7%9A%84%E7%BB%BC%E5%90%88%E6%89%80%E5%BE%97%E7%A8%8E%E7%8E%87%E8%A1%A8.docx"
+      }
+     ]
+    }
+   ],
+   "rules_version": "2026.12.05"
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "item": {
+    "date": "2026-01-20",
+    "income_type": "annual_bonus",
+    "income": "1200000"
+   },
+   "note": "1200000 元：100000，45% 档减 15160（财税〔2018〕164号 一（一）与公告2023年第30号）",
+   "valid": true,
+   "problems": [],
+   "tax": "524840.00",
+   "taxable_income": "1200000.00",
+   "rate": "45",
+   "quick_deduction": "15160.00",
+   "cumulative_tax": "",
+   "rules": [
+    {
+     "rule": "iit.bonus.scale",
+     "region": "",
+     "valid_from": "2024-01-01",
+     "valid_until": "2028-01-01",
+     "sources": [
+      {
+       "title": "财政部 税务总局关于延续实施全年一次性奖金个人所得税政策的公告（财政部 税务总局公告2023年第30号）",
+       "url": "https://www.gov.cn/zhengce/zhengceku/202308/content_6900595.htm"
+      },
+      {
+       "title": "按月换算后的综合所得税率表（财税〔2018〕164号附件）",
+       "url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5202364/5202364/files/%E6%8C%89%E6%9C%88%E6%8D%A2%E7%AE%97%E5%90%8E%E7%9A%84%E7%BB%BC%E5%90%88%E6%89%80%E5%BE%97%E7%A8%8E%E7%8E%87%E8%A1%A8.docx"
+      }
+     ]
+    }
+   ],
+   "rules_version": "2026.12.05"
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "item": {
+    "date": "2028-01-20",
+    "income_type": "annual_bonus",
+    "income": "36000"
+   },
+   "note": "单独计税执行到 2027-12-31（公告2023年第30号）：2028 年报 range",
+   "valid": false,
+   "problems": [
+    {
+     "code": "range",
+     "field": "date"
+    }
+   ],
+   "tax": "",
+   "taxable_income": "",
+   "rate": "",
+   "quick_deduction": "",
+   "cumulative_tax": "",
+   "rules": [],
+   "rules_version": ""
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "item": {
+    "date": "2023-01-20",
+    "income_type": "annual_bonus",
+    "income": "60000"
+   },
+   "note": "2022–2023 年按公告2021年第42号延续",
+   "valid": true,
+   "problems": [],
+   "tax": "5790.00",
+   "taxable_income": "60000.00",
+   "rate": "10",
+   "quick_deduction": "210.00",
+   "cumulative_tax": "",
+   "rules": [
+    {
+     "rule": "iit.bonus.scale",
+     "region": "",
+     "valid_from": "2022-01-01",
+     "valid_until": "2024-01-01",
+     "sources": [
+      {
+       "title": "财政部 税务总局关于延续实施全年一次性奖金等个人所得税优惠政策的公告（财政部 税务总局公告2021年第42号）",
+       "url": "https://www.gov.cn/zhengce/zhengceku/2021-12/31/content_5665897.htm"
+      },
+      {
+       "title": "按月换算后的综合所得税率表（财税〔2018〕164号附件）",
+       "url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5202364/5202364/files/%E6%8C%89%E6%9C%88%E6%8D%A2%E7%AE%97%E5%90%8E%E7%9A%84%E7%BB%BC%E5%90%88%E6%89%80%E5%BE%97%E7%A8%8E%E7%8E%87%E8%A1%A8.docx"
+      }
+     ]
+    }
+   ],
+   "rules_version": "2026.12.05"
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "item": {
+    "date": "2026-01-20",
+    "income_type": "annual_bonus",
+    "income": "36000",
+    "months": 1,
+    "withheld": "0"
+   },
+   "note": "奖金不读累计的字段：给了报 unused",
+   "valid": false,
+   "problems": [
+    {
+     "code": "unused",
+     "field": "months"
+    },
+    {
+     "code": "unused",
+     "field": "withheld"
+    }
+   ],
+   "tax": "",
+   "taxable_income": "",
+   "rate": "",
+   "quick_deduction": "",
+   "cumulative_tax": "",
+   "rules": [],
+   "rules_version": ""
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "item": {
+    "date": "2026-03-15",
+    "income_type": "labour",
+    "income": "2000"
+   },
+   "note": "劳务报酬 2000 元：收入额 2000−800=1200，预扣 240（公告2018年第61号 第八条）",
+   "valid": true,
+   "problems": [],
+   "tax": "240.00",
+   "taxable_income": "1200.00",
+   "rate": "20",
+   "quick_deduction": "0.00",
+   "cumulative_tax": "",
+   "rules": [
+    {
+     "rule": "iit.remuneration.withholding_expense",
+     "region": "",
+     "valid_from": "2019-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "个人所得税扣缴申报管理办法（试行）（国家税务总局公告2018年第61号）",
+       "url": "https://www.gov.cn/gongbao/content/2019/content_5386991.htm"
+      }
+     ]
+    },
+    {
+     "rule": "iit.labour.withholding_scale",
+     "region": "",
+     "valid_from": "2019-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "个人所得税扣缴申报管理办法（试行）（国家税务总局公告2018年第61号）",
+       "url": "https://www.gov.cn/gongbao/content/2019/content_5386991.htm"
+      }
+     ]
+    }
+   ],
+   "rules_version": "2026.12.05"
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "item": {
+    "date": "2026-03-15",
+    "income_type": "labour",
+    "income": "4000"
+   },
+   "note": "4000 元：不超过四千元，减 800（公告2018年第61号 第八条）",
+   "valid": true,
+   "problems": [],
+   "tax": "640.00",
+   "taxable_income": "3200.00",
+   "rate": "20",
+   "quick_deduction": "0.00",
+   "cumulative_tax": "",
+   "rules": [
+    {
+     "rule": "iit.remuneration.withholding_expense",
+     "region": "",
+     "valid_from": "2019-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "个人所得税扣缴申报管理办法（试行）（国家税务总局公告2018年第61号）",
+       "url": "https://www.gov.cn/gongbao/content/2019/content_5386991.htm"
+      }
+     ]
+    },
+    {
+     "rule": "iit.labour.withholding_scale",
+     "region": "",
+     "valid_from": "2019-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "个人所得税扣缴申报管理办法（试行）（国家税务总局公告2018年第61号）",
+       "url": "https://www.gov.cn/gongbao/content/2019/content_5386991.htm"
+      }
+     ]
+    }
+   ],
+   "rules_version": "2026.12.05"
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "item": {
+    "date": "2026-03-15",
+    "income_type": "labour",
+    "income": "4000.01"
+   },
+   "note": "4000.01 元：四千元以上减 20%，收入额 3200.008（公告2018年第61号 第八条）",
+   "valid": true,
+   "problems": [],
+   "tax": "640.00",
+   "taxable_income": "3200.008",
+   "rate": "20",
+   "quick_deduction": "0.00",
+   "cumulative_tax": "",
+   "rules": [
+    {
+     "rule": "iit.remuneration.withholding_expense",
+     "region": "",
+     "valid_from": "2019-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "个人所得税扣缴申报管理办法（试行）（国家税务总局公告2018年第61号）",
+       "url": "https://www.gov.cn/gongbao/content/2019/content_5386991.htm"
+      }
+     ]
+    },
+    {
+     "rule": "iit.labour.withholding_scale",
+     "region": "",
+     "valid_from": "2019-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "个人所得税扣缴申报管理办法（试行）（国家税务总局公告2018年第61号）",
+       "url": "https://www.gov.cn/gongbao/content/2019/content_5386991.htm"
+      }
+     ]
+    }
+   ],
+   "rules_version": "2026.12.05"
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "item": {
+    "date": "2026-03-15",
+    "income_type": "labour",
+    "income": "25000"
+   },
+   "note": "25000 元：收入额 20000，仍是 20% 档（公告2018年第61号 第八条）",
+   "valid": true,
+   "problems": [],
+   "tax": "4000.00",
+   "taxable_income": "20000.00",
+   "rate": "20",
+   "quick_deduction": "0.00",
+   "cumulative_tax": "",
+   "rules": [
+    {
+     "rule": "iit.remuneration.withholding_expense",
+     "region": "",
+     "valid_from": "2019-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "个人所得税扣缴申报管理办法（试行）（国家税务总局公告2018年第61号）",
+       "url": "https://www.gov.cn/gongbao/content/2019/content_5386991.htm"
+      }
+     ]
+    },
+    {
+     "rule": "iit.labour.withholding_scale",
+     "region": "",
+     "valid_from": "2019-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "个人所得税扣缴申报管理办法（试行）（国家税务总局公告2018年第61号）",
+       "url": "https://www.gov.cn/gongbao/content/2019/content_5386991.htm"
+      }
+     ]
+    }
+   ],
+   "rules_version": "2026.12.05"
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "item": {
+    "date": "2026-03-15",
+    "income_type": "labour",
+    "income": "30000"
+   },
+   "note": "30000 元：收入额 24000，30% 档减 2000（公告2018年第61号 第八条）",
+   "valid": true,
+   "problems": [],
+   "tax": "5200.00",
+   "taxable_income": "24000.00",
+   "rate": "30",
+   "quick_deduction": "2000.00",
+   "cumulative_tax": "",
+   "rules": [
+    {
+     "rule": "iit.remuneration.withholding_expense",
+     "region": "",
+     "valid_from": "2019-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "个人所得税扣缴申报管理办法（试行）（国家税务总局公告2018年第61号）",
+       "url": "https://www.gov.cn/gongbao/content/2019/content_5386991.htm"
+      }
+     ]
+    },
+    {
+     "rule": "iit.labour.withholding_scale",
+     "region": "",
+     "valid_from": "2019-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "个人所得税扣缴申报管理办法（试行）（国家税务总局公告2018年第61号）",
+       "url": "https://www.gov.cn/gongbao/content/2019/content_5386991.htm"
+      }
+     ]
+    }
+   ],
+   "rules_version": "2026.12.05"
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "item": {
+    "date": "2026-03-15",
+    "income_type": "labour",
+    "income": "100000"
+   },
+   "note": "100000 元：收入额 80000，40% 档减 7000（公告2018年第61号 第八条）",
+   "valid": true,
+   "problems": [],
+   "tax": "25000.00",
+   "taxable_income": "80000.00",
+   "rate": "40",
+   "quick_deduction": "7000.00",
+   "cumulative_tax": "",
+   "rules": [
+    {
+     "rule": "iit.remuneration.withholding_expense",
+     "region": "",
+     "valid_from": "2019-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "个人所得税扣缴申报管理办法（试行）（国家税务总局公告2018年第61号）",
+       "url": "https://www.gov.cn/gongbao/content/2019/content_5386991.htm"
+      }
+     ]
+    },
+    {
+     "rule": "iit.labour.withholding_scale",
+     "region": "",
+     "valid_from": "2019-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "个人所得税扣缴申报管理办法（试行）（国家税务总局公告2018年第61号）",
+       "url": "https://www.gov.cn/gongbao/content/2019/content_5386991.htm"
+      }
+     ]
+    }
+   ],
+   "rules_version": "2026.12.05"
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "item": {
+    "date": "2026-03-15",
+    "income_type": "labour",
+    "income": "500"
+   },
+   "note": "500 元：收入额为负，税额 0（公告2018年第61号 第八条）",
+   "valid": true,
+   "problems": [],
+   "tax": "0.00",
+   "taxable_income": "-300.00",
+   "rate": "20",
+   "quick_deduction": "0.00",
+   "cumulative_tax": "",
+   "rules": [
+    {
+     "rule": "iit.remuneration.withholding_expense",
+     "region": "",
+     "valid_from": "2019-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "个人所得税扣缴申报管理办法（试行）（国家税务总局公告2018年第61号）",
+       "url": "https://www.gov.cn/gongbao/content/2019/content_5386991.htm"
+      }
+     ]
+    },
+    {
+     "rule": "iit.labour.withholding_scale",
+     "region": "",
+     "valid_from": "2019-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "个人所得税扣缴申报管理办法（试行）（国家税务总局公告2018年第61号）",
+       "url": "https://www.gov.cn/gongbao/content/2019/content_5386991.htm"
+      }
+     ]
+    }
+   ],
+   "rules_version": "2026.12.05"
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "item": {
+    "date": "2026-03-15",
+    "income_type": "author",
+    "income": "40000"
+   },
+   "note": "稿酬 40000 元：收入额 (40000−8000)×70%=22400，预扣 4480（公告2018年第61号 第八条）",
+   "valid": true,
+   "problems": [],
+   "tax": "4480.00",
+   "taxable_income": "22400.00",
+   "rate": "20",
+   "quick_deduction": "0.00",
+   "cumulative_tax": "",
+   "rules": [
+    {
+     "rule": "iit.remuneration.withholding_expense",
+     "region": "",
+     "valid_from": "2019-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "个人所得税扣缴申报管理办法（试行）（国家税务总局公告2018年第61号）",
+       "url": "https://www.gov.cn/gongbao/content/2019/content_5386991.htm"
+      }
+     ]
+    },
+    {
+     "rule": "iit.author.withholding_rate",
+     "region": "",
+     "valid_from": "2019-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "个人所得税扣缴申报管理办法（试行）（国家税务总局公告2018年第61号）",
+       "url": "https://www.gov.cn/gongbao/content/2019/content_5386991.htm"
+      }
+     ]
+    }
+   ],
+   "rules_version": "2026.12.05"
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "item": {
+    "date": "2026-03-15",
+    "income_type": "author",
+    "income": "1000.01"
+   },
+   "note": "稿酬 1000.01 元：收入额 (1000.01−800)×70%=140.007（公告2018年第61号 第八条）",
+   "valid": true,
+   "problems": [],
+   "tax": "28.00",
+   "taxable_income": "140.007",
+   "rate": "20",
+   "quick_deduction": "0.00",
+   "cumulative_tax": "",
+   "rules": [
+    {
+     "rule": "iit.remuneration.withholding_expense",
+     "region": "",
+     "valid_from": "2019-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "个人所得税扣缴申报管理办法（试行）（国家税务总局公告2018年第61号）",
+       "url": "https://www.gov.cn/gongbao/content/2019/content_5386991.htm"
+      }
+     ]
+    },
+    {
+     "rule": "iit.author.withholding_rate",
+     "region": "",
+     "valid_from": "2019-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "个人所得税扣缴申报管理办法（试行）（国家税务总局公告2018年第61号）",
+       "url": "https://www.gov.cn/gongbao/content/2019/content_5386991.htm"
+      }
+     ]
+    }
+   ],
+   "rules_version": "2026.12.05"
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "item": {
+    "date": "2026-03-15",
+    "income_type": "royalty",
+    "income": "5000"
+   },
+   "note": "特许权使用费 5000 元：收入额 4000，预扣 800（公告2018年第61号 第八条）",
+   "valid": true,
+   "problems": [],
+   "tax": "800.00",
+   "taxable_income": "4000.00",
+   "rate": "20",
+   "quick_deduction": "0.00",
+   "cumulative_tax": "",
+   "rules": [
+    {
+     "rule": "iit.remuneration.withholding_expense",
+     "region": "",
+     "valid_from": "2019-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "个人所得税扣缴申报管理办法（试行）（国家税务总局公告2018年第61号）",
+       "url": "https://www.gov.cn/gongbao/content/2019/content_5386991.htm"
+      }
+     ]
+    },
+    {
+     "rule": "iit.royalty.withholding_rate",
+     "region": "",
+     "valid_from": "2019-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "个人所得税扣缴申报管理办法（试行）（国家税务总局公告2018年第61号）",
+       "url": "https://www.gov.cn/gongbao/content/2019/content_5386991.htm"
+      }
+     ]
+    }
+   ],
+   "rules_version": "2026.12.05"
+  }
+ ]
+}
