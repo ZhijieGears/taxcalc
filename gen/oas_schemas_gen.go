@@ -4,6 +4,8 @@ package gen
 
 import (
 	"fmt"
+
+	"github.com/go-faster/errors"
 )
 
 func (s *ProblemStatusCode) Error() string {
@@ -825,6 +827,52 @@ func (o OptString) Or(d string) string {
 	return d
 }
 
+// NewOptVatRounding returns new OptVatRounding with value set to v.
+func NewOptVatRounding(v VatRounding) OptVatRounding {
+	return OptVatRounding{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptVatRounding is optional VatRounding.
+type OptVatRounding struct {
+	Value VatRounding
+	Set   bool
+}
+
+// IsSet returns true if OptVatRounding was set.
+func (o OptVatRounding) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptVatRounding) Reset() {
+	var v VatRounding
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptVatRounding) SetTo(v VatRounding) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptVatRounding) Get() (v VatRounding, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptVatRounding) Or(d VatRounding) VatRounding {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
 // Ref: #/components/schemas/Problem
 type Problem struct {
 	Type   string `json:"type"`
@@ -981,13 +1029,11 @@ func (s *RuleUsed) SetSources(val []Citation) {
 
 // Ref: #/components/schemas/VatItem
 type VatItem struct {
-	// The date the tax falls due (YYYY-MM-DD); it picks the rate.
+	// The date the tax falls due (YYYY-MM-DD); it picks the rates.
 	Date string `json:"date"`
-	// The country's tax category (see the operation).
-	Category string `json:"category"`
-	Amount   Money  `json:"amount"`
-	// Whether amount is the price with the tax.
-	IncludesTax bool `json:"includes_tax"`
+	// Whether the amounts are prices with the tax.
+	IncludesTax bool      `json:"includes_tax"`
+	Lines       []VatLine `json:"lines"`
 }
 
 // GetDate returns the value of Date.
@@ -995,19 +1041,14 @@ func (s *VatItem) GetDate() string {
 	return s.Date
 }
 
-// GetCategory returns the value of Category.
-func (s *VatItem) GetCategory() string {
-	return s.Category
-}
-
-// GetAmount returns the value of Amount.
-func (s *VatItem) GetAmount() Money {
-	return s.Amount
-}
-
 // GetIncludesTax returns the value of IncludesTax.
 func (s *VatItem) GetIncludesTax() bool {
 	return s.IncludesTax
+}
+
+// GetLines returns the value of Lines.
+func (s *VatItem) GetLines() []VatLine {
+	return s.Lines
 }
 
 // SetDate sets the value of Date.
@@ -1015,31 +1056,158 @@ func (s *VatItem) SetDate(val string) {
 	s.Date = val
 }
 
-// SetCategory sets the value of Category.
-func (s *VatItem) SetCategory(val string) {
-	s.Category = val
-}
-
-// SetAmount sets the value of Amount.
-func (s *VatItem) SetAmount(val Money) {
-	s.Amount = val
-}
-
 // SetIncludesTax sets the value of IncludesTax.
 func (s *VatItem) SetIncludesTax(val bool) {
 	s.IncludesTax = val
 }
 
+// SetLines sets the value of Lines.
+func (s *VatItem) SetLines(val []VatLine) {
+	s.Lines = val
+}
+
+// Ref: #/components/schemas/VatLine
+type VatLine struct {
+	// The country's tax category (see calculateVat).
+	Category string `json:"category"`
+	Amount   Money  `json:"amount"`
+}
+
+// GetCategory returns the value of Category.
+func (s *VatLine) GetCategory() string {
+	return s.Category
+}
+
+// GetAmount returns the value of Amount.
+func (s *VatLine) GetAmount() Money {
+	return s.Amount
+}
+
+// SetCategory sets the value of Category.
+func (s *VatLine) SetCategory(val string) {
+	s.Category = val
+}
+
+// SetAmount sets the value of Amount.
+func (s *VatLine) SetAmount(val Money) {
+	s.Amount = val
+}
+
+// Ref: #/components/schemas/VatLineResult
+type VatLineResult struct {
+	Rate Rate `json:"rate"`
+	// Rounding line: the line's net; empty for document.
+	Net string `json:"net"`
+	// Rounding line: the line's tax; empty for document.
+	Tax string `json:"tax"`
+	// Rounding line: the line's gross; empty for document.
+	Gross string `json:"gross"`
+}
+
+// GetRate returns the value of Rate.
+func (s *VatLineResult) GetRate() Rate {
+	return s.Rate
+}
+
+// GetNet returns the value of Net.
+func (s *VatLineResult) GetNet() string {
+	return s.Net
+}
+
+// GetTax returns the value of Tax.
+func (s *VatLineResult) GetTax() string {
+	return s.Tax
+}
+
+// GetGross returns the value of Gross.
+func (s *VatLineResult) GetGross() string {
+	return s.Gross
+}
+
+// SetRate sets the value of Rate.
+func (s *VatLineResult) SetRate(val Rate) {
+	s.Rate = val
+}
+
+// SetNet sets the value of Net.
+func (s *VatLineResult) SetNet(val string) {
+	s.Net = val
+}
+
+// SetTax sets the value of Tax.
+func (s *VatLineResult) SetTax(val string) {
+	s.Tax = val
+}
+
+// SetGross sets the value of Gross.
+func (s *VatLineResult) SetGross(val string) {
+	s.Gross = val
+}
+
+// Ref: #/components/schemas/VatRateTotal
+type VatRateTotal struct {
+	Rate  Rate  `json:"rate"`
+	Net   Money `json:"net"`
+	Tax   Money `json:"tax"`
+	Gross Money `json:"gross"`
+}
+
+// GetRate returns the value of Rate.
+func (s *VatRateTotal) GetRate() Rate {
+	return s.Rate
+}
+
+// GetNet returns the value of Net.
+func (s *VatRateTotal) GetNet() Money {
+	return s.Net
+}
+
+// GetTax returns the value of Tax.
+func (s *VatRateTotal) GetTax() Money {
+	return s.Tax
+}
+
+// GetGross returns the value of Gross.
+func (s *VatRateTotal) GetGross() Money {
+	return s.Gross
+}
+
+// SetRate sets the value of Rate.
+func (s *VatRateTotal) SetRate(val Rate) {
+	s.Rate = val
+}
+
+// SetNet sets the value of Net.
+func (s *VatRateTotal) SetNet(val Money) {
+	s.Net = val
+}
+
+// SetTax sets the value of Tax.
+func (s *VatRateTotal) SetTax(val Money) {
+	s.Tax = val
+}
+
+// SetGross sets the value of Gross.
+func (s *VatRateTotal) SetGross(val Money) {
+	s.Gross = val
+}
+
 // Ref: #/components/schemas/VatRequest
 type VatRequest struct {
 	// ISO 3166-1 alpha-2.
-	Country string    `json:"country"`
-	Items   []VatItem `json:"items"`
+	Country  string         `json:"country"`
+	Rounding OptVatRounding `json:"rounding"`
+	Items    []VatItem      `json:"items"`
 }
 
 // GetCountry returns the value of Country.
 func (s *VatRequest) GetCountry() string {
 	return s.Country
+}
+
+// GetRounding returns the value of Rounding.
+func (s *VatRequest) GetRounding() OptVatRounding {
+	return s.Rounding
 }
 
 // GetItems returns the value of Items.
@@ -1052,6 +1220,11 @@ func (s *VatRequest) SetCountry(val string) {
 	s.Country = val
 }
 
+// SetRounding sets the value of Rounding.
+func (s *VatRequest) SetRounding(val OptVatRounding) {
+	s.Rounding = val
+}
+
 // SetItems sets the value of Items.
 func (s *VatRequest) SetItems(val []VatItem) {
 	s.Items = val
@@ -1059,14 +1232,17 @@ func (s *VatRequest) SetItems(val []VatItem) {
 
 // Ref: #/components/schemas/VatResult
 type VatResult struct {
-	Valid        bool          `json:"valid"`
-	Problems     []ItemProblem `json:"problems"`
-	Rate         Rate          `json:"rate"`
-	Net          Money         `json:"net"`
-	Tax          Money         `json:"tax"`
-	Gross        Money         `json:"gross"`
-	Rules        []RuleUsed    `json:"rules"`
-	RulesVersion string        `json:"rules_version"`
+	Valid    bool          `json:"valid"`
+	Problems []ItemProblem `json:"problems"`
+	Rounding VatRounding   `json:"rounding"`
+	// One per line of the item, in its order.
+	Lines        []VatLineResult `json:"lines"`
+	ByRate       []VatRateTotal  `json:"by_rate"`
+	Net          Money           `json:"net"`
+	Tax          Money           `json:"tax"`
+	Gross        Money           `json:"gross"`
+	Rules        []RuleUsed      `json:"rules"`
+	RulesVersion string          `json:"rules_version"`
 }
 
 // GetValid returns the value of Valid.
@@ -1079,9 +1255,19 @@ func (s *VatResult) GetProblems() []ItemProblem {
 	return s.Problems
 }
 
-// GetRate returns the value of Rate.
-func (s *VatResult) GetRate() Rate {
-	return s.Rate
+// GetRounding returns the value of Rounding.
+func (s *VatResult) GetRounding() VatRounding {
+	return s.Rounding
+}
+
+// GetLines returns the value of Lines.
+func (s *VatResult) GetLines() []VatLineResult {
+	return s.Lines
+}
+
+// GetByRate returns the value of ByRate.
+func (s *VatResult) GetByRate() []VatRateTotal {
+	return s.ByRate
 }
 
 // GetNet returns the value of Net.
@@ -1119,9 +1305,19 @@ func (s *VatResult) SetProblems(val []ItemProblem) {
 	s.Problems = val
 }
 
-// SetRate sets the value of Rate.
-func (s *VatResult) SetRate(val Rate) {
-	s.Rate = val
+// SetRounding sets the value of Rounding.
+func (s *VatResult) SetRounding(val VatRounding) {
+	s.Rounding = val
+}
+
+// SetLines sets the value of Lines.
+func (s *VatResult) SetLines(val []VatLineResult) {
+	s.Lines = val
+}
+
+// SetByRate sets the value of ByRate.
+func (s *VatResult) SetByRate(val []VatRateTotal) {
+	s.ByRate = val
 }
 
 // SetNet sets the value of Net.
@@ -1147,6 +1343,49 @@ func (s *VatResult) SetRules(val []RuleUsed) {
 // SetRulesVersion sets the value of RulesVersion.
 func (s *VatResult) SetRulesVersion(val string) {
 	s.RulesVersion = val
+}
+
+// Where the tax is rounded to the cent (see calculateVat).
+// Ref: #/components/schemas/VatRounding
+type VatRounding string
+
+const (
+	VatRoundingDocument VatRounding = "document"
+	VatRoundingLine     VatRounding = "line"
+)
+
+// AllValues returns all VatRounding values.
+func (VatRounding) AllValues() []VatRounding {
+	return []VatRounding{
+		VatRoundingDocument,
+		VatRoundingLine,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s VatRounding) MarshalText() ([]byte, error) {
+	switch s {
+	case VatRoundingDocument:
+		return []byte(s), nil
+	case VatRoundingLine:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *VatRounding) UnmarshalText(data []byte) error {
+	switch VatRounding(data) {
+	case VatRoundingDocument:
+		*s = VatRoundingDocument
+		return nil
+	case VatRoundingLine:
+		*s = VatRoundingLine
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
 }
 
 type WithholdIncomeTaxOK struct {

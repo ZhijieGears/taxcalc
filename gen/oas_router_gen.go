@@ -391,7 +391,7 @@ func (s *Server) FindPath(method string, u *url.URL) (r Route, _ bool) {
 					switch method {
 					case "POST":
 						r.name = CalculateVatOperation
-						r.summary = "Value added tax (or sales tax) of an amount at the rate of a category"
+						r.summary = "Value added tax (or sales tax) of a document's lines at the rates of their categories"
 						r.operationID = "calculateVat"
 						r.operationGroup = ""
 						r.pathPattern = "/vat"

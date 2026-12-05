@@ -31,17 +31,23 @@ func (UnimplementedHandler) AssessIncomeTax(ctx context.Context, req *AnnualRequ
 
 // CalculateVat implements calculateVat operation.
 //
-// The rate is that of the category in force on date. includes_tax false: amount is the price without
-// the tax, tax is amount times the rate, rounded to the cent, and gross is amount plus tax.
-// includes_tax true: amount is the price with the tax, tax is amount times rate / (100 + rate),
-// rounded to the cent, and net is amount less tax (the 销售额＝含税销售额÷（1+税率） of
-// 财税〔2016〕36号 附件1 第二十三条 and 第三十五条). Whether a sale falls in a
-// category, and whether the seller qualifies for a reduced rate, are the caller's. CN: general
-// (一般税率), low (低税率 of goods such as food and transport), services (6%), zero,
-// small_scale (小规模纳税人的征收率) and small_scale_reduced (1% of 财政部
-// 税务总局公告2023年第19号, 2024-01-01 to 2027-12-31). ES (Impuesto sobre el Valor Añadido):
-// general, reduced, super_reduced; IVA does not apply in the Canary Islands, Ceuta and Melilla (Ley
-// 37/1992 artículo 3), and whether a sale is made in its territory is the caller's.
+// An item is a document (an invoice, a receipt) dated date, its lines each an amount of a category,
+// all with or all without the tax (includes_tax). The rate of a line is that of its category in force
+// on date. Without the tax, the tax of an amount is amount times the rate; with the tax, it is amount
+// times rate / (100 + rate) and the price without the tax is amount less it (the
+// 销售额＝含税销售额÷（1+税率） of 财税〔2016〕36号 附件1 第二十三条 and
+// 第三十五条). rounding says where the tax is rounded to the cent, half away from zero: document
+// (the default): once per rate, on the sum of the document's lines at that rate; the lines carry no
+// amounts of their own. line: on each line, as invoicing systems that print a tax per line do; a
+// rate's tax is the sum of its lines'. by_rate gives the net, tax and gross per rate, in the order the
+// rates first appear; net, tax and gross are their sums. Whether a sale falls in a category, and
+// whether the seller qualifies for a reduced rate, are the caller's: the result names the rules used.
+// CN: general (一般税率), low (低税率 of goods such as food and transport), services (6%),
+// zero, small_scale (小规模纳税人的征收率) and small_scale_reduced (1% of 财政部
+// 税务总局公告2023年第19号, 2024-01-01 to 2027-12-31, also after
+// 中华人民共和国增值税法 takes effect on 2026-01-01). ES (Impuesto sobre el Valor
+// Añadido): general, reduced, super_reduced; IVA does not apply in the Canary Islands, Ceuta and
+// Melilla (Ley 37/1992 artículo 3), and whether a sale is made in its territory is the caller's.
 //
 // POST /vat
 func (UnimplementedHandler) CalculateVat(ctx context.Context, req *VatRequest) (r *CalculateVatOK, _ error) {

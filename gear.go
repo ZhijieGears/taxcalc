@@ -154,5 +154,6 @@ func (g *Gear) CalculateVat(_ context.Context, req *gen.VatRequest) (*gen.Calcul
 	if err != nil {
 		return nil, err
 	}
-	return &gen.CalculateVatOK{Results: each(req.Items, func(it gen.VatItem) gen.VatResult { return calc(r, it) })}, nil
+	mode := req.Rounding.Or(gen.VatRoundingDocument)
+	return &gen.CalculateVatOK{Results: each(req.Items, func(it gen.VatItem) gen.VatResult { return calc(r, mode, it) })}, nil
 }

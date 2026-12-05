@@ -108,7 +108,12 @@ func OwnGross(c map[string]any) any {
 
 func OwnVat(c map[string]any) any {
 	f, _ := ops.VAT(country(c))
-	return f(rules()[country(c)], *itemOf[gen.VatItem](c))
+	p, _ := c["params"].(map[string]any)
+	mode, _ := p["rounding"].(string)
+	if mode == "" {
+		mode = string(gen.VatRoundingDocument)
+	}
+	return f(rules()[country(c)], gen.VatRounding(mode), *itemOf[gen.VatItem](c))
 }
 
 var Parts = []Part{

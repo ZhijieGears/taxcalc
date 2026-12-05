@@ -16,10 +16,11 @@ functions:
         new: [china-iit-engine, WingkySky/TaxCalculatorWeb]
         sources: [pkg.go.dev, crates.io, PyPI, Maven Central, npm, GitHub, chinatax.gov.cn, kb知识库]
       data_sources: [{for: CN, title: 中华人民共和国个人所得税法与国家税务总局、财政部的公告（存档在 data/taxrules/sources）, url: https://www.gov.cn/gongbao/content/2019/content_5386991.htm}]
+      no_reference: 找到的实现都不能当参照：官方的个税APP不能调用；china-iit-engine 用浮点、按元舍入、年终奖用错税率表、只有一年的规则；其余没有许可证或停止维护、只有当年一套规则。用例的期望值由独立的 Decimal 实现与官方公布的例题核对
       candidates:
         - {own: true, lang: go, cases: 34/34}
         - {name: 个税APP, project: https://etax.chinatax.gov.cn/, lang: none, license: proprietary, fit: {extras: 全部所得项目与申报, coverage: 中国, released: none, commits: 0, license_use: none, deploy: 国家税务总局的手机应用与网站，没有接口与可下载的实现, vulns: none}, why: 官方的计算只在应用与网站里，不能调用、不能下载；只能用它公布的例题当用例}
-        - {name: china-iit-engine, project: https://github.com/AbigailDavised/china-iit-engine, version: 1.0.0, lang: typescript, license: MIT, fit: {extras: 六个城市的社保上下限、外籍人员的免税补贴, coverage: 中国 2026–2027 年, released: "2026-11-16", commits: 5, license_use: project, deploy: npm 包（Node），子进程或单独的服务, vulns: none}, note: 差分参照的程序在 bench/reference/china-iit-engine.mjs，待协调的会话运行（子代理运行第三方代码被权限拒绝）, why: 读源码可见的缺陷：金额用浮点、税额四舍五入到元（Math.round）；全年一次性奖金用年度税率表定档与速算扣除数（奖金 50000 元得 2480，按月度税率表应为 4790）；只有 2026–2027 年的一套规则，没有劳务报酬、稿酬与特许权使用费}
+        - {name: china-iit-engine, project: https://github.com/AbigailDavised/china-iit-engine, version: 1.0.0, lang: typescript, license: MIT, fit: {extras: 六个城市的社保上下限、外籍人员的免税补贴, coverage: 中国 2026–2027 年, released: "2026-11-16", commits: 5, license_use: project, deploy: npm 包（Node），子进程或单独的服务, vulns: none}, why: 明显落后，读源码可见的缺陷：金额用浮点、税额四舍五入到元（Math.round）；全年一次性奖金用年度税率表定档与速算扣除数（奖金 50000 元得 2480，按月度税率表应为 4790）；只有 2026–2027 年的一套规则，没有劳务报酬、稿酬与特许权使用费}
         - {name: WingkySky/TaxCalculatorWeb, project: https://github.com/WingkySky/TaxCalculatorWeb, lang: javascript, license: none, fit: {extras: 三险一金、年终奖择优, coverage: 中国, released: none, commits: 78, license_use: none, deploy: 浏览器里的单页, vulns: none}, why: 没有许可证，不能放进项目也不能当蓝本；没有发布版本，只有当年一套规则}
         - {name: turbobo/netpay-calc, project: https://github.com/turbobo/netpay-calc, lang: typescript, license: none, fit: {extras: 五险一金, coverage: 中国, released: none, commits: 45, license_use: none, deploy: 网页, vulns: none}, why: 没有许可证；没有发布版本}
         - {name: Luckydajiupro/salary-engine, project: https://github.com/Luckydajiupro/salary-engine, lang: python, license: MIT, fit: {extras: 五险一金, coverage: 中国, released: none, commits: 2, license_use: project, deploy: Python 包（子进程或服务）, vulns: none}, why: 近一年只有 2 个提交、没有发布；只有一套写死的当年规则，不带出处}
@@ -45,10 +46,11 @@ functions:
         new: [china-iit-engine, WingkySky/TaxCalculatorWeb]
         sources: [pkg.go.dev, crates.io, PyPI, Maven Central, npm, GitHub, chinatax.gov.cn, kb知识库]
       data_sources: [{for: CN, title: 中华人民共和国个人所得税法与国家税务总局的公告（存档在 data/taxrules/sources）, url: https://www.gov.cn/zhengce/202502/content_7006605.htm}]
+      no_reference: 找到的实现都不能当参照：官方的个税APP不能调用；china-iit-engine 用浮点、按元舍入、年终奖用错税率表、只有一年的规则；其余没有许可证或停止维护、只有当年一套规则。用例的期望值由独立的 Decimal 实现与官方公布的例题核对
       candidates:
         - {own: true, lang: go, cases: 9/9}
         - {name: 个税APP, project: https://etax.chinatax.gov.cn/, lang: none, license: proprietary, fit: {extras: 全部所得项目与申报, coverage: 中国, released: none, commits: 0, license_use: none, deploy: 国家税务总局的手机应用与网站，没有接口与可下载的实现, vulns: none}, why: 官方的计算只在应用与网站里，不能调用、不能下载；只能用它公布的例题当用例}
-        - {name: china-iit-engine, project: https://github.com/AbigailDavised/china-iit-engine, version: 1.0.0, lang: typescript, license: MIT, fit: {extras: 六个城市的社保上下限、外籍人员的免税补贴, coverage: 中国 2026–2027 年, released: "2026-11-16", commits: 5, license_use: project, deploy: npm 包（Node），子进程或单独的服务, vulns: none}, note: 差分参照的程序在 bench/reference/china-iit-engine.mjs，待协调的会话运行（子代理运行第三方代码被权限拒绝）, why: 读源码可见的缺陷：金额用浮点、税额四舍五入到元（Math.round）；全年一次性奖金用年度税率表定档与速算扣除数（奖金 50000 元得 2480，按月度税率表应为 4790）；只有 2026–2027 年的一套规则，没有劳务报酬、稿酬与特许权使用费}
+        - {name: china-iit-engine, project: https://github.com/AbigailDavised/china-iit-engine, version: 1.0.0, lang: typescript, license: MIT, fit: {extras: 六个城市的社保上下限、外籍人员的免税补贴, coverage: 中国 2026–2027 年, released: "2026-11-16", commits: 5, license_use: project, deploy: npm 包（Node），子进程或单独的服务, vulns: none}, why: 明显落后，读源码可见的缺陷：金额用浮点、税额四舍五入到元（Math.round）；全年一次性奖金用年度税率表定档与速算扣除数（奖金 50000 元得 2480，按月度税率表应为 4790）；只有 2026–2027 年的一套规则，没有劳务报酬、稿酬与特许权使用费}
         - {name: WingkySky/TaxCalculatorWeb, project: https://github.com/WingkySky/TaxCalculatorWeb, lang: javascript, license: none, fit: {extras: 三险一金、年终奖择优, coverage: 中国, released: none, commits: 78, license_use: none, deploy: 浏览器里的单页, vulns: none}, why: 没有许可证，不能放进项目也不能当蓝本；没有发布版本，只有当年一套规则}
         - {name: turbobo/netpay-calc, project: https://github.com/turbobo/netpay-calc, lang: typescript, license: none, fit: {extras: 五险一金, coverage: 中国, released: none, commits: 45, license_use: none, deploy: 网页, vulns: none}, why: 没有许可证；没有发布版本}
         - {name: Luckydajiupro/salary-engine, project: https://github.com/Luckydajiupro/salary-engine, lang: python, license: MIT, fit: {extras: 五险一金, coverage: 中国, released: none, commits: 2, license_use: project, deploy: Python 包（子进程或服务）, vulns: none}, why: 近一年只有 2 个提交、没有发布；只有一套写死的当年规则，不带出处}
@@ -74,10 +76,11 @@ functions:
         new: [china-iit-engine, WingkySky/TaxCalculatorWeb]
         sources: [pkg.go.dev, crates.io, PyPI, Maven Central, npm, GitHub, chinatax.gov.cn, kb知识库]
       data_sources: [{for: CN, title: 同中国个人所得税预扣预缴, url: https://www.gov.cn/gongbao/content/2019/content_5386991.htm}]
+      no_reference: 找到的实现都不能当参照：官方的个税APP不能调用；china-iit-engine 用浮点、按元舍入、年终奖用错税率表、只有一年的规则；其余没有许可证或停止维护、只有当年一套规则。用例的期望值由独立的 Decimal 实现与官方公布的例题核对
       candidates:
         - {own: true, lang: go, cases: 8/8}
         - {name: 个税APP, project: https://etax.chinatax.gov.cn/, lang: none, license: proprietary, fit: {extras: 全部所得项目与申报, coverage: 中国, released: none, commits: 0, license_use: none, deploy: 国家税务总局的手机应用与网站，没有接口与可下载的实现, vulns: none}, why: 官方的计算只在应用与网站里，不能调用、不能下载；只能用它公布的例题当用例}
-        - {name: china-iit-engine, project: https://github.com/AbigailDavised/china-iit-engine, version: 1.0.0, lang: typescript, license: MIT, fit: {extras: 六个城市的社保上下限、外籍人员的免税补贴, coverage: 中国 2026–2027 年, released: "2026-11-16", commits: 5, license_use: project, deploy: npm 包（Node），子进程或单独的服务, vulns: none}, note: 差分参照的程序在 bench/reference/china-iit-engine.mjs，待协调的会话运行（子代理运行第三方代码被权限拒绝）, why: 读源码可见的缺陷：金额用浮点、税额四舍五入到元（Math.round）；全年一次性奖金用年度税率表定档与速算扣除数（奖金 50000 元得 2480，按月度税率表应为 4790）；只有 2026–2027 年的一套规则，没有劳务报酬、稿酬与特许权使用费}
+        - {name: china-iit-engine, project: https://github.com/AbigailDavised/china-iit-engine, version: 1.0.0, lang: typescript, license: MIT, fit: {extras: 六个城市的社保上下限、外籍人员的免税补贴, coverage: 中国 2026–2027 年, released: "2026-11-16", commits: 5, license_use: project, deploy: npm 包（Node），子进程或单独的服务, vulns: none}, why: 明显落后，读源码可见的缺陷：金额用浮点、税额四舍五入到元（Math.round）；全年一次性奖金用年度税率表定档与速算扣除数（奖金 50000 元得 2480，按月度税率表应为 4790）；只有 2026–2027 年的一套规则，没有劳务报酬、稿酬与特许权使用费}
         - {name: WingkySky/TaxCalculatorWeb, project: https://github.com/WingkySky/TaxCalculatorWeb, lang: javascript, license: none, fit: {extras: 三险一金、年终奖择优, coverage: 中国, released: none, commits: 78, license_use: none, deploy: 浏览器里的单页, vulns: none}, why: 没有许可证，不能放进项目也不能当蓝本；没有发布版本，只有当年一套规则}
         - {name: turbobo/netpay-calc, project: https://github.com/turbobo/netpay-calc, lang: typescript, license: none, fit: {extras: 五险一金, coverage: 中国, released: none, commits: 45, license_use: none, deploy: 网页, vulns: none}, why: 没有许可证；没有发布版本}
         - {name: Luckydajiupro/salary-engine, project: https://github.com/Luckydajiupro/salary-engine, lang: python, license: MIT, fit: {extras: 五险一金, coverage: 中国, released: none, commits: 2, license_use: project, deploy: Python 包（子进程或服务）, vulns: none}, why: 近一年只有 2 个提交、没有发布；只有一套写死的当年规则，不带出处}
@@ -96,7 +99,7 @@ functions:
       status: 进行中
       country: CN
       data: [taxrules]
-      note: 一笔金额按类别在日期当天的增值税税率算税：不含税时税额 = 金额 × 税率，含税时税额 = 金额 × 税率 ÷（100 + 税率）（财税〔2016〕36号 附件1 第二十三条、第三十五条的换算），税额一次舍入到分。一般税率 16%→13%、低税率 10%→9%、服务 6%、零税率、小规模纳税人征收率 3% 与 2024–2027 年减按 1%（2018-05-01 起，2026-01-01 起按增值税法）。比的是税率是否按日期取对、换算与舍入是否对、是否带出处
+      note: 一张单据的各行按类别在日期当天的增值税税率算税：不含税时税额 = 金额 × 税率，含税时税额 = 金额 × 税率 ÷（100 + 税率）（财税〔2016〕36号 附件1 第二十三条、第三十五条的换算）；税额按请求的 rounding 舍入到分：整张单据每个税率一次（默认），或逐行。一般税率 16%→13%、低税率 10%→9%、服务 6%、零税率、小规模纳税人征收率 3% 与 2024–2027 年减按 1%（2018-05-01 起，2026-01-01 起按增值税法）。比的是税率是否按日期取对、换算与舍入是否对、是否带出处
       refs: [{title: 财政部 税务总局 海关总署公告2019年第39号, url: https://www.gov.cn/zhengce/zhengceku/2019-10/17/content_5441139.htm}, {title: 中华人民共和国增值税法, url: https://www.gov.cn/yaowen/liebiao/202412/content_6994557.htm}, {title: 财税〔2016〕36号, url: https://www.gov.cn/gongbao/content/2016/content_5088782.htm}]
       search:
         standard: [电子税务局]
@@ -106,15 +109,16 @@ functions:
         new: none
         sources: [pkg.go.dev, crates.io, PyPI, Maven Central, npm, GitHub, chinatax.gov.cn, kb知识库]
       data_sources: [{for: CN, title: 财政部、税务总局的增值税税率文件与中华人民共和国增值税法（存档在 data/taxrules/sources）, url: https://www.gov.cn/zhengce/zhengceku/2019-10/17/content_5441139.htm}]
+      no_reference: 找到的都只是税率数据或官方的网站，没有可调用的计算；用例的期望值由独立的 Decimal 实现核对
       candidates:
-        - {own: true, lang: go, cases: 20/20}
+        - {own: true, lang: go, cases: 25/25}
         - {name: 电子税务局, project: https://etax.chinatax.gov.cn/, lang: none, license: proprietary, fit: {extras: 开票与申报, coverage: 中国, released: none, commits: 0, license_use: none, deploy: 国家税务总局的网站，没有可调用的接口与可下载的实现, vulns: none}, why: 官方的计算只在开票与申报的网站里，不能调用}
         - {name: valeriansaliou/node-sales-tax, project: https://github.com/valeriansaliou/node-sales-tax, version: v2.24.0, lang: javascript, license: MIT, fit: {extras: 各国的标准税率、增值税号校验, coverage: 全世界的标准税率（中国 13%、西班牙 21% 与加那利群岛等例外）, released: none, commits: 12, license_use: project, deploy: npm 包（Node）, vulns: none}, why: 每国只有一个标准税率，没有低税率、服务税率与征收率，也没有历史；金额与税率用浮点数}
     - part: 西班牙增值税计算
       status: 进行中
       country: ES
       data: [taxrules]
-      note: Impuesto sobre el Valor Añadido：一笔金额按类别在日期当天的税率算税，换算与舍入同中国增值税计算。tipo general 21%、reducido 10%、superreducido 4%（Real Decreto-ley 20/2012 artículo 23，2012-09-01 起）；加那利群岛、休达与梅利利亚不征 IVA，是否在其地域内由调用方定。比的是税率是否按日期取对、换算与舍入是否对、是否带出处
+      note: Impuesto sobre el Valor Añadido：一张单据的各行按类别在日期当天的税率算税，换算与舍入同中国增值税计算。tipo general 21%、reducido 10%、superreducido 4%（Real Decreto-ley 20/2012 artículo 23，2012-09-01 起）；加那利群岛、休达与梅利利亚不征 IVA，是否在其地域内由调用方定。比的是税率是否按日期取对、换算与舍入是否对、是否带出处
       refs: [{title: Real Decreto-ley 20/2012 artículo 23, url: https://www.boe.es/buscar/doc.php?id=BOE-A-2012-9364}]
       search:
         standard: [Taxes in Europe Database]
@@ -124,8 +128,9 @@ functions:
         new: [vatnode/eu-vat-rates-data-go]
         sources: [pkg.go.dev, crates.io, PyPI, Maven Central, npm, GitHub, ec.europa.eu, agenciatributaria.es, kb知识库]
       data_sources: [{for: ES, title: Real Decreto-ley 20/2012（BOE，存档在 data/taxrules/sources）, url: https://www.boe.es/buscar/doc.php?id=BOE-A-2012-9364}]
+      no_reference: 找到的都只是税率数据或官方的网站，没有可调用的计算；用例的期望值由独立的 Decimal 实现核对
       candidates:
-        - {own: true, lang: go, cases: 5/5}
+        - {own: true, lang: go, cases: 6/6}
         - {name: Taxes in Europe Database, project: https://ec.europa.eu/taxation_customs/tedb/, lang: none, license: proprietary, fit: {extras: 欧盟各国的税种与税率, coverage: 欧盟成员国，没有中国, released: none, commits: 0, license_use: none, deploy: 欧盟委员会的查询网站，只给税率，不计算, vulns: none}, why: 只是税率的查询库，不计算；没有中国；西班牙的税率以 BOE 原文为准}
         - {name: vatnode/eu-vat-rates-data-go, project: https://github.com/vatnode/eu-vat-rates-data-go, version: v2026.4.2, lang: go, license: MIT, fit: {extras: 欧洲 45 个地区的当前税率, coverage: 欧洲，没有中国, released: none, commits: 30, license_use: project, deploy: Go 包，税率在编译时嵌入, vulns: none}, why: 只有当前的一套税率，没有历史与生效日期，按日期算过去的单据会用错税率；不计算、不舍入、不带出处；没有中国}
         - {name: eu-vat-rates-data, project: https://pypi.org/project/eu-vat-rates-data, lang: python, license: MIT, fit: {extras: 同 vatnode/eu-vat-rates-data-go, coverage: 欧洲，没有中国, released: none, commits: 30, license_use: project, deploy: Python 包, vulns: none}, why: 与 vatnode/eu-vat-rates-data-go 同一份数据的 Python 版，同样没有历史与中国}

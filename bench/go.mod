@@ -5,7 +5,7 @@ go 1.27.4
 replace github.com/ZhijieGears/taxcalc => ../
 
 require (
-	github.com/ZhijieGears/devkit/go v0.12.0
+	github.com/ZhijieGears/devkit/go v0.12.4
 	github.com/ZhijieGears/gearkit/go v0.4.2
 	github.com/ZhijieGears/taxcalc v0.0.0
 )
