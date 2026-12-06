@@ -1,6 +1,7 @@
 package compare
 
 import (
+	"encoding/json"
 	"fmt"
 	"slices"
 	"strings"
@@ -49,8 +50,8 @@ var Parts = []Part{
 	{
 		Name: "西班牙增值税计算", Input: []string{"item"}, Check: VatAnswer,
 		Candidates: []Candidate{
-			{Name: Own, Footprint: "own-vat-es", Prepare: own.VatPrepare, Run: own.VatRun},
-			{Name: "invopop/gobl", Footprint: "gobl", Prepare: gobl.Prepare, Run: gobl.Run, Same: true},
+			{Name: Own, Prepare: own.VatPrepare, Run: own.VatRun},
+			{Name: "invopop/gobl", Prepare: gobl.Prepare, Run: gobl.Run},
 		},
 	},
 }
@@ -106,9 +107,30 @@ func (p Part) Passes(c Candidate, in any, k map[string]any) (pass bool) {
 	}
 	want := map[string]any{}
 	for f, v := range k {
-		if f != "params" && f != "note" && !slices.ContainsFunc(p.Input, func(in string) bool { return strings.Split(in, ":")[0] == f }) {
+		if !slices.Contains(notCompared, f) && !slices.ContainsFunc(p.Input, func(in string) bool { return strings.Split(in, ":")[0] == f }) {
 			want[f] = v
 		}
 	}
-	return casejson.Equal(c.Run(in), want)
+	got := c.Run(in)
+	echo, _ := k["echo"].([]any)
+	if len(echo) == 0 {
+		return casejson.Equal(got, want)
+	}
+	b, err := json.Marshal(got)
+	if err != nil {
+		return false
+	}
+	var m map[string]any
+	if err := casejson.Decode(b, &m); err != nil {
+		return false
+	}
+	for _, f := range echo {
+		name, _ := f.(string)
+		delete(m, name)
+	}
+	return casejson.Equal(m, want)
 }
+
+// notCompared are the case's fields that are not results: the echo fields a case file lists (cases.Source.Read puts
+// them on each case) are left out of the result as gear_test.go does (launchpad docs/platform/gears.md section 2.4).
+var notCompared = []string{"params", "note", "source", "echo"}

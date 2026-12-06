@@ -11,7 +11,7 @@ import (
 func Levy(string) (func(*Rules, gen.LevyItem) gen.LevyResult, bool) { return levy, true }
 
 func levyInvalid(f *fields) gen.LevyResult {
-	return gen.LevyResult{Problems: f.problems, Rules: []gen.RuleUsed{}}
+	return gen.LevyResult{Problems: f.sorted(), Rules: []gen.RuleUsed{}}
 }
 
 func identifier(s string) bool {
@@ -47,12 +47,19 @@ func levy(rules *Rules, it gen.LevyItem) gen.LevyResult {
 	u := rules.Using(d)
 	lv := u.GetIn(name, region)
 	rate := lv.Rate
-	reliefs := make([]Value, len(it.Reliefs))
-	for i, r := range it.Reliefs {
-		reliefs[i] = u.Get("relief." + r)
-	}
 	if u.missing {
 		f.add(ProblemRange, "date")
+		return levyInvalid(f)
+	}
+	reliefs := make([]Value, len(it.Reliefs))
+	for i, r := range it.Reliefs {
+		if !u.Has("relief." + r) {
+			f.add(ProblemRange, fmt.Sprintf("reliefs[%d]", i))
+			continue
+		}
+		reliefs[i] = u.Get("relief." + r)
+	}
+	if !f.ok() {
 		return levyInvalid(f)
 	}
 	keep := Whole(100) - lv.Share

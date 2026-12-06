@@ -11,7 +11,7 @@ func Withholder(country string) (func(*Rules, gen.WithholdingItem) gen.Withholdi
 }
 
 func withholdingInvalid(f *fields) gen.WithholdingResult {
-	return gen.WithholdingResult{Problems: f.problems, Rules: []gen.RuleUsed{}}
+	return gen.WithholdingResult{Problems: f.sorted(), Rules: []gen.RuleUsed{}}
 }
 
 func withholdingResult(u *Using, r gen.WithholdingResult) gen.WithholdingResult {

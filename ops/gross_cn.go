@@ -56,9 +56,6 @@ func grossCN(rules *Rules, it gen.GrossFromNetItem) gen.GrossFromNetResult {
 	default:
 		f.add(ProblemIncomeType, "income_type")
 	}
-	if u.missing {
-		f.add(ProblemRange, "date")
-	}
 	if !f.ok() {
 		return grossInvalid(f)
 	}
@@ -67,6 +64,9 @@ func grossCN(rules *Rules, it gen.GrossFromNetItem) gen.GrossFromNetResult {
 		return g - deducted - t, err
 	}
 	g, err := smallestGross(segments, target, net)
+	if u.missing {
+		f.add(ProblemRange, "date")
+	}
 	if !f.ok() {
 		return grossInvalid(f)
 	}

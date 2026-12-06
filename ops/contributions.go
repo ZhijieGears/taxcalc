@@ -15,7 +15,7 @@ func Contributions(country string) (func(*Rules, gen.ContributionItem) gen.Contr
 }
 
 func contributionsInvalid(f *fields) gen.ContributionResult {
-	return gen.ContributionResult{Problems: f.problems, Lines: []gen.ContributionLine{}, Rules: []gen.RuleUsed{}}
+	return gen.ContributionResult{Problems: f.sorted(), Lines: []gen.ContributionLine{}, Rules: []gen.RuleUsed{}}
 }
 
 type contribution struct {
@@ -45,7 +45,7 @@ func contributionsES(rules *Rules, it gen.ContributionItem) gen.ContributionResu
 	case group >= 8 && !it.Days.Set:
 		f.add(ProblemMissing, "days")
 	case group >= 8 && (it.Days.Value < 1 || it.Days.Value > 31):
-		f.add(ProblemRange, "days")
+		f.add(ProblemDays, "days")
 	case group >= 8:
 		days = it.Days.Value
 	case group > 0 && it.Days.Set:
@@ -63,7 +63,7 @@ func contributionsES(rules *Rules, it gen.ContributionItem) gen.ContributionResu
 	var injury Dec
 	if !it.WorkInjuryRate.Set {
 		f.add(ProblemMissing, "work_injury_rate")
-	} else if r, ok := ParseDec(string(it.WorkInjuryRate.Value)); !ok || r < 0 || r > Whole(100) {
+	} else if r, ok := ParseRate(string(it.WorkInjuryRate.Value)); !ok || r < 0 || r > Whole(100) {
 		f.add(ProblemAmount, "work_injury_rate")
 	} else {
 		injury = r
@@ -99,10 +99,15 @@ func contributionsES(rules *Rules, it gen.ContributionItem) gen.ContributionResu
 		{"wage_guarantee", prof, guarantee.Employer, guarantee.Employee},
 		{"training", prof, training.Employer, training.Employee},
 	}
-	for i, t := range solidarity.Tranches {
+	tranches, err := solidarityTranches(solidarity.Tranches, hi)
+	if err != nil {
+		f.add(ProblemAmount, "remuneration")
+		return contributionsInvalid(f)
+	}
+	for i, t := range tranches {
 		top := rem
-		if i+1 < len(solidarity.Tranches) {
-			top = min(rem, solidarity.Tranches[i+1].Over)
+		if i+1 < len(tranches) {
+			top = min(rem, tranches[i+1].Over)
 		}
 		if top > t.Over {
 			lines = append(lines, contribution{"solidarity", top - t.Over, t.Employer, t.Employee})
@@ -142,4 +147,24 @@ func contributionLines(lines []contribution) (gen.ContributionResult, error) {
 	}
 	r.Employer, r.Employee = gen.Money(employer.Money()), gen.Money(employee.Money())
 	return r, nil
+}
+
+// solidarityTranches starts the cotización adicional de solidaridad at top, the maximum base of the month: for a
+// group with daily bases the daily maximum times the days (Orden PJC/297/2026 artículo 17.2), the tranches' limits
+// then scaled from the monthly maximum's like the tranches of Ley General de la Seguridad Social artículo 19 bis (up
+// to 10% and 50% above the maximum base), each rounded to the cent.
+func solidarityTranches(tranches []Tranche, top Dec) ([]Tranche, error) {
+	if len(tranches) == 0 || tranches[0].Over == top {
+		return tranches, nil
+	}
+	out := make([]Tranche, len(tranches))
+	for i, t := range tranches {
+		over, err := t.Over.toCents(top, magnitude(tranches[0].Over))
+		if err != nil {
+			return nil, err
+		}
+		out[i] = t
+		out[i].Over = over
+	}
+	return out, nil
 }

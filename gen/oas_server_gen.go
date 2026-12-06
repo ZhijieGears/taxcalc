@@ -13,11 +13,11 @@ type Handler interface {
 	// CN (中华人民共和国个人所得税法 第六条, from tax year 2019): the annual
 	// reconciliation of the comprehensive income (综合所得汇算清缴). The income amount is wages
 	// plus 80% of labour, author and royalty income, author income reduced to 70% of that; taxable_income
-	// is the income amount less exempt income, the basic deduction of 60000 and the deduction fields, and
-	// tax is the scale applied to it less reliefs, rounded to the cent. balance is tax less prepaid:
-	// positive to pay, negative to be refunded. A one-off annual bonus the person chose to tax apart
-	// (withholdIncomeTax annual_bonus) is not part of wages here. The rules are those in force on the last
-	// day of the year.
+	// is the income amount less exempt income, the basic deduction of 60000 and the deduction fields
+	// (negative when they exceed it, the tax then 0), and tax is the scale applied to it less reliefs,
+	// rounded to the cent, never below 0. balance is tax less prepaid: positive to pay, negative to be
+	// refunded. A one-off annual bonus the person chose to tax apart (withholdIncomeTax annual_bonus) is
+	// not part of wages here. The rules are those in force on the last day of the year.
 	//
 	// POST /income-tax/annual
 	AssessIncomeTax(ctx context.Context, req *AnnualRequest) (*AssessIncomeTaxOK, error)
@@ -35,7 +35,11 @@ type Handler interface {
 	// work_injury (all the employer's), unemployment, wage_guarantee and training (on the base for
 	// contingencias profesionales, whose minimum is the tope mínimo of artículo 2.2), and solidarity
 	// (cotización adicional de solidaridad, on the part of remuneration above the maximum base, in
-	// tranches; its base is that part).
+	// tranches up to 10% and 50% above it, Ley General de la Seguridad Social artículo 19 bis; its base
+	// is that part; for groups with daily bases the maximum is the daily maximum times days, the tranches'
+	// limits scaled with it and rounded to the cent, Orden PJC/297/2026 artículo 17.2). Groups 1 to 7 are
+	// a whole month in alta: a part of a month, whose maximum the Orden prorates by the days, is not
+	// calculated here.
 	//
 	// POST /contributions
 	CalculateContributions(ctx context.Context, req *ContributionRequest) (*CalculateContributionsOK, error)
@@ -129,7 +133,8 @@ type Handler interface {
 	// and the quick deduction of the monthly table. labour, author and royalty are one payment
 	// (每次收入): its income amount is income less 800 when income is at most 4000, less 20% above;
 	// author income amounts are reduced to 70%; labour uses 预扣率表二, author and royalty 20%. Taxes
-	// are rounded to the cent; taxable_income is exact.
+	// are rounded to the cent; taxable_income is exact, negative when the deductions exceed the income
+	// (the tax is then 0); reliefs larger than the tax leave a tax of 0.
 	//
 	// POST /income-tax/withholding
 	WithholdIncomeTax(ctx context.Context, req *WithholdingRequest) (*WithholdIncomeTaxOK, error)

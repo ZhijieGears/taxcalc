@@ -62,6 +62,7 @@ func (s Source) Read(part, root string) ([]map[string]any, error) {
 			return nil, err
 		}
 		var f struct {
+			Echo  []any            `json:"echo"`
 			Cases []map[string]any `json:"cases"`
 		}
 		if err := casejson.Decode(b, &f); err != nil {
@@ -69,6 +70,9 @@ func (s Source) Read(part, root string) ([]map[string]any, error) {
 		}
 		for _, c := range f.Cases {
 			if s.Select == nil || s.Select(c) {
+				if len(f.Echo) > 0 {
+					c["echo"] = f.Echo
+				}
 				out = append(out, c)
 			}
 		}

@@ -1,10 +1,13 @@
 # taxcalc
 
-- 契约：[`contract/openapi.yaml`](contract/openapi.yaml)；清单：[`gear.yaml`](gear.yaml)。
-- 各语言的实现都要通过的用例：`tests/cases/<操作>.json`，一个操作一个文件（`operation`、`cases`）。每个用例是一批里的一项：`params` 是整批共用的参数，`gear_test.go` 的 `batch` 写明哪几个字段组成请求里的一项（`a_text:a` 把用例的 `a_text` 放进那一项的 `a`），其余字段是这一项的结果；`batch` 的字段为空时，用例的 `request` 是整个请求，其余字段是整个响应。`note` 是用例的说明，不参与比较。同一组 `params` 的用例合成一批发出，超过契约里那个字段的 `maxItems` 时分成几批。
-- Go：`github.com/ZhijieGears/taxcalc`；`taxcalc.New(数据目录, 配置)` 实现生成的 `gen.Handler`，launchpad 在进程内直接调，远程调用用 `gen.Client`，签名相同。操作的错误响应引用契约里的 `#/components/responses/Problem`，`Gear.NewError` 用 `gearkit.ProblemFor` 填它。
+- 契约：[`contract/openapi.yaml`](contract/openapi.yaml)；清单：[`gear.yaml`](gear.yaml)。改了契约后跑 `go generate ./gen/...`。
+- 各语言的实现都要通过的用例：`tests/cases/<操作>.json`，一个操作一个文件（`operation`、`cases`）。每个用例是一批里的一项：`params` 是整批共用的参数，`gear_test.go` 的 `batch` 写明哪几个字段组成请求里的一项（`a_text:a` 把用例的 `a_text` 放进那一项的 `a`；只写一个不带 `:` 的字段时，那一项就是这个字段的值本身），其余字段是这一项的结果；`batch` 的字段为空时，用例的 `request` 是整个请求，其余字段是整个响应。`note` 是用例的说明，不参与比较。用例里的数读成 `json.Number`，保留原文（`1.10` 不变成 `1.1`）原样发出；结果与用例按数值精确比、不按写法（`1.1` 等于 `1.10`，超出 float64 精度的整数也分得开）——读与比只在 `internal/casejson`，`gear_test.go` 与 `bench/` 都用它。同一组 `params` 的用例合成一批发出，超过契约里那个字段的 `maxItems` 时分成几批。
+- Go：`github.com/ZhijieGears/taxcalc`；`taxcalc.New(数据目录, 配置)` 实现生成的 `gen.Handler`，`Open`、`Handler`、`Manifest` 与 `New` 的签名每个 Gear 都一样（没有数据的也收数据目录、不用它；gearcheck 核对），launchpad 在进程内直接调，远程调用用 `gen.Client`，签名相同。操作的错误响应引用契约里的 `#/components/responses/Problem`，`Gear.NewError` 用 `gearkit.ProblemFor` 填它。
 - 单独运行：`gear-taxcalc serve --socket PATH` 或 `--port N`，有数据时加 `--data DIR`，有模型时加 `--models DIR`，配置用 `--config FILE`；`/healthz`、`/manifest` 与 `Gear-Timeout` 头来自 [gearkit](https://github.com/ZhijieGears/gearkit)。
-- 加载单位（数据包、原始文件、模型与从代码或数据建出来的东西）在 `New` 里登记进 `gearkit.Units`，默认启动时加载，配置的 `lazy` 改成第一次用到时；测试在两种方式下各跑一遍。数据包与原始文件的构建程序在 `data/`：`go run ./data/build`（用法见 gearkit 的 README）。
+- 每个期望值写明出处（launchpad `docs/platform/gears.md` 2.4 节）：每个用例的 `source` 是外部出处的网址（`https://…`：法规或官方的例题、官方计算器的输出、标准的测试向量），或 `reference`（`tests/make/` 的参照实现算出、或 `tests/sources/` 下存的参照输出，两者至少有一个）；实现回显的字段（例如所用规则的版本）列在文件的 `echo` 里，不参与比较。`TestCaseSources` 查每个用例都写了。
+- `tests/make/`：程序生成的用例的生成器与参照实现，一个 Go 的 `main` 包：`go run ./tests/make <目录>` 把它生成的文件按在 `tests/` 下的相对路径（`cases/<操作>.json`、`sources/…`）写进那个目录；`TestGeneratedCasesAreCurrent` 重新生成、逐字节比提交的文件，CI 里随测试一起跑；它不能导入被测的实现（模块里只许 `internal/casejson`），否则写进去的是实现回显。改了生成器后跑 `go run ./tests/make tests` 再提交。没有 `tests/make/` 时这项不跑。
+- 加载单位（数据包、原始文件、模型与从代码或数据建出来的东西）在 `New` 里登记进 `gearkit.Units`，默认启动时加载，配置的 `lazy` 改成第一次用到时（只由项目选）。测试在启动时加载的方式下跑全部用例；懒加载只验证两件事（launchpad `docs/platform/performance.md` 第 2 节）：`gear_test.go` 的 `unitCase` 给每个单位指定一条用到它的用例（文件与 `note`），`TestLazyUnitsLoadOnFirstUse` 在全懒的 Gear 上跑它，再让 8 个请求同时第一次用到它；CI 带 `-race`（`ci.yml` 的 `race: true`）。数据包的构建程序在 `data/`：`go run ./data/build`（用法见 gearkit 的 README）；测试从 `data/taxrules/sources` 的存档现建数据包，`TestPackagesAreTheReleasedOnes` 核对建出的与 `gear.yaml` 列的逐字节相同。
+- 用例的期望值：`tests/make/` 的参照实现由一个看不到实现的子代理照法规原文独立写成（launchpad `docs/platform/gears.md` 2.4 节，算错有后果的 Gear），每个操作至少 3 条官方公布的例题（`source` 是例题的网址，生成器核对参照实现算出的与例题相同）。西班牙增值税另与 invopop/gobl 差分：`bench/vectors` 把它对不含税单据算出的每个税率合计存成 `tests/sources/gobl-vat-es.json`，`TestSpanishVatAgreesWithGobl` 逐条比。所用规则与数据包的版本（`rules`、`rules_version`）是实现回显，列在 `echo` 里。
 
 ## 操作
 
@@ -34,7 +37,9 @@
 
 ## 候选与选择
 
-每个部分都选自己写的实现：中国的个人所得税三部分（预扣预缴、年度汇算、由税后反算税前）找到的现成实现都只带当年一套规则、不注出处，多数没有许可证或停止维护，唯一较新的 npm 包 china-iit-engine 用浮点、按元舍入、全年一次性奖金用错了税率表、只有一年的规则，明显落后；增值税（中国、西班牙）找到的都只是税率数据，不计算，多数只有当前一套税率，带历史的 ibericode/vat-rates 缺西班牙 2012 年以前的税率；城市维护建设税与教育费附加、印花税、企业所得税预缴没有可调用的实现（只有电子税务局的申报）；西班牙的社会保险缴费只有一个生成报表的脚本与一个没有许可证的项目。没有能当参照的实现，用例的期望值由独立的 Decimal 实现与官方例题核对。每项约 1–2 µs（由税后反算税前约 31 µs，要逐档求解），读数与理由见 `candidates.yaml`。
+每个部分都选自己写的实现，通过适配的都只有它，不计时（中国的个人所得税三部分、增值税、城市维护建设税与教育费附加、西班牙增值税另有早先的读数：每项约 1–2 µs，由税后反算税前约 31 µs，要逐档求解），加载的读数每个部分都量：中国的个人所得税三部分（预扣预缴、年度汇算、由税后反算税前）找到的现成实现都只带当年一套规则、不注出处，多数没有许可证或停止维护，唯一较新的 npm 包 china-iit-engine 用浮点、按元舍入、全年一次性奖金用错了税率表、只有一年的规则，明显落后；中国增值税找到的都只是税率数据或要整套 Odoo 且税率不带日期；西班牙增值税唯一能算整张单据的 invopop/gobl 没有逐行舍入税额、不带出处，过不了逐行舍入的用例，留作差分参照（`tests/sources/gobl-vat-es.json`），其余只是税率数据，带历史的 ibericode/vat-rates 缺 2012 年以前的税率；城市维护建设税与教育费附加、印花税、企业所得税预缴没有可调用的实现（只有电子税务局的申报）；西班牙的社会保险缴费只有一个生成报表的脚本与一个没有许可证的项目。读数与理由见 `candidates.yaml`。
+
+自己写的实现跟随的上游是各国的法规与税务机关的公告（`data/taxrules_<cc>.go` 列出每份来源）：每季度查一次国家税务总局的政策法规库与 BOE 有没有改动这些规则的新文件，每年的 Orden de cotización 发布时与中国的阶段性优惠到期前（多在 12 月底公告延续）必查；有改动就转录新的一期、补用例与例题、发数据包与 Gear 的末位版本。
 
 用 devkit 的 `gearbench` 量（用法与 `bench/` 的约定见 devkit 的 README），原始输出在 `bench/results/`；报“可以测了”之前跑 `gearbench -check <部分名>…`。`bench/` 的分工：
 

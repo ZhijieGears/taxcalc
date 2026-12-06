@@ -11,7 +11,7 @@ func VAT(string) (func(*Rules, gen.VatRounding, gen.VatItem) gen.VatResult, bool
 
 func vatInvalid(f *fields, mode gen.VatRounding) gen.VatResult {
 	return gen.VatResult{
-		Problems: f.problems, Rounding: mode, Lines: []gen.VatLineResult{}, ByRate: []gen.VatRateTotal{},
+		Problems: f.sorted(), Rounding: mode, Lines: []gen.VatLineResult{}, ByRate: []gen.VatRateTotal{},
 		Rules: []gen.RuleUsed{},
 	}
 }
@@ -32,6 +32,9 @@ func vat(rules *Rules, mode gen.VatRounding, it gen.VatItem) gen.VatResult {
 			!rules.Known(names[i]) {
 			f.add(ProblemCategory, fmt.Sprintf("lines[%d].category", i))
 		}
+	}
+	if total, err := sum(amounts...); err != nil || total > maxMoney {
+		f.add(ProblemAmount, "lines")
 	}
 	if !f.ok() {
 		return vatInvalid(f, mode)

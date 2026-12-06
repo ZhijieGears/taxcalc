@@ -7,7 +7,7 @@ func CorporatePrepayment(string) (func(*Rules, gen.CorporatePrepaymentItem) gen.
 }
 
 func corporateInvalid(f *fields) gen.CorporatePrepaymentResult {
-	return gen.CorporatePrepaymentResult{Problems: f.problems, Rules: []gen.RuleUsed{}}
+	return gen.CorporatePrepaymentResult{Problems: f.sorted(), Rules: []gen.RuleUsed{}}
 }
 
 func corporatePrepayment(rules *Rules, it gen.CorporatePrepaymentItem) gen.CorporatePrepaymentResult {
@@ -36,7 +36,7 @@ func corporatePrepayment(rules *Rules, it gen.CorporatePrepaymentItem) gen.Corpo
 	if share == 0 {
 		share = Whole(100)
 	}
-	taxable, err := max(profit, 0).Pct(share)
+	taxable, err := profit.Pct(share)
 	if err != nil {
 		f.add(ProblemAmount, "profit")
 		return corporateInvalid(f)

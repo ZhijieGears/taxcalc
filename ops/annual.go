@@ -11,5 +11,5 @@ func Assessor(country string) (func(*Rules, gen.AnnualItem) gen.AnnualResult, bo
 }
 
 func annualInvalid(f *fields) gen.AnnualResult {
-	return gen.AnnualResult{Problems: f.problems, Rules: []gen.RuleUsed{}}
+	return gen.AnnualResult{Problems: f.sorted(), Rules: []gen.RuleUsed{}}
 }

@@ -1,2236 +1,1627 @@
 {
  "operation": "calculateVat",
- "note": "增值税（中国）与 Impuesto sobre el Valor Añadido（西班牙）：一张单据的各行按类别在日期当天的税率算税；不含税时税额 = 金额 × 税率，含税时税额 = 金额 × 税率 ÷（100 + 税率）。rounding 为 document（默认）时每个税率的各行先加总、税额舍入到分一次，为 line 时逐行舍入再加总；都是四舍五入。期望值由独立的 Decimal 实现算出。",
+ "note": "中国增值税（财税〔2016〕36号、财税〔2018〕32号、公告2019年第39号、公告2023年第19号、中华人民共和国增值税法）与西班牙 IVA（Real Decreto-ley 20/2012 artículo 23）的税率、含税价的换算与舍入。期望值来自广东省税务局与 Agencia Tributaria 的算例（source 为其网址），其余由独立的参照实现按法规计算（source 为 reference）。",
+ "echo": [
+  "rules",
+  "rules_version"
+ ],
  "cases": [
   {
-   "params": {
-    "country": "CN"
-   },
+   "by_rate": [
+    {
+     "gross": "1130.00",
+     "net": "1000.00",
+     "rate": "13",
+     "tax": "130.00"
+    }
+   ],
+   "gross": "1130.00",
    "item": {
     "date": "2025-06-30",
     "includes_tax": false,
     "lines": [
      {
-      "category": "general",
-      "amount": "1000.00"
+      "amount": "1000.00",
+      "category": "general"
      }
     ]
    },
+   "lines": [
+    {
+     "gross": "",
+     "net": "",
+     "rate": "13",
+     "tax": ""
+    }
+   ],
+   "net": "1000.00",
    "note": "财政部 税务总局 海关总署公告2019年第39号 第一条：一般税率 13%，不含税",
-   "valid": true,
-   "problems": [],
-   "rounding": "document",
-   "lines": [
-    {
-     "rate": "13",
-     "net": "",
-     "tax": "",
-     "gross": ""
-    }
-   ],
-   "by_rate": [
-    {
-     "rate": "13",
-     "net": "1000.00",
-     "tax": "130.00",
-     "gross": "1130.00"
-    }
-   ],
-   "net": "1000.00",
-   "tax": "130.00",
-   "gross": "1130.00",
-   "rules": [
-    {
-     "rule": "vat.general",
-     "region": "",
-     "valid_from": "2019-04-01",
-     "valid_until": "2026-01-01",
-     "sources": [
-      {
-       "title": "财政部 税务总局 海关总署关于深化增值税改革有关政策的公告（财政部 税务总局 海关总署公告2019年第39号）",
-       "url": "https://www.gov.cn/zhengce/zhengceku/2019-10/17/content_5441139.htm"
-      }
-     ]
-    }
-   ],
-   "rules_version": "2026.12.06.2"
-  },
-  {
    "params": {
     "country": "CN"
    },
+   "problems": [],
+   "rounding": "document",
+   "source": "reference",
+   "tax": "130.00",
+   "valid": true
+  },
+  {
+   "by_rate": [
+    {
+     "gross": "1130.00",
+     "net": "1000.00",
+     "rate": "13",
+     "tax": "130.00"
+    }
+   ],
+   "gross": "1130.00",
    "item": {
     "date": "2025-06-30",
     "includes_tax": true,
     "lines": [
      {
-      "category": "general",
-      "amount": "1130.00"
+      "amount": "1130.00",
+      "category": "general"
      }
     ]
    },
+   "lines": [
+    {
+     "gross": "",
+     "net": "",
+     "rate": "13",
+     "tax": ""
+    }
+   ],
+   "net": "1000.00",
    "note": "财政部 税务总局 海关总署公告2019年第39号 第一条：含税价按 销售额＝含税销售额÷（1+税率）（财税〔2016〕36号 附件1 第二十三条）",
-   "valid": true,
-   "problems": [],
-   "rounding": "document",
-   "lines": [
-    {
-     "rate": "13",
-     "net": "",
-     "tax": "",
-     "gross": ""
-    }
-   ],
-   "by_rate": [
-    {
-     "rate": "13",
-     "net": "1000.00",
-     "tax": "130.00",
-     "gross": "1130.00"
-    }
-   ],
-   "net": "1000.00",
-   "tax": "130.00",
-   "gross": "1130.00",
-   "rules": [
-    {
-     "rule": "vat.general",
-     "region": "",
-     "valid_from": "2019-04-01",
-     "valid_until": "2026-01-01",
-     "sources": [
-      {
-       "title": "财政部 税务总局 海关总署关于深化增值税改革有关政策的公告（财政部 税务总局 海关总署公告2019年第39号）",
-       "url": "https://www.gov.cn/zhengce/zhengceku/2019-10/17/content_5441139.htm"
-      }
-     ]
-    }
-   ],
-   "rules_version": "2026.12.06.2"
-  },
-  {
    "params": {
     "country": "CN"
    },
+   "problems": [],
+   "rounding": "document",
+   "source": "reference",
+   "tax": "130.00",
+   "valid": true
+  },
+  {
+   "by_rate": [
+    {
+     "gross": "100.00",
+     "net": "88.50",
+     "rate": "13",
+     "tax": "11.50"
+    }
+   ],
+   "gross": "100.00",
    "item": {
     "date": "2025-06-30",
     "includes_tax": true,
     "lines": [
      {
-      "category": "general",
-      "amount": "100.00"
+      "amount": "100.00",
+      "category": "general"
      }
     ]
    },
-   "note": "含税 100 元：税额 100 × 13 ÷ 113 = 11.504…，舍入为 11.50",
-   "valid": true,
-   "problems": [],
-   "rounding": "document",
    "lines": [
     {
-     "rate": "13",
+     "gross": "",
      "net": "",
-     "tax": "",
-     "gross": ""
-    }
-   ],
-   "by_rate": [
-    {
      "rate": "13",
-     "net": "88.50",
-     "tax": "11.50",
-     "gross": "100.00"
+     "tax": ""
     }
    ],
    "net": "88.50",
-   "tax": "11.50",
-   "gross": "100.00",
-   "rules": [
-    {
-     "rule": "vat.general",
-     "region": "",
-     "valid_from": "2019-04-01",
-     "valid_until": "2026-01-01",
-     "sources": [
-      {
-       "title": "财政部 税务总局 海关总署关于深化增值税改革有关政策的公告（财政部 税务总局 海关总署公告2019年第39号）",
-       "url": "https://www.gov.cn/zhengce/zhengceku/2019-10/17/content_5441139.htm"
-      }
-     ]
-    }
-   ],
-   "rules_version": "2026.12.06.2"
-  },
-  {
+   "note": "含税 100 元：税额 100 × 13 ÷ 113 = 11.504…，舍入为 11.50",
    "params": {
     "country": "CN"
    },
+   "problems": [],
+   "rounding": "document",
+   "source": "reference",
+   "tax": "11.50",
+   "valid": true
+  },
+  {
+   "by_rate": [
+    {
+     "gross": "116.00",
+     "net": "100.00",
+     "rate": "16",
+     "tax": "16.00"
+    }
+   ],
+   "gross": "116.00",
    "item": {
     "date": "2018-05-01",
     "includes_tax": false,
     "lines": [
      {
-      "category": "general",
-      "amount": "100.00"
+      "amount": "100.00",
+      "category": "general"
      }
     ]
    },
-   "note": "财税〔2018〕32号 第一条：2018-05-01 起 16%",
-   "valid": true,
-   "problems": [],
-   "rounding": "document",
    "lines": [
     {
-     "rate": "16",
+     "gross": "",
      "net": "",
-     "tax": "",
-     "gross": ""
-    }
-   ],
-   "by_rate": [
-    {
      "rate": "16",
-     "net": "100.00",
-     "tax": "16.00",
-     "gross": "116.00"
+     "tax": ""
     }
    ],
    "net": "100.00",
-   "tax": "16.00",
-   "gross": "116.00",
-   "rules": [
-    {
-     "rule": "vat.general",
-     "region": "",
-     "valid_from": "2018-05-01",
-     "valid_until": "2019-04-01",
-     "sources": [
-      {
-       "title": "财政部 税务总局关于调整增值税税率的通知（财税〔2018〕32号）",
-       "url": "https://www.gov.cn/zhengce/zhengceku/2018-12/31/content_5439278.htm"
-      }
-     ]
-    }
-   ],
-   "rules_version": "2026.12.06.2"
-  },
-  {
+   "note": "财税〔2018〕32号 第一条：2018-05-01 起 16%",
    "params": {
     "country": "CN"
    },
+   "problems": [],
+   "rounding": "document",
+   "source": "reference",
+   "tax": "16.00",
+   "valid": true
+  },
+  {
+   "by_rate": [
+    {
+     "gross": "115.99",
+     "net": "99.99",
+     "rate": "16",
+     "tax": "16.00"
+    }
+   ],
+   "gross": "115.99",
    "item": {
     "date": "2019-03-31",
     "includes_tax": false,
     "lines": [
      {
-      "category": "general",
-      "amount": "99.99"
+      "amount": "99.99",
+      "category": "general"
      }
     ]
    },
-   "note": "财税〔2018〕32号 的最后一天",
-   "valid": true,
-   "problems": [],
-   "rounding": "document",
    "lines": [
     {
-     "rate": "16",
+     "gross": "",
      "net": "",
-     "tax": "",
-     "gross": ""
-    }
-   ],
-   "by_rate": [
-    {
      "rate": "16",
-     "net": "99.99",
-     "tax": "16.00",
-     "gross": "115.99"
+     "tax": ""
     }
    ],
    "net": "99.99",
-   "tax": "16.00",
-   "gross": "115.99",
-   "rules": [
-    {
-     "rule": "vat.general",
-     "region": "",
-     "valid_from": "2018-05-01",
-     "valid_until": "2019-04-01",
-     "sources": [
-      {
-       "title": "财政部 税务总局关于调整增值税税率的通知（财税〔2018〕32号）",
-       "url": "https://www.gov.cn/zhengce/zhengceku/2018-12/31/content_5439278.htm"
-      }
-     ]
-    }
-   ],
-   "rules_version": "2026.12.06.2"
-  },
-  {
+   "note": "财税〔2018〕32号 的最后一天",
    "params": {
     "country": "CN"
    },
+   "problems": [],
+   "rounding": "document",
+   "source": "reference",
+   "tax": "16.00",
+   "valid": true
+  },
+  {
+   "by_rate": [
+    {
+     "gross": "112.99",
+     "net": "99.99",
+     "rate": "13",
+     "tax": "13.00"
+    }
+   ],
+   "gross": "112.99",
    "item": {
     "date": "2019-04-01",
     "includes_tax": false,
     "lines": [
      {
-      "category": "general",
-      "amount": "99.99"
+      "amount": "99.99",
+      "category": "general"
      }
     ]
    },
-   "note": "财政部 税务总局 海关总署公告2019年第39号 第一条：2019-04-01 起 13% 的第一天",
-   "valid": true,
-   "problems": [],
-   "rounding": "document",
    "lines": [
     {
-     "rate": "13",
+     "gross": "",
      "net": "",
-     "tax": "",
-     "gross": ""
-    }
-   ],
-   "by_rate": [
-    {
      "rate": "13",
-     "net": "99.99",
-     "tax": "13.00",
-     "gross": "112.99"
+     "tax": ""
     }
    ],
    "net": "99.99",
-   "tax": "13.00",
-   "gross": "112.99",
-   "rules": [
-    {
-     "rule": "vat.general",
-     "region": "",
-     "valid_from": "2019-04-01",
-     "valid_until": "2026-01-01",
-     "sources": [
-      {
-       "title": "财政部 税务总局 海关总署关于深化增值税改革有关政策的公告（财政部 税务总局 海关总署公告2019年第39号）",
-       "url": "https://www.gov.cn/zhengce/zhengceku/2019-10/17/content_5441139.htm"
-      }
-     ]
-    }
-   ],
-   "rules_version": "2026.12.06.2"
-  },
-  {
+   "note": "财政部 税务总局 海关总署公告2019年第39号 第一条：2019-04-01 起 13% 的第一天",
    "params": {
     "country": "CN"
    },
+   "problems": [],
+   "rounding": "document",
+   "source": "reference",
+   "tax": "13.00",
+   "valid": true
+  },
+  {
+   "by_rate": [
+    {
+     "gross": "250.00",
+     "net": "227.27",
+     "rate": "10",
+     "tax": "22.73"
+    }
+   ],
+   "gross": "250.00",
    "item": {
     "date": "2018-12-31",
     "includes_tax": true,
     "lines": [
      {
-      "category": "low",
-      "amount": "250.00"
+      "amount": "250.00",
+      "category": "low"
      }
     ]
    },
-   "note": "财税〔2018〕32号：低税率 10%",
-   "valid": true,
-   "problems": [],
-   "rounding": "document",
    "lines": [
     {
-     "rate": "10",
+     "gross": "",
      "net": "",
-     "tax": "",
-     "gross": ""
-    }
-   ],
-   "by_rate": [
-    {
      "rate": "10",
-     "net": "227.27",
-     "tax": "22.73",
-     "gross": "250.00"
+     "tax": ""
     }
    ],
    "net": "227.27",
-   "tax": "22.73",
-   "gross": "250.00",
-   "rules": [
-    {
-     "rule": "vat.low",
-     "region": "",
-     "valid_from": "2018-05-01",
-     "valid_until": "2019-04-01",
-     "sources": [
-      {
-       "title": "财政部 税务总局关于调整增值税税率的通知（财税〔2018〕32号）",
-       "url": "https://www.gov.cn/zhengce/zhengceku/2018-12/31/content_5439278.htm"
-      }
-     ]
-    }
-   ],
-   "rules_version": "2026.12.06.2"
-  },
-  {
+   "note": "财税〔2018〕32号：低税率 10%",
    "params": {
     "country": "CN"
    },
+   "problems": [],
+   "rounding": "document",
+   "source": "reference",
+   "tax": "22.73",
+   "valid": true
+  },
+  {
+   "by_rate": [
+    {
+     "gross": "250.00",
+     "net": "229.36",
+     "rate": "9",
+     "tax": "20.64"
+    }
+   ],
+   "gross": "250.00",
    "item": {
     "date": "2025-01-15",
     "includes_tax": true,
     "lines": [
      {
-      "category": "low",
-      "amount": "250.00"
+      "amount": "250.00",
+      "category": "low"
      }
     ]
    },
-   "note": "财政部 税务总局 海关总署公告2019年第39号 第一条：低税率 9%",
-   "valid": true,
-   "problems": [],
-   "rounding": "document",
    "lines": [
     {
-     "rate": "9",
+     "gross": "",
      "net": "",
-     "tax": "",
-     "gross": ""
-    }
-   ],
-   "by_rate": [
-    {
      "rate": "9",
-     "net": "229.36",
-     "tax": "20.64",
-     "gross": "250.00"
+     "tax": ""
     }
    ],
    "net": "229.36",
-   "tax": "20.64",
-   "gross": "250.00",
-   "rules": [
-    {
-     "rule": "vat.low",
-     "region": "",
-     "valid_from": "2019-04-01",
-     "valid_until": "2026-01-01",
-     "sources": [
-      {
-       "title": "财政部 税务总局 海关总署关于深化增值税改革有关政策的公告（财政部 税务总局 海关总署公告2019年第39号）",
-       "url": "https://www.gov.cn/zhengce/zhengceku/2019-10/17/content_5441139.htm"
-      }
-     ]
-    }
-   ],
-   "rules_version": "2026.12.06.2"
-  },
-  {
+   "note": "财政部 税务总局 海关总署公告2019年第39号 第一条：低税率 9%",
    "params": {
     "country": "CN"
    },
+   "problems": [],
+   "rounding": "document",
+   "source": "reference",
+   "tax": "20.64",
+   "valid": true
+  },
+  {
+   "by_rate": [
+    {
+     "gross": "10000.00",
+     "net": "9433.96",
+     "rate": "6",
+     "tax": "566.04"
+    }
+   ],
+   "gross": "10000.00",
    "item": {
     "date": "2025-01-15",
     "includes_tax": true,
     "lines": [
      {
-      "category": "services",
-      "amount": "10000.00"
+      "amount": "10000.00",
+      "category": "services"
      }
     ]
    },
-   "note": "财税〔2016〕36号 附件1 第十五条：现代服务等 6%",
-   "valid": true,
-   "problems": [],
-   "rounding": "document",
    "lines": [
     {
-     "rate": "6",
+     "gross": "",
      "net": "",
-     "tax": "",
-     "gross": ""
-    }
-   ],
-   "by_rate": [
-    {
      "rate": "6",
-     "net": "9433.96",
-     "tax": "566.04",
-     "gross": "10000.00"
+     "tax": ""
     }
    ],
    "net": "9433.96",
-   "tax": "566.04",
-   "gross": "10000.00",
-   "rules": [
-    {
-     "rule": "vat.services",
-     "region": "",
-     "valid_from": "2016-05-01",
-     "valid_until": "2026-01-01",
-     "sources": [
-      {
-       "title": "财政部 国家税务总局关于全面推开营业税改征增值税试点的通知（财税〔2016〕36号）",
-       "url": "https://www.gov.cn/gongbao/content/2016/content_5088782.htm"
-      }
-     ]
-    }
-   ],
-   "rules_version": "2026.12.06.2"
-  },
-  {
+   "note": "财税〔2016〕36号 附件1 第十五条：现代服务等 6%",
    "params": {
     "country": "CN"
    },
+   "problems": [],
+   "rounding": "document",
+   "source": "reference",
+   "tax": "566.04",
+   "valid": true
+  },
+  {
+   "by_rate": [
+    {
+     "gross": "0.06",
+     "net": "0.05",
+     "rate": "13",
+     "tax": "0.01"
+    }
+   ],
+   "gross": "0.06",
    "item": {
     "date": "2026-01-01",
     "includes_tax": false,
     "lines": [
      {
-      "category": "general",
-      "amount": "0.05"
+      "amount": "0.05",
+      "category": "general"
      }
     ]
    },
-   "note": "中华人民共和国增值税法 第十条（2026-01-01 起施行）：13%",
-   "valid": true,
-   "problems": [],
-   "rounding": "document",
    "lines": [
     {
-     "rate": "13",
+     "gross": "",
      "net": "",
-     "tax": "",
-     "gross": ""
-    }
-   ],
-   "by_rate": [
-    {
      "rate": "13",
-     "net": "0.05",
-     "tax": "0.01",
-     "gross": "0.06"
+     "tax": ""
     }
    ],
    "net": "0.05",
-   "tax": "0.01",
-   "gross": "0.06",
-   "rules": [
-    {
-     "rule": "vat.general",
-     "region": "",
-     "valid_from": "2026-01-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "中华人民共和国增值税法（2024年）",
-       "url": "https://www.gov.cn/yaowen/liebiao/202412/content_6994557.htm"
-      }
-     ]
-    }
-   ],
-   "rules_version": "2026.12.06.2"
-  },
-  {
+   "note": "中华人民共和国增值税法 第十条（2026-01-01 起施行）：13%",
    "params": {
     "country": "CN"
    },
+   "problems": [],
+   "rounding": "document",
+   "source": "reference",
+   "tax": "0.01",
+   "valid": true
+  },
+  {
+   "by_rate": [
+    {
+     "gross": "1.00",
+     "net": "0.92",
+     "rate": "9",
+     "tax": "0.08"
+    }
+   ],
+   "gross": "1.00",
    "item": {
     "date": "2026-03-01",
     "includes_tax": true,
     "lines": [
      {
-      "category": "low",
-      "amount": "1.00"
+      "amount": "1.00",
+      "category": "low"
      }
     ]
    },
-   "note": "中华人民共和国增值税法 第十条：9%",
-   "valid": true,
-   "problems": [],
-   "rounding": "document",
    "lines": [
     {
-     "rate": "9",
+     "gross": "",
      "net": "",
-     "tax": "",
-     "gross": ""
-    }
-   ],
-   "by_rate": [
-    {
      "rate": "9",
-     "net": "0.92",
-     "tax": "0.08",
-     "gross": "1.00"
+     "tax": ""
     }
    ],
    "net": "0.92",
-   "tax": "0.08",
-   "gross": "1.00",
-   "rules": [
-    {
-     "rule": "vat.low",
-     "region": "",
-     "valid_from": "2026-01-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "中华人民共和国增值税法（2024年）",
-       "url": "https://www.gov.cn/yaowen/liebiao/202412/content_6994557.htm"
-      }
-     ]
-    }
-   ],
-   "rules_version": "2026.12.06.2"
-  },
-  {
+   "note": "中华人民共和国增值税法 第十条：9%",
    "params": {
     "country": "CN"
    },
+   "problems": [],
+   "rounding": "document",
+   "source": "reference",
+   "tax": "0.08",
+   "valid": true
+  },
+  {
+   "by_rate": [
+    {
+     "gross": "1.06",
+     "net": "1.00",
+     "rate": "6",
+     "tax": "0.06"
+    }
+   ],
+   "gross": "1.06",
    "item": {
     "date": "2026-03-01",
     "includes_tax": false,
     "lines": [
      {
-      "category": "services",
-      "amount": "1.00"
+      "amount": "1.00",
+      "category": "services"
      }
     ]
    },
-   "note": "中华人民共和国增值税法 第十条：6%",
-   "valid": true,
-   "problems": [],
-   "rounding": "document",
    "lines": [
     {
-     "rate": "6",
+     "gross": "",
      "net": "",
-     "tax": "",
-     "gross": ""
-    }
-   ],
-   "by_rate": [
-    {
      "rate": "6",
-     "net": "1.00",
-     "tax": "0.06",
-     "gross": "1.06"
+     "tax": ""
     }
    ],
    "net": "1.00",
-   "tax": "0.06",
-   "gross": "1.06",
-   "rules": [
-    {
-     "rule": "vat.services",
-     "region": "",
-     "valid_from": "2026-01-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "中华人民共和国增值税法（2024年）",
-       "url": "https://www.gov.cn/yaowen/liebiao/202412/content_6994557.htm"
-      }
-     ]
-    }
-   ],
-   "rules_version": "2026.12.06.2"
-  },
-  {
+   "note": "中华人民共和国增值税法 第十条：6%",
    "params": {
     "country": "CN"
    },
+   "problems": [],
+   "rounding": "document",
+   "source": "reference",
+   "tax": "0.06",
+   "valid": true
+  },
+  {
+   "by_rate": [
+    {
+     "gross": "10300.00",
+     "net": "10000.00",
+     "rate": "3",
+     "tax": "300.00"
+    }
+   ],
+   "gross": "10300.00",
    "item": {
     "date": "2026-03-01",
     "includes_tax": true,
     "lines": [
      {
-      "category": "small_scale",
-      "amount": "10300.00"
+      "amount": "10300.00",
+      "category": "small_scale"
      }
     ]
    },
-   "note": "中华人民共和国增值税法 第十一条：小规模纳税人征收率 3%",
-   "valid": true,
-   "problems": [],
-   "rounding": "document",
    "lines": [
     {
-     "rate": "3",
+     "gross": "",
      "net": "",
-     "tax": "",
-     "gross": ""
-    }
-   ],
-   "by_rate": [
-    {
      "rate": "3",
-     "net": "10000.00",
-     "tax": "300.00",
-     "gross": "10300.00"
+     "tax": ""
     }
    ],
    "net": "10000.00",
-   "tax": "300.00",
-   "gross": "10300.00",
-   "rules": [
-    {
-     "rule": "vat.small_scale",
-     "region": "",
-     "valid_from": "2026-01-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "中华人民共和国增值税法（2024年）",
-       "url": "https://www.gov.cn/yaowen/liebiao/202412/content_6994557.htm"
-      }
-     ]
-    }
-   ],
-   "rules_version": "2026.12.06.2"
-  },
-  {
+   "note": "中华人民共和国增值税法 第十一条：小规模纳税人征收率 3%",
    "params": {
     "country": "CN"
    },
+   "problems": [],
+   "rounding": "document",
+   "source": "reference",
+   "tax": "300.00",
+   "valid": true
+  },
+  {
+   "by_rate": [
+    {
+     "gross": "1030.00",
+     "net": "1000.00",
+     "rate": "3",
+     "tax": "30.00"
+    }
+   ],
+   "gross": "1030.00",
    "item": {
     "date": "2020-03-01",
     "includes_tax": false,
     "lines": [
      {
-      "category": "small_scale",
-      "amount": "1000.00"
+      "amount": "1000.00",
+      "category": "small_scale"
      }
     ]
    },
-   "note": "财税〔2016〕36号 附件1 第十六条：征收率 3%",
-   "valid": true,
-   "problems": [],
-   "rounding": "document",
    "lines": [
     {
-     "rate": "3",
+     "gross": "",
      "net": "",
-     "tax": "",
-     "gross": ""
-    }
-   ],
-   "by_rate": [
-    {
      "rate": "3",
-     "net": "1000.00",
-     "tax": "30.00",
-     "gross": "1030.00"
+     "tax": ""
     }
    ],
    "net": "1000.00",
-   "tax": "30.00",
-   "gross": "1030.00",
-   "rules": [
-    {
-     "rule": "vat.small_scale",
-     "region": "",
-     "valid_from": "2016-05-01",
-     "valid_until": "2026-01-01",
-     "sources": [
-      {
-       "title": "财政部 国家税务总局关于全面推开营业税改征增值税试点的通知（财税〔2016〕36号）",
-       "url": "https://www.gov.cn/gongbao/content/2016/content_5088782.htm"
-      }
-     ]
-    }
-   ],
-   "rules_version": "2026.12.06.2"
-  },
-  {
+   "note": "财税〔2016〕36号 附件1 第十六条：征收率 3%",
    "params": {
     "country": "CN"
    },
+   "problems": [],
+   "rounding": "document",
+   "source": "reference",
+   "tax": "30.00",
+   "valid": true
+  },
+  {
+   "by_rate": [
+    {
+     "gross": "10100.00",
+     "net": "10000.00",
+     "rate": "1",
+     "tax": "100.00"
+    }
+   ],
+   "gross": "10100.00",
    "item": {
     "date": "2027-12-31",
     "includes_tax": true,
     "lines": [
      {
-      "category": "small_scale_reduced",
-      "amount": "10100.00"
+      "amount": "10100.00",
+      "category": "small_scale_reduced"
      }
     ]
    },
-   "note": "财政部 税务总局公告2023年第19号：小规模纳税人减按 1%，增值税法施行后照用（是否适用由调用方定）",
-   "valid": true,
-   "problems": [],
-   "rounding": "document",
    "lines": [
     {
-     "rate": "1",
+     "gross": "",
      "net": "",
-     "tax": "",
-     "gross": ""
-    }
-   ],
-   "by_rate": [
-    {
      "rate": "1",
-     "net": "10000.00",
-     "tax": "100.00",
-     "gross": "10100.00"
+     "tax": ""
     }
    ],
    "net": "10000.00",
-   "tax": "100.00",
-   "gross": "10100.00",
-   "rules": [
-    {
-     "rule": "vat.small_scale_reduced",
-     "region": "",
-     "valid_from": "2024-01-01",
-     "valid_until": "2028-01-01",
-     "sources": [
-      {
-       "title": "财政部 税务总局关于增值税小规模纳税人减免增值税政策的公告（财政部 税务总局公告2023年第19号）",
-       "url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5210457/content.html"
-      }
-     ]
-    }
-   ],
-   "rules_version": "2026.12.06.2"
-  },
-  {
+   "note": "财政部 税务总局公告2023年第19号：小规模纳税人减按 1%，增值税法施行后照用（是否适用由调用方定）",
    "params": {
     "country": "CN"
    },
+   "problems": [],
+   "rounding": "document",
+   "source": "reference",
+   "tax": "100.00",
+   "valid": true
+  },
+  {
+   "by_rate": [
+    {
+     "gross": "5000.00",
+     "net": "5000.00",
+     "rate": "0",
+     "tax": "0.00"
+    }
+   ],
+   "gross": "5000.00",
    "item": {
     "date": "2025-06-30",
     "includes_tax": false,
     "lines": [
      {
-      "category": "zero",
-      "amount": "5000.00"
+      "amount": "5000.00",
+      "category": "zero"
      }
     ]
    },
-   "note": "零税率",
-   "valid": true,
-   "problems": [],
-   "rounding": "document",
    "lines": [
     {
-     "rate": "0",
+     "gross": "",
      "net": "",
-     "tax": "",
-     "gross": ""
-    }
-   ],
-   "by_rate": [
-    {
      "rate": "0",
-     "net": "5000.00",
-     "tax": "0.00",
-     "gross": "5000.00"
+     "tax": ""
     }
    ],
    "net": "5000.00",
-   "tax": "0.00",
-   "gross": "5000.00",
-   "rules": [
-    {
-     "rule": "vat.zero",
-     "region": "",
-     "valid_from": "2016-05-01",
-     "valid_until": "2026-01-01",
-     "sources": [
-      {
-       "title": "财政部 国家税务总局关于全面推开营业税改征增值税试点的通知（财税〔2016〕36号）",
-       "url": "https://www.gov.cn/gongbao/content/2016/content_5088782.htm"
-      }
-     ]
-    }
-   ],
-   "rules_version": "2026.12.06.2"
-  },
-  {
+   "note": "零税率（财税〔2016〕36号 附件1 第十五条）：税额 0.00",
    "params": {
     "country": "CN"
    },
+   "problems": [],
+   "rounding": "document",
+   "source": "reference",
+   "tax": "0.00",
+   "valid": true
+  },
+  {
+   "by_rate": [
+    {
+     "gross": "0.57",
+     "net": "0.50",
+     "rate": "13",
+     "tax": "0.07"
+    }
+   ],
+   "gross": "0.57",
    "item": {
     "date": "2025-06-30",
     "includes_tax": false,
     "lines": [
      {
-      "category": "general",
-      "amount": "0.50"
+      "amount": "0.50",
+      "category": "general"
      }
     ]
    },
-   "note": "舍入的半分向远离零的方向进：0.50 × 13% = 0.065",
-   "valid": true,
-   "problems": [],
-   "rounding": "document",
    "lines": [
     {
-     "rate": "13",
+     "gross": "",
      "net": "",
-     "tax": "",
-     "gross": ""
-    }
-   ],
-   "by_rate": [
-    {
      "rate": "13",
-     "net": "0.50",
-     "tax": "0.07",
-     "gross": "0.57"
+     "tax": ""
     }
    ],
    "net": "0.50",
+   "note": "舍入的半分向远离零的方向进：0.50 × 13% = 0.065 舍入为 0.07",
+   "params": {
+    "country": "CN"
+   },
+   "problems": [],
+   "rounding": "document",
+   "source": "reference",
    "tax": "0.07",
-   "gross": "0.57",
-   "rules": [
-    {
-     "rule": "vat.general",
-     "region": "",
-     "valid_from": "2019-04-01",
-     "valid_until": "2026-01-01",
-     "sources": [
-      {
-       "title": "财政部 税务总局 海关总署关于深化增值税改革有关政策的公告（财政部 税务总局 海关总署公告2019年第39号）",
-       "url": "https://www.gov.cn/zhengce/zhengceku/2019-10/17/content_5441139.htm"
-      }
-     ]
-    }
-   ],
-   "rules_version": "2026.12.06.2"
+   "valid": true
   },
   {
-   "params": {
-    "country": "CN"
-   },
-   "item": {
-    "date": "2025-06-30",
-    "includes_tax": false,
-    "lines": [
-     {
-      "category": "general",
-      "amount": "0.10"
-     },
-     {
-      "category": "general",
-      "amount": "0.10"
-     },
-     {
-      "category": "general",
-      "amount": "0.10"
-     },
-     {
-      "category": "low",
-      "amount": "0.10"
-     }
-    ]
-   },
-   "note": "整张单据：同一税率的行先加总再算税，0.30 × 13% = 0.039 舍入为 0.04；9% 的一行 0.009 舍入为 0.01",
-   "valid": true,
-   "problems": [],
-   "rounding": "document",
-   "lines": [
-    {
-     "rate": "13",
-     "net": "",
-     "tax": "",
-     "gross": ""
-    },
-    {
-     "rate": "13",
-     "net": "",
-     "tax": "",
-     "gross": ""
-    },
-    {
-     "rate": "13",
-     "net": "",
-     "tax": "",
-     "gross": ""
-    },
-    {
-     "rate": "9",
-     "net": "",
-     "tax": "",
-     "gross": ""
-    }
-   ],
    "by_rate": [
     {
-     "rate": "13",
+     "gross": "0.34",
      "net": "0.30",
-     "tax": "0.04",
-     "gross": "0.34"
+     "rate": "13",
+     "tax": "0.04"
     },
     {
-     "rate": "9",
+     "gross": "0.11",
      "net": "0.10",
-     "tax": "0.01",
-     "gross": "0.11"
+     "rate": "9",
+     "tax": "0.01"
     }
    ],
-   "net": "0.40",
-   "tax": "0.05",
    "gross": "0.45",
-   "rules": [
-    {
-     "rule": "vat.general",
-     "region": "",
-     "valid_from": "2019-04-01",
-     "valid_until": "2026-01-01",
-     "sources": [
-      {
-       "title": "财政部 税务总局 海关总署关于深化增值税改革有关政策的公告（财政部 税务总局 海关总署公告2019年第39号）",
-       "url": "https://www.gov.cn/zhengce/zhengceku/2019-10/17/content_5441139.htm"
-      }
-     ]
-    },
-    {
-     "rule": "vat.low",
-     "region": "",
-     "valid_from": "2019-04-01",
-     "valid_until": "2026-01-01",
-     "sources": [
-      {
-       "title": "财政部 税务总局 海关总署关于深化增值税改革有关政策的公告（财政部 税务总局 海关总署公告2019年第39号）",
-       "url": "https://www.gov.cn/zhengce/zhengceku/2019-10/17/content_5441139.htm"
-      }
-     ]
-    }
-   ],
-   "rules_version": "2026.12.06.2"
-  },
-  {
-   "params": {
-    "country": "CN"
-   },
-   "item": {
-    "date": "2025-06-30",
-    "includes_tax": true,
-    "lines": [
-     {
-      "category": "general",
-      "amount": "113.00"
-     },
-     {
-      "category": "low",
-      "amount": "54.50"
-     },
-     {
-      "category": "general",
-      "amount": "11.30"
-     },
-     {
-      "category": "services",
-      "amount": "1.06"
-     }
-    ]
-   },
-   "note": "含税的多税率单据，按税率出现的先后分组（整张单据）",
-   "valid": true,
-   "problems": [],
-   "rounding": "document",
-   "lines": [
-    {
-     "rate": "13",
-     "net": "",
-     "tax": "",
-     "gross": ""
-    },
-    {
-     "rate": "9",
-     "net": "",
-     "tax": "",
-     "gross": ""
-    },
-    {
-     "rate": "13",
-     "net": "",
-     "tax": "",
-     "gross": ""
-    },
-    {
-     "rate": "6",
-     "net": "",
-     "tax": "",
-     "gross": ""
-    }
-   ],
-   "by_rate": [
-    {
-     "rate": "13",
-     "net": "110.00",
-     "tax": "14.30",
-     "gross": "124.30"
-    },
-    {
-     "rate": "9",
-     "net": "50.00",
-     "tax": "4.50",
-     "gross": "54.50"
-    },
-    {
-     "rate": "6",
-     "net": "1.00",
-     "tax": "0.06",
-     "gross": "1.06"
-    }
-   ],
-   "net": "161.00",
-   "tax": "18.86",
-   "gross": "179.86",
-   "rules": [
-    {
-     "rule": "vat.general",
-     "region": "",
-     "valid_from": "2019-04-01",
-     "valid_until": "2026-01-01",
-     "sources": [
-      {
-       "title": "财政部 税务总局 海关总署关于深化增值税改革有关政策的公告（财政部 税务总局 海关总署公告2019年第39号）",
-       "url": "https://www.gov.cn/zhengce/zhengceku/2019-10/17/content_5441139.htm"
-      }
-     ]
-    },
-    {
-     "rule": "vat.low",
-     "region": "",
-     "valid_from": "2019-04-01",
-     "valid_until": "2026-01-01",
-     "sources": [
-      {
-       "title": "财政部 税务总局 海关总署关于深化增值税改革有关政策的公告（财政部 税务总局 海关总署公告2019年第39号）",
-       "url": "https://www.gov.cn/zhengce/zhengceku/2019-10/17/content_5441139.htm"
-      }
-     ]
-    },
-    {
-     "rule": "vat.services",
-     "region": "",
-     "valid_from": "2016-05-01",
-     "valid_until": "2026-01-01",
-     "sources": [
-      {
-       "title": "财政部 国家税务总局关于全面推开营业税改征增值税试点的通知（财税〔2016〕36号）",
-       "url": "https://www.gov.cn/gongbao/content/2016/content_5088782.htm"
-      }
-     ]
-    }
-   ],
-   "rules_version": "2026.12.06.2"
-  },
-  {
-   "params": {
-    "country": "CN",
-    "rounding": "line"
-   },
    "item": {
     "date": "2025-06-30",
     "includes_tax": false,
     "lines": [
      {
-      "category": "general",
-      "amount": "0.10"
+      "amount": "0.10",
+      "category": "general"
      },
      {
-      "category": "general",
-      "amount": "0.10"
+      "amount": "0.10",
+      "category": "general"
      },
      {
-      "category": "general",
-      "amount": "0.10"
+      "amount": "0.10",
+      "category": "general"
      },
      {
-      "category": "low",
-      "amount": "0.10"
+      "amount": "0.10",
+      "category": "low"
      }
     ]
    },
-   "note": "逐行：每行 0.10 × 13% = 0.013 舍入为 0.01，三行合计 0.03，与整张单据的 0.04 不同",
-   "valid": true,
-   "problems": [],
-   "rounding": "line",
    "lines": [
     {
+     "gross": "",
+     "net": "",
      "rate": "13",
-     "net": "0.10",
-     "tax": "0.01",
-     "gross": "0.11"
+     "tax": ""
     },
     {
+     "gross": "",
+     "net": "",
      "rate": "13",
-     "net": "0.10",
-     "tax": "0.01",
-     "gross": "0.11"
+     "tax": ""
     },
     {
+     "gross": "",
+     "net": "",
      "rate": "13",
-     "net": "0.10",
-     "tax": "0.01",
-     "gross": "0.11"
+     "tax": ""
     },
     {
+     "gross": "",
+     "net": "",
      "rate": "9",
-     "net": "0.10",
-     "tax": "0.01",
-     "gross": "0.11"
-    }
-   ],
-   "by_rate": [
-    {
-     "rate": "13",
-     "net": "0.30",
-     "tax": "0.03",
-     "gross": "0.33"
-    },
-    {
-     "rate": "9",
-     "net": "0.10",
-     "tax": "0.01",
-     "gross": "0.11"
+     "tax": ""
     }
    ],
    "net": "0.40",
-   "tax": "0.04",
-   "gross": "0.44",
-   "rules": [
-    {
-     "rule": "vat.general",
-     "region": "",
-     "valid_from": "2019-04-01",
-     "valid_until": "2026-01-01",
-     "sources": [
-      {
-       "title": "财政部 税务总局 海关总署关于深化增值税改革有关政策的公告（财政部 税务总局 海关总署公告2019年第39号）",
-       "url": "https://www.gov.cn/zhengce/zhengceku/2019-10/17/content_5441139.htm"
-      }
-     ]
-    },
-    {
-     "rule": "vat.low",
-     "region": "",
-     "valid_from": "2019-04-01",
-     "valid_until": "2026-01-01",
-     "sources": [
-      {
-       "title": "财政部 税务总局 海关总署关于深化增值税改革有关政策的公告（财政部 税务总局 海关总署公告2019年第39号）",
-       "url": "https://www.gov.cn/zhengce/zhengceku/2019-10/17/content_5441139.htm"
-      }
-     ]
-    }
-   ],
-   "rules_version": "2026.12.06.2"
+   "note": "整张单据：同一税率的行先加总再算税，0.30 × 13% = 0.039 舍入为 0.04；9% 的一行 0.009 舍入为 0.01",
+   "params": {
+    "country": "CN"
+   },
+   "problems": [],
+   "rounding": "document",
+   "source": "reference",
+   "tax": "0.05",
+   "valid": true
   },
   {
-   "params": {
-    "country": "CN",
-    "rounding": "line"
-   },
+   "by_rate": [
+    {
+     "gross": "124.30",
+     "net": "110.00",
+     "rate": "13",
+     "tax": "14.30"
+    },
+    {
+     "gross": "54.50",
+     "net": "50.00",
+     "rate": "9",
+     "tax": "4.50"
+    },
+    {
+     "gross": "1.06",
+     "net": "1.00",
+     "rate": "6",
+     "tax": "0.06"
+    }
+   ],
+   "gross": "179.86",
    "item": {
     "date": "2025-06-30",
     "includes_tax": true,
     "lines": [
      {
-      "category": "general",
-      "amount": "113.00"
+      "amount": "113.00",
+      "category": "general"
      },
      {
-      "category": "low",
-      "amount": "54.50"
+      "amount": "54.50",
+      "category": "low"
      },
      {
-      "category": "general",
-      "amount": "11.30"
+      "amount": "11.30",
+      "category": "general"
      },
      {
-      "category": "services",
-      "amount": "1.06"
+      "amount": "1.06",
+      "category": "services"
      }
     ]
    },
-   "note": "同一张含税单据逐行舍入",
-   "valid": true,
-   "problems": [],
-   "rounding": "line",
    "lines": [
     {
+     "gross": "",
+     "net": "",
      "rate": "13",
-     "net": "100.00",
-     "tax": "13.00",
-     "gross": "113.00"
+     "tax": ""
     },
     {
+     "gross": "",
+     "net": "",
      "rate": "9",
-     "net": "50.00",
-     "tax": "4.50",
-     "gross": "54.50"
+     "tax": ""
     },
     {
+     "gross": "",
+     "net": "",
      "rate": "13",
-     "net": "10.00",
-     "tax": "1.30",
-     "gross": "11.30"
+     "tax": ""
     },
     {
+     "gross": "",
+     "net": "",
      "rate": "6",
-     "net": "1.00",
-     "tax": "0.06",
-     "gross": "1.06"
-    }
-   ],
-   "by_rate": [
-    {
-     "rate": "13",
-     "net": "110.00",
-     "tax": "14.30",
-     "gross": "124.30"
-    },
-    {
-     "rate": "9",
-     "net": "50.00",
-     "tax": "4.50",
-     "gross": "54.50"
-    },
-    {
-     "rate": "6",
-     "net": "1.00",
-     "tax": "0.06",
-     "gross": "1.06"
+     "tax": ""
     }
    ],
    "net": "161.00",
+   "note": "含税的多税率单据，按税率出现的先后分组（整张单据）",
+   "params": {
+    "country": "CN"
+   },
+   "problems": [],
+   "rounding": "document",
+   "source": "reference",
    "tax": "18.86",
-   "gross": "179.86",
-   "rules": [
-    {
-     "rule": "vat.general",
-     "region": "",
-     "valid_from": "2019-04-01",
-     "valid_until": "2026-01-01",
-     "sources": [
-      {
-       "title": "财政部 税务总局 海关总署关于深化增值税改革有关政策的公告（财政部 税务总局 海关总署公告2019年第39号）",
-       "url": "https://www.gov.cn/zhengce/zhengceku/2019-10/17/content_5441139.htm"
-      }
-     ]
-    },
-    {
-     "rule": "vat.low",
-     "region": "",
-     "valid_from": "2019-04-01",
-     "valid_until": "2026-01-01",
-     "sources": [
-      {
-       "title": "财政部 税务总局 海关总署关于深化增值税改革有关政策的公告（财政部 税务总局 海关总署公告2019年第39号）",
-       "url": "https://www.gov.cn/zhengce/zhengceku/2019-10/17/content_5441139.htm"
-      }
-     ]
-    },
-    {
-     "rule": "vat.services",
-     "region": "",
-     "valid_from": "2016-05-01",
-     "valid_until": "2026-01-01",
-     "sources": [
-      {
-       "title": "财政部 国家税务总局关于全面推开营业税改征增值税试点的通知（财税〔2016〕36号）",
-       "url": "https://www.gov.cn/gongbao/content/2016/content_5088782.htm"
-      }
-     ]
-    }
-   ],
-   "rules_version": "2026.12.06.2"
+   "valid": true
   },
   {
-   "params": {
-    "country": "ES"
+   "by_rate": [
+    {
+     "gross": "0.33",
+     "net": "0.30",
+     "rate": "13",
+     "tax": "0.03"
+    },
+    {
+     "gross": "0.11",
+     "net": "0.10",
+     "rate": "9",
+     "tax": "0.01"
+    }
+   ],
+   "gross": "0.44",
+   "item": {
+    "date": "2025-06-30",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "0.10",
+      "category": "general"
+     },
+     {
+      "amount": "0.10",
+      "category": "general"
+     },
+     {
+      "amount": "0.10",
+      "category": "general"
+     },
+     {
+      "amount": "0.10",
+      "category": "low"
+     }
+    ]
    },
+   "lines": [
+    {
+     "gross": "0.11",
+     "net": "0.10",
+     "rate": "13",
+     "tax": "0.01"
+    },
+    {
+     "gross": "0.11",
+     "net": "0.10",
+     "rate": "13",
+     "tax": "0.01"
+    },
+    {
+     "gross": "0.11",
+     "net": "0.10",
+     "rate": "13",
+     "tax": "0.01"
+    },
+    {
+     "gross": "0.11",
+     "net": "0.10",
+     "rate": "9",
+     "tax": "0.01"
+    }
+   ],
+   "net": "0.40",
+   "note": "逐行：每行 0.10 × 13% = 0.013 舍入为 0.01，三行合计 0.03，与整张单据的 0.04 不同",
+   "params": {
+    "country": "CN",
+    "rounding": "line"
+   },
+   "problems": [],
+   "rounding": "line",
+   "source": "reference",
+   "tax": "0.04",
+   "valid": true
+  },
+  {
+   "by_rate": [
+    {
+     "gross": "124.30",
+     "net": "110.00",
+     "rate": "13",
+     "tax": "14.30"
+    },
+    {
+     "gross": "54.50",
+     "net": "50.00",
+     "rate": "9",
+     "tax": "4.50"
+    },
+    {
+     "gross": "1.06",
+     "net": "1.00",
+     "rate": "6",
+     "tax": "0.06"
+    }
+   ],
+   "gross": "179.86",
+   "item": {
+    "date": "2025-06-30",
+    "includes_tax": true,
+    "lines": [
+     {
+      "amount": "113.00",
+      "category": "general"
+     },
+     {
+      "amount": "54.50",
+      "category": "low"
+     },
+     {
+      "amount": "11.30",
+      "category": "general"
+     },
+     {
+      "amount": "1.06",
+      "category": "services"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "gross": "113.00",
+     "net": "100.00",
+     "rate": "13",
+     "tax": "13.00"
+    },
+    {
+     "gross": "54.50",
+     "net": "50.00",
+     "rate": "9",
+     "tax": "4.50"
+    },
+    {
+     "gross": "11.30",
+     "net": "10.00",
+     "rate": "13",
+     "tax": "1.30"
+    },
+    {
+     "gross": "1.06",
+     "net": "1.00",
+     "rate": "6",
+     "tax": "0.06"
+    }
+   ],
+   "net": "161.00",
+   "note": "同一张含税单据逐行舍入",
+   "params": {
+    "country": "CN",
+    "rounding": "line"
+   },
+   "problems": [],
+   "rounding": "line",
+   "source": "reference",
+   "tax": "18.86",
+   "valid": true
+  },
+  {
+   "by_rate": [
+    {
+     "gross": "121.00",
+     "net": "100.00",
+     "rate": "21",
+     "tax": "21.00"
+    }
+   ],
+   "gross": "121.00",
    "item": {
     "date": "2012-09-01",
     "includes_tax": false,
     "lines": [
      {
-      "category": "general",
-      "amount": "100.00"
+      "amount": "100.00",
+      "category": "general"
      }
     ]
    },
-   "note": "Real Decreto-ley 20/2012 artículo 23：tipo general 21%（2012-09-01 起）",
-   "valid": true,
-   "problems": [],
-   "rounding": "document",
    "lines": [
     {
-     "rate": "21",
+     "gross": "",
      "net": "",
-     "tax": "",
-     "gross": ""
-    }
-   ],
-   "by_rate": [
-    {
      "rate": "21",
-     "net": "100.00",
-     "tax": "21.00",
-     "gross": "121.00"
+     "tax": ""
     }
    ],
    "net": "100.00",
-   "tax": "21.00",
-   "gross": "121.00",
-   "rules": [
-    {
-     "rule": "vat.general",
-     "region": "",
-     "valid_from": "2012-09-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "Real Decreto-ley 20/2012, de 13 de julio, artículo 23 (BOE-A-2012-9364)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2012-9364"
-      }
-     ]
-    }
-   ],
-   "rules_version": "2026.12.06.2"
-  },
-  {
+   "note": "Real Decreto-ley 20/2012 artículo 23：tipo general 21%（2012-09-01 起）",
    "params": {
     "country": "ES"
    },
+   "problems": [],
+   "rounding": "document",
+   "source": "reference",
+   "tax": "21.00",
+   "valid": true
+  },
+  {
+   "by_rate": [
+    {
+     "gross": "121.00",
+     "net": "100.00",
+     "rate": "21",
+     "tax": "21.00"
+    }
+   ],
+   "gross": "121.00",
    "item": {
     "date": "2025-06-30",
     "includes_tax": true,
     "lines": [
      {
-      "category": "general",
-      "amount": "121.00"
+      "amount": "121.00",
+      "category": "general"
      }
     ]
    },
-   "note": "tipo general 21%，含税",
-   "valid": true,
-   "problems": [],
-   "rounding": "document",
    "lines": [
     {
-     "rate": "21",
+     "gross": "",
      "net": "",
-     "tax": "",
-     "gross": ""
-    }
-   ],
-   "by_rate": [
-    {
      "rate": "21",
-     "net": "100.00",
-     "tax": "21.00",
-     "gross": "121.00"
+     "tax": ""
     }
    ],
    "net": "100.00",
-   "tax": "21.00",
-   "gross": "121.00",
-   "rules": [
-    {
-     "rule": "vat.general",
-     "region": "",
-     "valid_from": "2012-09-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "Real Decreto-ley 20/2012, de 13 de julio, artículo 23 (BOE-A-2012-9364)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2012-9364"
-      }
-     ]
-    }
-   ],
-   "rules_version": "2026.12.06.2"
-  },
-  {
+   "note": "tipo general 21%，含税：121.00 × 21 ÷ 121 = 21.00",
    "params": {
     "country": "ES"
    },
+   "problems": [],
+   "rounding": "document",
+   "source": "reference",
+   "tax": "21.00",
+   "valid": true
+  },
+  {
+   "by_rate": [
+    {
+     "gross": "36.66",
+     "net": "33.33",
+     "rate": "10",
+     "tax": "3.33"
+    }
+   ],
+   "gross": "36.66",
    "item": {
     "date": "2025-06-30",
     "includes_tax": false,
     "lines": [
      {
-      "category": "reduced",
-      "amount": "33.33"
+      "amount": "33.33",
+      "category": "reduced"
      }
     ]
    },
-   "note": "tipo reducido 10%",
-   "valid": true,
-   "problems": [],
-   "rounding": "document",
    "lines": [
     {
-     "rate": "10",
+     "gross": "",
      "net": "",
-     "tax": "",
-     "gross": ""
-    }
-   ],
-   "by_rate": [
-    {
      "rate": "10",
-     "net": "33.33",
-     "tax": "3.33",
-     "gross": "36.66"
+     "tax": ""
     }
    ],
    "net": "33.33",
-   "tax": "3.33",
-   "gross": "36.66",
-   "rules": [
-    {
-     "rule": "vat.reduced",
-     "region": "",
-     "valid_from": "2012-09-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "Real Decreto-ley 20/2012, de 13 de julio, artículo 23 (BOE-A-2012-9364)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2012-9364"
-      }
-     ]
-    }
-   ],
-   "rules_version": "2026.12.06.2"
-  },
-  {
+   "note": "tipo reducido 10%：33.33 × 10% = 3.333 舍入为 3.33",
    "params": {
     "country": "ES"
    },
+   "problems": [],
+   "rounding": "document",
+   "source": "reference",
+   "tax": "3.33",
+   "valid": true
+  },
+  {
+   "by_rate": [
+    {
+     "gross": "10.00",
+     "net": "9.62",
+     "rate": "4",
+     "tax": "0.38"
+    }
+   ],
+   "gross": "10.00",
    "item": {
     "date": "2025-06-30",
     "includes_tax": true,
     "lines": [
      {
-      "category": "super_reduced",
-      "amount": "10.00"
+      "amount": "10.00",
+      "category": "super_reduced"
      }
     ]
    },
-   "note": "tipo superreducido 4%，含税的税额不是整分",
-   "valid": true,
-   "problems": [],
-   "rounding": "document",
    "lines": [
     {
-     "rate": "4",
+     "gross": "",
      "net": "",
-     "tax": "",
-     "gross": ""
-    }
-   ],
-   "by_rate": [
-    {
      "rate": "4",
-     "net": "9.62",
-     "tax": "0.38",
-     "gross": "10.00"
+     "tax": ""
     }
    ],
    "net": "9.62",
-   "tax": "0.38",
-   "gross": "10.00",
-   "rules": [
-    {
-     "rule": "vat.super_reduced",
-     "region": "",
-     "valid_from": "2012-09-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "Real Decreto-ley 20/2012, de 13 de julio, artículo 23 (BOE-A-2012-9364)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2012-9364"
-      }
-     ]
-    }
-   ],
-   "rules_version": "2026.12.06.2"
-  },
-  {
+   "note": "tipo superreducido 4%，含税：10.00 × 4 ÷ 104 = 0.3846… 舍入为 0.38",
    "params": {
     "country": "ES"
    },
+   "problems": [],
+   "rounding": "document",
+   "source": "reference",
+   "tax": "0.38",
+   "valid": true
+  },
+  {
+   "by_rate": [
+    {
+     "gross": "20.01",
+     "net": "16.54",
+     "rate": "21",
+     "tax": "3.47"
+    }
+   ],
+   "gross": "20.01",
    "item": {
     "date": "2025-06-30",
     "includes_tax": true,
     "lines": [
      {
-      "category": "general",
-      "amount": "10.00"
+      "amount": "10.00",
+      "category": "general"
      },
      {
-      "category": "general",
-      "amount": "10.01"
+      "amount": "10.01",
+      "category": "general"
      }
     ]
    },
-   "note": "tipo general 21%，含税的两行先加总再算税：20.01 × 21 ÷ 121 = 3.4728… 舍入为 3.47",
-   "valid": true,
-   "problems": [],
-   "rounding": "document",
    "lines": [
     {
-     "rate": "21",
+     "gross": "",
      "net": "",
-     "tax": "",
-     "gross": ""
+     "rate": "21",
+     "tax": ""
     },
     {
-     "rate": "21",
+     "gross": "",
      "net": "",
-     "tax": "",
-     "gross": ""
-    }
-   ],
-   "by_rate": [
-    {
      "rate": "21",
-     "net": "16.54",
-     "tax": "3.47",
-     "gross": "20.01"
+     "tax": ""
     }
    ],
    "net": "16.54",
-   "tax": "3.47",
-   "gross": "20.01",
-   "rules": [
-    {
-     "rule": "vat.general",
-     "region": "",
-     "valid_from": "2012-09-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "Real Decreto-ley 20/2012, de 13 de julio, artículo 23 (BOE-A-2012-9364)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2012-9364"
-      }
-     ]
-    }
-   ],
-   "rules_version": "2026.12.06.2"
-  },
-  {
+   "note": "tipo general 21%，含税的两行先加总再算税：20.01 × 21 ÷ 121 = 3.4728… 舍入为 3.47",
    "params": {
     "country": "ES"
    },
+   "problems": [],
+   "rounding": "document",
+   "source": "reference",
+   "tax": "3.47",
+   "valid": true
+  },
+  {
+   "by_rate": [
+    {
+     "gross": "0.06",
+     "net": "0.05",
+     "rate": "10",
+     "tax": "0.01"
+    }
+   ],
+   "gross": "0.06",
    "item": {
     "date": "2025-06-30",
     "includes_tax": false,
     "lines": [
      {
-      "category": "reduced",
-      "amount": "0.05"
+      "amount": "0.05",
+      "category": "reduced"
      }
     ]
    },
-   "note": "舍入的半分向远离零的方向进：0.05 × 10% = 0.005 舍入为 0.01",
-   "valid": true,
-   "problems": [],
-   "rounding": "document",
    "lines": [
     {
-     "rate": "10",
+     "gross": "",
      "net": "",
-     "tax": "",
-     "gross": ""
-    }
-   ],
-   "by_rate": [
-    {
      "rate": "10",
-     "net": "0.05",
-     "tax": "0.01",
-     "gross": "0.06"
+     "tax": ""
     }
    ],
    "net": "0.05",
-   "tax": "0.01",
-   "gross": "0.06",
-   "rules": [
-    {
-     "rule": "vat.reduced",
-     "region": "",
-     "valid_from": "2012-09-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "Real Decreto-ley 20/2012, de 13 de julio, artículo 23 (BOE-A-2012-9364)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2012-9364"
-      }
-     ]
-    }
-   ],
-   "rules_version": "2026.12.06.2"
-  },
-  {
+   "note": "舍入的半分向远离零的方向进：0.05 × 10% = 0.005 舍入为 0.01",
    "params": {
     "country": "ES"
    },
+   "problems": [],
+   "rounding": "document",
+   "source": "reference",
+   "tax": "0.01",
+   "valid": true
+  },
+  {
+   "by_rate": [
+    {
+     "gross": "12.28",
+     "net": "10.15",
+     "rate": "21",
+     "tax": "2.13"
+    },
+    {
+     "gross": "6.11",
+     "net": "5.55",
+     "rate": "10",
+     "tax": "0.56"
+    },
+    {
+     "gross": "3.46",
+     "net": "3.33",
+     "rate": "4",
+     "tax": "0.13"
+    }
+   ],
+   "gross": "21.85",
    "item": {
     "date": "2025-06-30",
     "includes_tax": false,
     "lines": [
      {
-      "category": "general",
-      "amount": "10.10"
+      "amount": "10.10",
+      "category": "general"
      },
      {
-      "category": "reduced",
-      "amount": "5.55"
+      "amount": "5.55",
+      "category": "reduced"
      },
      {
-      "category": "super_reduced",
-      "amount": "3.33"
+      "amount": "3.33",
+      "category": "super_reduced"
      },
      {
-      "category": "general",
-      "amount": "0.05"
+      "amount": "0.05",
+      "category": "general"
      }
     ]
    },
-   "note": "三种税率的不含税单据，按税率出现的先后分组（整张单据）",
-   "valid": true,
-   "problems": [],
-   "rounding": "document",
    "lines": [
     {
-     "rate": "21",
+     "gross": "",
      "net": "",
-     "tax": "",
-     "gross": ""
+     "rate": "21",
+     "tax": ""
     },
     {
+     "gross": "",
+     "net": "",
      "rate": "10",
-     "net": "",
-     "tax": "",
-     "gross": ""
+     "tax": ""
     },
     {
+     "gross": "",
+     "net": "",
      "rate": "4",
+     "tax": ""
+    },
+    {
+     "gross": "",
      "net": "",
-     "tax": "",
-     "gross": ""
-    },
-    {
      "rate": "21",
-     "net": "",
-     "tax": "",
-     "gross": ""
-    }
-   ],
-   "by_rate": [
-    {
-     "rate": "21",
-     "net": "10.15",
-     "tax": "2.13",
-     "gross": "12.28"
-    },
-    {
-     "rate": "10",
-     "net": "5.55",
-     "tax": "0.56",
-     "gross": "6.11"
-    },
-    {
-     "rate": "4",
-     "net": "3.33",
-     "tax": "0.13",
-     "gross": "3.46"
+     "tax": ""
     }
    ],
    "net": "19.03",
-   "tax": "2.82",
-   "gross": "21.85",
-   "rules": [
-    {
-     "rule": "vat.general",
-     "region": "",
-     "valid_from": "2012-09-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "Real Decreto-ley 20/2012, de 13 de julio, artículo 23 (BOE-A-2012-9364)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2012-9364"
-      }
-     ]
-    },
-    {
-     "rule": "vat.reduced",
-     "region": "",
-     "valid_from": "2012-09-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "Real Decreto-ley 20/2012, de 13 de julio, artículo 23 (BOE-A-2012-9364)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2012-9364"
-      }
-     ]
-    },
-    {
-     "rule": "vat.super_reduced",
-     "region": "",
-     "valid_from": "2012-09-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "Real Decreto-ley 20/2012, de 13 de julio, artículo 23 (BOE-A-2012-9364)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2012-9364"
-      }
-     ]
-    }
-   ],
-   "rules_version": "2026.12.06.2"
-  },
-  {
+   "note": "三种税率的不含税单据，按税率出现的先后分组（整张单据）",
    "params": {
     "country": "ES"
    },
+   "problems": [],
+   "rounding": "document",
+   "source": "reference",
+   "tax": "2.82",
+   "valid": true
+  },
+  {
+   "by_rate": [
+    {
+     "gross": "13.09",
+     "net": "10.82",
+     "rate": "21",
+     "tax": "2.27"
+    },
+    {
+     "gross": "11.00",
+     "net": "10.00",
+     "rate": "10",
+     "tax": "1.00"
+    },
+    {
+     "gross": "10.40",
+     "net": "10.00",
+     "rate": "4",
+     "tax": "0.40"
+    }
+   ],
+   "gross": "34.49",
    "item": {
     "date": "2025-06-30",
     "includes_tax": true,
     "lines": [
      {
-      "category": "general",
-      "amount": "12.10"
+      "amount": "12.10",
+      "category": "general"
      },
      {
-      "category": "reduced",
-      "amount": "11.00"
+      "amount": "11.00",
+      "category": "reduced"
      },
      {
-      "category": "super_reduced",
-      "amount": "10.40"
+      "amount": "10.40",
+      "category": "super_reduced"
      },
      {
-      "category": "general",
-      "amount": "0.99"
+      "amount": "0.99",
+      "category": "general"
      }
     ]
    },
-   "note": "三种税率的含税单据（整张单据）",
-   "valid": true,
-   "problems": [],
-   "rounding": "document",
    "lines": [
     {
-     "rate": "21",
+     "gross": "",
      "net": "",
-     "tax": "",
-     "gross": ""
+     "rate": "21",
+     "tax": ""
     },
     {
+     "gross": "",
+     "net": "",
      "rate": "10",
-     "net": "",
-     "tax": "",
-     "gross": ""
+     "tax": ""
     },
     {
+     "gross": "",
+     "net": "",
      "rate": "4",
+     "tax": ""
+    },
+    {
+     "gross": "",
      "net": "",
-     "tax": "",
-     "gross": ""
-    },
-    {
      "rate": "21",
-     "net": "",
-     "tax": "",
-     "gross": ""
-    }
-   ],
-   "by_rate": [
-    {
-     "rate": "21",
-     "net": "10.82",
-     "tax": "2.27",
-     "gross": "13.09"
-    },
-    {
-     "rate": "10",
-     "net": "10.00",
-     "tax": "1.00",
-     "gross": "11.00"
-    },
-    {
-     "rate": "4",
-     "net": "10.00",
-     "tax": "0.40",
-     "gross": "10.40"
+     "tax": ""
     }
    ],
    "net": "30.82",
+   "note": "三种税率的含税单据（整张单据）",
+   "params": {
+    "country": "ES"
+   },
+   "problems": [],
+   "rounding": "document",
+   "source": "reference",
    "tax": "3.67",
-   "gross": "34.49",
-   "rules": [
-    {
-     "rule": "vat.general",
-     "region": "",
-     "valid_from": "2012-09-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "Real Decreto-ley 20/2012, de 13 de julio, artículo 23 (BOE-A-2012-9364)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2012-9364"
-      }
-     ]
-    },
-    {
-     "rule": "vat.reduced",
-     "region": "",
-     "valid_from": "2012-09-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "Real Decreto-ley 20/2012, de 13 de julio, artículo 23 (BOE-A-2012-9364)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2012-9364"
-      }
-     ]
-    },
-    {
-     "rule": "vat.super_reduced",
-     "region": "",
-     "valid_from": "2012-09-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "Real Decreto-ley 20/2012, de 13 de julio, artículo 23 (BOE-A-2012-9364)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2012-9364"
-      }
-     ]
-    }
-   ],
-   "rules_version": "2026.12.06.2"
+   "valid": true
   },
   {
-   "params": {
-    "country": "ES",
-    "rounding": "line"
-   },
+   "by_rate": [
+    {
+     "gross": "0.04",
+     "net": "0.04",
+     "rate": "21",
+     "tax": "0.00"
+    },
+    {
+     "gross": "0.06",
+     "net": "0.05",
+     "rate": "10",
+     "tax": "0.01"
+    },
+    {
+     "gross": "0.14",
+     "net": "0.13",
+     "rate": "4",
+     "tax": "0.01"
+    }
+   ],
+   "gross": "0.24",
    "item": {
     "date": "2025-06-30",
     "includes_tax": false,
     "lines": [
      {
-      "category": "general",
-      "amount": "0.02"
+      "amount": "0.02",
+      "category": "general"
      },
      {
-      "category": "reduced",
-      "amount": "0.05"
+      "amount": "0.05",
+      "category": "reduced"
      },
      {
-      "category": "super_reduced",
-      "amount": "0.13"
+      "amount": "0.13",
+      "category": "super_reduced"
      },
      {
-      "category": "general",
-      "amount": "0.02"
+      "amount": "0.02",
+      "category": "general"
      }
     ]
    },
-   "note": "三种税率逐行舍入",
-   "valid": true,
-   "problems": [],
-   "rounding": "line",
    "lines": [
     {
-     "rate": "21",
+     "gross": "0.02",
      "net": "0.02",
-     "tax": "0.00",
-     "gross": "0.02"
-    },
-    {
-     "rate": "10",
-     "net": "0.05",
-     "tax": "0.01",
-     "gross": "0.06"
-    },
-    {
-     "rate": "4",
-     "net": "0.13",
-     "tax": "0.01",
-     "gross": "0.14"
-    },
-    {
      "rate": "21",
+     "tax": "0.00"
+    },
+    {
+     "gross": "0.06",
+     "net": "0.05",
+     "rate": "10",
+     "tax": "0.01"
+    },
+    {
+     "gross": "0.14",
+     "net": "0.13",
+     "rate": "4",
+     "tax": "0.01"
+    },
+    {
+     "gross": "0.02",
      "net": "0.02",
-     "tax": "0.00",
-     "gross": "0.02"
-    }
-   ],
-   "by_rate": [
-    {
      "rate": "21",
-     "net": "0.04",
-     "tax": "0.00",
-     "gross": "0.04"
-    },
-    {
-     "rate": "10",
-     "net": "0.05",
-     "tax": "0.01",
-     "gross": "0.06"
-    },
-    {
-     "rate": "4",
-     "net": "0.13",
-     "tax": "0.01",
-     "gross": "0.14"
+     "tax": "0.00"
     }
    ],
    "net": "0.22",
-   "tax": "0.02",
-   "gross": "0.24",
-   "rules": [
-    {
-     "rule": "vat.general",
-     "region": "",
-     "valid_from": "2012-09-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "Real Decreto-ley 20/2012, de 13 de julio, artículo 23 (BOE-A-2012-9364)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2012-9364"
-      }
-     ]
-    },
-    {
-     "rule": "vat.reduced",
-     "region": "",
-     "valid_from": "2012-09-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "Real Decreto-ley 20/2012, de 13 de julio, artículo 23 (BOE-A-2012-9364)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2012-9364"
-      }
-     ]
-    },
-    {
-     "rule": "vat.super_reduced",
-     "region": "",
-     "valid_from": "2012-09-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "Real Decreto-ley 20/2012, de 13 de julio, artículo 23 (BOE-A-2012-9364)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2012-9364"
-      }
-     ]
-    }
-   ],
-   "rules_version": "2026.12.06.2"
-  },
-  {
+   "note": "三种税率逐行舍入",
    "params": {
     "country": "ES",
     "rounding": "line"
    },
+   "problems": [],
+   "rounding": "line",
+   "source": "reference",
+   "tax": "0.02",
+   "valid": true
+  },
+  {
+   "by_rate": [
+    {
+     "gross": "20.01",
+     "net": "16.53",
+     "rate": "21",
+     "tax": "3.48"
+    }
+   ],
+   "gross": "20.01",
    "item": {
     "date": "2025-06-30",
     "includes_tax": true,
     "lines": [
      {
-      "category": "general",
-      "amount": "10.00"
+      "amount": "10.00",
+      "category": "general"
      },
      {
-      "category": "general",
-      "amount": "10.01"
+      "amount": "10.01",
+      "category": "general"
      }
     ]
    },
-   "note": "同样两行逐行：10.00 → 1.74，10.01 → 1.74，合计 3.48，与整张单据的 3.47 不同",
-   "valid": true,
-   "problems": [],
-   "rounding": "line",
    "lines": [
     {
-     "rate": "21",
+     "gross": "10.00",
      "net": "8.26",
-     "tax": "1.74",
-     "gross": "10.00"
+     "rate": "21",
+     "tax": "1.74"
     },
     {
-     "rate": "21",
+     "gross": "10.01",
      "net": "8.27",
-     "tax": "1.74",
-     "gross": "10.01"
-    }
-   ],
-   "by_rate": [
-    {
      "rate": "21",
-     "net": "16.53",
-     "tax": "3.48",
-     "gross": "20.01"
+     "tax": "1.74"
     }
    ],
    "net": "16.53",
-   "tax": "3.48",
-   "gross": "20.01",
-   "rules": [
-    {
-     "rule": "vat.general",
-     "region": "",
-     "valid_from": "2012-09-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "Real Decreto-ley 20/2012, de 13 de julio, artículo 23 (BOE-A-2012-9364)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2012-9364"
-      }
-     ]
-    }
-   ],
-   "rules_version": "2026.12.06.2"
-  },
-  {
+   "note": "同样两行逐行：10.00 → 1.74，10.01 → 1.74，合计 3.48，与整张单据的 3.47 不同",
    "params": {
     "country": "ES",
     "rounding": "line"
    },
+   "problems": [],
+   "rounding": "line",
+   "source": "reference",
+   "tax": "3.48",
+   "valid": true
+  },
+  {
+   "by_rate": [
+    {
+     "gross": "13.09",
+     "net": "10.82",
+     "rate": "21",
+     "tax": "2.27"
+    },
+    {
+     "gross": "11.00",
+     "net": "10.00",
+     "rate": "10",
+     "tax": "1.00"
+    },
+    {
+     "gross": "10.40",
+     "net": "10.00",
+     "rate": "4",
+     "tax": "0.40"
+    }
+   ],
+   "gross": "34.49",
    "item": {
     "date": "2025-06-30",
     "includes_tax": true,
     "lines": [
      {
-      "category": "general",
-      "amount": "12.10"
+      "amount": "12.10",
+      "category": "general"
      },
      {
-      "category": "reduced",
-      "amount": "11.00"
+      "amount": "11.00",
+      "category": "reduced"
      },
      {
-      "category": "super_reduced",
-      "amount": "10.40"
+      "amount": "10.40",
+      "category": "super_reduced"
      },
      {
-      "category": "general",
-      "amount": "0.99"
+      "amount": "0.99",
+      "category": "general"
      }
     ]
    },
-   "note": "同一张含税单据逐行舍入",
-   "valid": true,
-   "problems": [],
-   "rounding": "line",
    "lines": [
     {
-     "rate": "21",
+     "gross": "12.10",
      "net": "10.00",
-     "tax": "2.10",
-     "gross": "12.10"
+     "rate": "21",
+     "tax": "2.10"
     },
     {
+     "gross": "11.00",
+     "net": "10.00",
      "rate": "10",
-     "net": "10.00",
-     "tax": "1.00",
-     "gross": "11.00"
+     "tax": "1.00"
     },
     {
+     "gross": "10.40",
+     "net": "10.00",
      "rate": "4",
-     "net": "10.00",
-     "tax": "0.40",
-     "gross": "10.40"
+     "tax": "0.40"
     },
     {
-     "rate": "21",
+     "gross": "0.99",
      "net": "0.82",
-     "tax": "0.17",
-     "gross": "0.99"
-    }
-   ],
-   "by_rate": [
-    {
      "rate": "21",
-     "net": "10.82",
-     "tax": "2.27",
-     "gross": "13.09"
-    },
-    {
-     "rate": "10",
-     "net": "10.00",
-     "tax": "1.00",
-     "gross": "11.00"
-    },
-    {
-     "rate": "4",
-     "net": "10.00",
-     "tax": "0.40",
-     "gross": "10.40"
+     "tax": "0.17"
     }
    ],
    "net": "30.82",
+   "note": "同一张含税单据逐行舍入",
+   "params": {
+    "country": "ES",
+    "rounding": "line"
+   },
+   "problems": [],
+   "rounding": "line",
+   "source": "reference",
    "tax": "3.67",
-   "gross": "34.49",
-   "rules": [
-    {
-     "rule": "vat.general",
-     "region": "",
-     "valid_from": "2012-09-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "Real Decreto-ley 20/2012, de 13 de julio, artículo 23 (BOE-A-2012-9364)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2012-9364"
-      }
-     ]
-    },
-    {
-     "rule": "vat.reduced",
-     "region": "",
-     "valid_from": "2012-09-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "Real Decreto-ley 20/2012, de 13 de julio, artículo 23 (BOE-A-2012-9364)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2012-9364"
-      }
-     ]
-    },
-    {
-     "rule": "vat.super_reduced",
-     "region": "",
-     "valid_from": "2012-09-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "Real Decreto-ley 20/2012, de 13 de julio, artículo 23 (BOE-A-2012-9364)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2012-9364"
-      }
-     ]
-    }
-   ],
-   "rules_version": "2026.12.06.2"
+   "valid": true
   },
   {
-   "params": {
-    "country": "CN"
-   },
+   "by_rate": [],
+   "gross": "",
    "item": {
     "date": "2018-04-30",
     "includes_tax": false,
     "lines": [
      {
-      "category": "general",
-      "amount": "100.00"
+      "amount": "100.00",
+      "category": "general"
      }
     ]
    },
+   "lines": [],
+   "net": "",
    "note": "日期不在任何规则的期间内（财税〔2018〕32号 之前的 17% 没有转录）",
-   "valid": false,
+   "params": {
+    "country": "CN"
+   },
    "problems": [
     {
      "code": "range",
@@ -2238,34 +1629,33 @@
     }
    ],
    "rounding": "document",
-   "lines": [],
-   "by_rate": [],
-   "net": "",
+   "source": "reference",
    "tax": "",
-   "gross": "",
-   "rules": [],
-   "rules_version": ""
+   "valid": false
   },
   {
-   "params": {
-    "country": "CN"
-   },
+   "by_rate": [],
+   "gross": "",
    "item": {
     "date": "2025-13-01",
     "includes_tax": true,
     "lines": [
      {
-      "category": "general",
-      "amount": "1.00"
+      "amount": "1.00",
+      "category": "general"
      },
      {
-      "category": "luxury",
-      "amount": "-1.00"
+      "amount": "-1.00",
+      "category": "luxury"
      }
     ]
    },
+   "lines": [],
+   "net": "",
    "note": "没有的类别、负的金额与写错的日期一起报出，按行指出",
-   "valid": false,
+   "params": {
+    "country": "CN"
+   },
    "problems": [
     {
      "code": "date",
@@ -2281,30 +1671,29 @@
     }
    ],
    "rounding": "document",
-   "lines": [],
-   "by_rate": [],
-   "net": "",
+   "source": "reference",
    "tax": "",
-   "gross": "",
-   "rules": [],
-   "rules_version": ""
+   "valid": false
   },
   {
+   "by_rate": [],
+   "gross": "",
+   "item": {
+    "date": "2025-06-30",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "1.00",
+      "category": "small_scale"
+     }
+    ]
+   },
+   "lines": [],
+   "net": "",
+   "note": "小规模纳税人的征收率是中国的类别，西班牙没有",
    "params": {
     "country": "ES"
    },
-   "item": {
-    "date": "2025-06-30",
-    "includes_tax": false,
-    "lines": [
-     {
-      "category": "small_scale",
-      "amount": "1.00"
-     }
-    ]
-   },
-   "note": "小规模纳税人的征收率是中国的类别，西班牙没有",
-   "valid": false,
    "problems": [
     {
      "code": "category",
@@ -2312,30 +1701,29 @@
     }
    ],
    "rounding": "document",
-   "lines": [],
-   "by_rate": [],
-   "net": "",
+   "source": "reference",
    "tax": "",
-   "gross": "",
-   "rules": [],
-   "rules_version": ""
+   "valid": false
   },
   {
+   "by_rate": [],
+   "gross": "",
+   "item": {
+    "date": "2025-06-30",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "1.00",
+      "category": "general@x"
+     }
+    ]
+   },
+   "lines": [],
+   "net": "",
+   "note": "类别只能是小写字母与下划线，不能借它查别的规则",
    "params": {
     "country": "CN"
    },
-   "item": {
-    "date": "2025-06-30",
-    "includes_tax": false,
-    "lines": [
-     {
-      "category": "general@x",
-      "amount": "1.00"
-     }
-    ]
-   },
-   "note": "类别只能是小写字母与下划线，不能借它查别的规则",
-   "valid": false,
    "problems": [
     {
      "code": "category",
@@ -2343,67 +1731,66 @@
     }
    ],
    "rounding": "document",
-   "lines": [],
-   "by_rate": [],
-   "net": "",
+   "source": "reference",
    "tax": "",
-   "gross": "",
-   "rules": [],
-   "rules_version": ""
+   "valid": false
   },
   {
+   "by_rate": [],
+   "gross": "",
+   "item": {
+    "date": "2025-06-30",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "999999999999.99",
+      "category": "general"
+     },
+     {
+      "amount": "999999999999.99",
+      "category": "general"
+     },
+     {
+      "amount": "999999999999.99",
+      "category": "general"
+     },
+     {
+      "amount": "999999999999.99",
+      "category": "general"
+     },
+     {
+      "amount": "999999999999.99",
+      "category": "general"
+     },
+     {
+      "amount": "999999999999.99",
+      "category": "general"
+     },
+     {
+      "amount": "999999999999.99",
+      "category": "general"
+     },
+     {
+      "amount": "999999999999.99",
+      "category": "general"
+     },
+     {
+      "amount": "999999999999.99",
+      "category": "general"
+     },
+     {
+      "amount": "999999999999.99",
+      "category": "general"
+     }
+    ]
+   },
+   "lines": [],
+   "net": "",
+   "note": "十行合计 9999999999999.90，超过一张单据合计的上限 999999999999.99：在第一阶段报 lines 的 amount，不算出错误的结果",
    "params": {
     "country": "CN",
     "rounding": "line"
    },
-   "item": {
-    "date": "2025-06-30",
-    "includes_tax": false,
-    "lines": [
-     {
-      "category": "general",
-      "amount": "999999999999.99"
-     },
-     {
-      "category": "general",
-      "amount": "999999999999.99"
-     },
-     {
-      "category": "general",
-      "amount": "999999999999.99"
-     },
-     {
-      "category": "general",
-      "amount": "999999999999.99"
-     },
-     {
-      "category": "general",
-      "amount": "999999999999.99"
-     },
-     {
-      "category": "general",
-      "amount": "999999999999.99"
-     },
-     {
-      "category": "general",
-      "amount": "999999999999.99"
-     },
-     {
-      "category": "general",
-      "amount": "999999999999.99"
-     },
-     {
-      "category": "general",
-      "amount": "999999999999.99"
-     },
-     {
-      "category": "general",
-      "amount": "999999999999.99"
-     }
-    ]
-   },
-   "note": "合计超出金额的范围（十行各近一万亿）是金额的问题，不是错误的结果",
-   "valid": false,
    "problems": [
     {
      "code": "amount",
@@ -2411,13 +1798,1143 @@
     }
    ],
    "rounding": "line",
-   "lines": [],
-   "by_rate": [],
-   "net": "",
+   "source": "reference",
    "tax": "",
+   "valid": false
+  },
+  {
+   "by_rate": [
+    {
+     "gross": "904000.00",
+     "net": "800000.00",
+     "rate": "13",
+     "tax": "104000.00"
+    }
+   ],
+   "gross": "904000.00",
+   "item": {
+    "date": "2020-08-31",
+    "includes_tax": true,
+    "lines": [
+     {
+      "amount": "904000.00",
+      "category": "general"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "gross": "",
+     "net": "",
+     "rate": "13",
+     "tax": ""
+    }
+   ],
+   "net": "800000.00",
+   "note": "广东省税务局申报案例：2020 年 8 月含税收入中开具专用发票的 90.4 万元，904000 ÷（1+13%）= 800000，销项税额 104000",
+   "params": {
+    "country": "CN"
+   },
+   "problems": [],
+   "rounding": "document",
+   "source": "https://guangdong.chinatax.gov.cn/gdsw/zhhqsw_tzgg/2021-04/27/966edb4b187e4f3ab4da3cd070f2d199/files/70c3cdffce854802b42991e3f6219454.pdf",
+   "tax": "104000.00",
+   "valid": true
+  },
+  {
+   "by_rate": [
+    {
+     "gross": "226000.00",
+     "net": "200000.00",
+     "rate": "13",
+     "tax": "26000.00"
+    }
+   ],
+   "gross": "226000.00",
+   "item": {
+    "date": "2020-08-31",
+    "includes_tax": true,
+    "lines": [
+     {
+      "amount": "226000.00",
+      "category": "general"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "gross": "",
+     "net": "",
+     "rate": "13",
+     "tax": ""
+    }
+   ],
+   "net": "200000.00",
+   "note": "广东省税务局申报案例：同月开具普通发票的 22.6 万元，226000 ÷（1+13%）= 200000，销项税额 26000",
+   "params": {
+    "country": "CN"
+   },
+   "problems": [],
+   "rounding": "document",
+   "source": "https://guangdong.chinatax.gov.cn/gdsw/zhhqsw_tzgg/2021-04/27/966edb4b187e4f3ab4da3cd070f2d199/files/70c3cdffce854802b42991e3f6219454.pdf",
+   "tax": "26000.00",
+   "valid": true
+  },
+  {
+   "by_rate": [
+    {
+     "gross": "850.00",
+     "net": "779.82",
+     "rate": "9",
+     "tax": "70.18"
+    }
+   ],
+   "gross": "850.00",
+   "item": {
+    "date": "2020-08-31",
+    "includes_tax": true,
+    "lines": [
+     {
+      "amount": "850.00",
+      "category": "low"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "gross": "",
+     "net": "",
+     "rate": "9",
+     "tax": ""
+    }
+   ],
+   "net": "779.82",
+   "note": "广东省税务局申报案例：航空客票票价 800 元加燃油附加费 50 元，（800+50）÷（1+9%）× 9% = 70.18（交通运输适用 9% 的低税率）",
+   "params": {
+    "country": "CN"
+   },
+   "problems": [],
+   "rounding": "document",
+   "source": "https://guangdong.chinatax.gov.cn/gdsw/zhhqsw_tzgg/2021-04/27/966edb4b187e4f3ab4da3cd070f2d199/files/70c3cdffce854802b42991e3f6219454.pdf",
+   "tax": "70.18",
+   "valid": true
+  },
+  {
+   "by_rate": [
+    {
+     "gross": "240.00",
+     "net": "220.18",
+     "rate": "9",
+     "tax": "19.82"
+    }
+   ],
+   "gross": "240.00",
+   "item": {
+    "date": "2020-08-31",
+    "includes_tax": true,
+    "lines": [
+     {
+      "amount": "240.00",
+      "category": "low"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "gross": "",
+     "net": "",
+     "rate": "9",
+     "tax": ""
+    }
+   ],
+   "net": "220.18",
+   "note": "广东省税务局申报案例：铁路车票 240 元，240 ÷（1+9%）× 9% = 19.82",
+   "params": {
+    "country": "CN"
+   },
+   "problems": [],
+   "rounding": "document",
+   "source": "https://guangdong.chinatax.gov.cn/gdsw/zhhqsw_tzgg/2021-04/27/966edb4b187e4f3ab4da3cd070f2d199/files/70c3cdffce854802b42991e3f6219454.pdf",
+   "tax": "19.82",
+   "valid": true
+  },
+  {
+   "by_rate": [
+    {
+     "gross": "103.00",
+     "net": "100.00",
+     "rate": "3",
+     "tax": "3.00"
+    }
+   ],
+   "gross": "103.00",
+   "item": {
+    "date": "2020-08-31",
+    "includes_tax": true,
+    "lines": [
+     {
+      "amount": "103.00",
+      "category": "small_scale"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "gross": "",
+     "net": "",
+     "rate": "3",
+     "tax": ""
+    }
+   ],
+   "net": "100.00",
+   "note": "广东省税务局申报案例：公路客票 103 元按 3% 计算，103 ÷（1+3%）× 3% = 3（3% 即 small_scale 的征收率）",
+   "params": {
+    "country": "CN"
+   },
+   "problems": [],
+   "rounding": "document",
+   "source": "https://guangdong.chinatax.gov.cn/gdsw/zhhqsw_tzgg/2021-04/27/966edb4b187e4f3ab4da3cd070f2d199/files/70c3cdffce854802b42991e3f6219454.pdf",
+   "tax": "3.00",
+   "valid": true
+  },
+  {
+   "by_rate": [
+    {
+     "gross": "121.00",
+     "net": "100.00",
+     "rate": "21",
+     "tax": "21.00"
+    }
+   ],
+   "gross": "121.00",
+   "item": {
+    "date": "2026-06-30",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "100.00",
+      "category": "general"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "gross": "",
+     "net": "",
+     "rate": "21",
+     "tax": ""
+    }
+   ],
+   "net": "100.00",
+   "note": "Manual práctico IVA 2026 的例子：materias primas 100，IVA repercutido 21%：21，precio de venta 121",
+   "params": {
+    "country": "ES"
+   },
+   "problems": [],
+   "rounding": "document",
+   "source": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/manual-iva-2026/capitulo-02-introduccion/funcionamiento-general-impuesto.html",
+   "tax": "21.00",
+   "valid": true
+  },
+  {
+   "by_rate": [
+    {
+     "gross": "242.00",
+     "net": "200.00",
+     "rate": "21",
+     "tax": "42.00"
+    }
+   ],
+   "gross": "242.00",
+   "item": {
+    "date": "2026-06-30",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "200.00",
+      "category": "general"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "gross": "",
+     "net": "",
+     "rate": "21",
+     "tax": ""
+    }
+   ],
+   "net": "200.00",
+   "note": "Manual práctico IVA 2026 的例子：transformación 200，IVA 42，precio de venta 242",
+   "params": {
+    "country": "ES"
+   },
+   "problems": [],
+   "rounding": "document",
+   "source": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/manual-iva-2026/capitulo-02-introduccion/funcionamiento-general-impuesto.html",
+   "tax": "42.00",
+   "valid": true
+  },
+  {
+   "by_rate": [
+    {
+     "gross": "484.00",
+     "net": "400.00",
+     "rate": "21",
+     "tax": "84.00"
+    }
+   ],
+   "gross": "484.00",
+   "item": {
+    "date": "2026-06-30",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "400.00",
+      "category": "general"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "gross": "",
+     "net": "",
+     "rate": "21",
+     "tax": ""
+    }
+   ],
+   "net": "400.00",
+   "note": "Manual práctico IVA 2026 的例子：mayorista 400，IVA 84，precio de venta 484",
+   "params": {
+    "country": "ES"
+   },
+   "problems": [],
+   "rounding": "document",
+   "source": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/manual-iva-2026/capitulo-02-introduccion/funcionamiento-general-impuesto.html",
+   "tax": "84.00",
+   "valid": true
+  },
+  {
+   "by_rate": [
+    {
+     "gross": "605.00",
+     "net": "500.00",
+     "rate": "21",
+     "tax": "105.00"
+    }
+   ],
+   "gross": "605.00",
+   "item": {
+    "date": "2026-06-30",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "500.00",
+      "category": "general"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "gross": "",
+     "net": "",
+     "rate": "21",
+     "tax": ""
+    }
+   ],
+   "net": "500.00",
+   "note": "Manual práctico IVA 2026 的例子：venta por minorista 500，IVA 105，precio de venta 605",
+   "params": {
+    "country": "ES"
+   },
+   "problems": [],
+   "rounding": "document",
+   "source": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/manual-iva-2026/capitulo-02-introduccion/funcionamiento-general-impuesto.html",
+   "tax": "105.00",
+   "valid": true
+  },
+  {
+   "by_rate": [
+    {
+     "gross": "66550.00",
+     "net": "55000.00",
+     "rate": "21",
+     "tax": "11550.00"
+    }
+   ],
+   "gross": "66550.00",
+   "item": {
+    "date": "2026-03-31",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "55000.00",
+      "category": "general"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "gross": "",
+     "net": "",
+     "rate": "21",
+     "tax": ""
+    }
+   ],
+   "net": "55000.00",
+   "note": "modelo 390 的 supuesto práctico：2026 年第一季度向批发商销售 55.000，IVA devengado 55.000 × 21% = 11.550",
+   "params": {
+    "country": "ES"
+   },
+   "problems": [],
+   "rounding": "document",
+   "source": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/manual-iva-2026/capitulo-09-declaraciones-informativas-iva-379/declaracion-resumen-anual-modelo-390/supuesto-practico-modelo-390.html",
+   "tax": "11550.00",
+   "valid": true
+  },
+  {
+   "by_rate": [
+    {
+     "gross": "4840.00",
+     "net": "4000.00",
+     "rate": "21",
+     "tax": "840.00"
+    }
+   ],
+   "gross": "4840.00",
+   "item": {
+    "date": "2026-03-31",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "4000.00",
+      "category": "general"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "gross": "",
+     "net": "",
+     "rate": "21",
+     "tax": ""
+    }
+   ],
+   "net": "4000.00",
+   "note": "modelo 390 的 supuesto práctico：第一季度 montajes y arreglos 4.000，IVA 4.000 × 21% = 840",
+   "params": {
+    "country": "ES"
+   },
+   "problems": [],
+   "rounding": "document",
+   "source": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/manual-iva-2026/capitulo-09-declaraciones-informativas-iva-379/declaracion-resumen-anual-modelo-390/supuesto-practico-modelo-390.html",
+   "tax": "840.00",
+   "valid": true
+  },
+  {
+   "by_rate": [
+    {
+     "gross": "108900.00",
+     "net": "90000.00",
+     "rate": "21",
+     "tax": "18900.00"
+    }
+   ],
+   "gross": "108900.00",
+   "item": {
+    "date": "2026-11-30",
+    "includes_tax": true,
+    "lines": [
+     {
+      "amount": "108900.00",
+      "category": "general"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "gross": "",
+     "net": "",
+     "rate": "21",
+     "tax": ""
+    }
+   ],
+   "net": "90000.00",
+   "note": "modelo 390 的 supuesto práctico：含税的中标价 108.900，11 月交付时 devengo；base imponible 108.900 ÷ 1,21 = 90.000，IVA 18.900",
+   "params": {
+    "country": "ES"
+   },
+   "problems": [],
+   "rounding": "document",
+   "source": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/manual-iva-2026/capitulo-09-declaraciones-informativas-iva-379/declaracion-resumen-anual-modelo-390/supuesto-practico-modelo-390.html",
+   "tax": "18900.00",
+   "valid": true
+  },
+  {
+   "by_rate": [
+    {
+     "gross": "1210.00",
+     "net": "1000.00",
+     "rate": "21",
+     "tax": "210.00"
+    },
+    {
+     "gross": "550.00",
+     "net": "500.00",
+     "rate": "10",
+     "tax": "50.00"
+    }
+   ],
+   "gross": "1760.00",
+   "item": {
+    "date": "2022-08-01",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "1000.00",
+      "category": "general"
+     },
+     {
+      "amount": "500.00",
+      "category": "reduced"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "gross": "",
+     "net": "",
+     "rate": "21",
+     "tax": ""
+    },
+    {
+     "gross": "",
+     "net": "",
+     "rate": "10",
+     "tax": ""
+    }
+   ],
+   "net": "1500.00",
+   "note": "criterio de cobros y pagos 的 Ejemplo 2：2022-08-01 开具的一张两种税率的发票，base 1000,00（21%）与 500,00（10%），total factura 1210,00 与 550,00，合计 1760,00",
+   "params": {
+    "country": "ES"
+   },
+   "problems": [],
+   "rounding": "document",
+   "source": "https://sede.agenciatributaria.gob.es/Sede/iva/facturacion-registro/preguntas-frecuentes/cuestiones-especificas-criterio-cobros-pagos.html",
+   "tax": "260.00",
+   "valid": true
+  },
+  {
+   "by_rate": [
+    {
+     "gross": "1210.00",
+     "net": "1000.00",
+     "rate": "21",
+     "tax": "210.00"
+    }
+   ],
+   "gross": "1210.00",
+   "item": {
+    "date": "2022-12-31",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "1000.00",
+      "category": "general"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "gross": "",
+     "net": "",
+     "rate": "21",
+     "tax": ""
+    }
+   ],
+   "net": "1000.00",
+   "note": "criterio de cobros y pagos 的 Ejemplo 1：2022 年第四季度开具的发票，base imponible 1000,00，cuota 210,00，total 1210,00",
+   "params": {
+    "country": "ES"
+   },
+   "problems": [],
+   "rounding": "document",
+   "source": "https://sede.agenciatributaria.gob.es/Sede/iva/facturacion-registro/preguntas-frecuentes/cuestiones-especificas-criterio-cobros-pagos.html",
+   "tax": "210.00",
+   "valid": true
+  },
+  {
+   "by_rate": [
+    {
+     "gross": "1210.00",
+     "net": "1000.00",
+     "rate": "21",
+     "tax": "210.00"
+    }
+   ],
+   "gross": "1210.00",
+   "item": {
+    "date": "2023-01-31",
+    "includes_tax": true,
+    "lines": [
+     {
+      "amount": "1210.00",
+      "category": "general"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "gross": "",
+     "net": "",
+     "rate": "21",
+     "tax": ""
+    }
+   ],
+   "net": "1000.00",
+   "note": "agencias de viajes 的例子：servicios de mediación 含税 1.210，base imponible 1.000，tipo 21%，cuota 210（例子没有日期，取 tipo general 期间内的一天）",
+   "params": {
+    "country": "ES"
+   },
+   "problems": [],
+   "rounding": "document",
+   "source": "https://www3.agenciatributaria.gob.es/Sede/iva/facturacion-registro/preguntas-frecuentes/cuestiones-especificas-regimen-especial-agencias-viaje.html",
+   "tax": "210.00",
+   "valid": true
+  },
+  {
+   "by_rate": [],
    "gross": "",
-   "rules": [],
-   "rules_version": ""
+   "item": {
+    "date": "2016-04-30",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "100.00",
+      "category": "services"
+     }
+    ]
+   },
+   "lines": [],
+   "net": "",
+   "note": "财税〔2016〕36号 自 2016-05-01 起施行，前一天没有 6% 的规则：range",
+   "params": {
+    "country": "CN"
+   },
+   "problems": [
+    {
+     "code": "range",
+     "field": "date"
+    }
+   ],
+   "rounding": "document",
+   "source": "reference",
+   "tax": "",
+   "valid": false
+  },
+  {
+   "by_rate": [
+    {
+     "gross": "106.00",
+     "net": "100.00",
+     "rate": "6",
+     "tax": "6.00"
+    }
+   ],
+   "gross": "106.00",
+   "item": {
+    "date": "2016-05-01",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "100.00",
+      "category": "services"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "gross": "",
+     "net": "",
+     "rate": "6",
+     "tax": ""
+    }
+   ],
+   "net": "100.00",
+   "note": "财税〔2016〕36号 附件1 第十五条 施行的第一天：6%，税额 6.00",
+   "params": {
+    "country": "CN"
+   },
+   "problems": [],
+   "rounding": "document",
+   "source": "reference",
+   "tax": "6.00",
+   "valid": true
+  },
+  {
+   "by_rate": [],
+   "gross": "",
+   "item": {
+    "date": "2016-05-01",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "100.00",
+      "category": "general"
+     }
+    ]
+   },
+   "lines": [],
+   "net": "",
+   "note": "2016-05-01 时一般税率仍是 17%，财税〔2018〕32号 之前的税率没有转录：range",
+   "params": {
+    "country": "CN"
+   },
+   "problems": [
+    {
+     "code": "range",
+     "field": "date"
+    }
+   ],
+   "rounding": "document",
+   "source": "reference",
+   "tax": "",
+   "valid": false
+  },
+  {
+   "by_rate": [],
+   "gross": "",
+   "item": {
+    "date": "2023-12-31",
+    "includes_tax": true,
+    "lines": [
+     {
+      "amount": "10100.00",
+      "category": "small_scale_reduced"
+     }
+    ]
+   },
+   "lines": [],
+   "net": "",
+   "note": "small_scale_reduced 按公告2023年第19号 自 2024-01-01 起（2023 年的公告2023年第1号 没有转录），前一天：range",
+   "params": {
+    "country": "CN"
+   },
+   "problems": [
+    {
+     "code": "range",
+     "field": "date"
+    }
+   ],
+   "rounding": "document",
+   "source": "reference",
+   "tax": "",
+   "valid": false
+  },
+  {
+   "by_rate": [
+    {
+     "gross": "10100.00",
+     "net": "10000.00",
+     "rate": "1",
+     "tax": "100.00"
+    }
+   ],
+   "gross": "10100.00",
+   "item": {
+    "date": "2024-01-01",
+    "includes_tax": true,
+    "lines": [
+     {
+      "amount": "10100.00",
+      "category": "small_scale_reduced"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "gross": "",
+     "net": "",
+     "rate": "1",
+     "tax": ""
+    }
+   ],
+   "net": "10000.00",
+   "note": "公告2023年第19号 的第一天：10100 ÷（1+1%）= 10000，税额 100.00",
+   "params": {
+    "country": "CN"
+   },
+   "problems": [],
+   "rounding": "document",
+   "source": "reference",
+   "tax": "100.00",
+   "valid": true
+  },
+  {
+   "by_rate": [],
+   "gross": "",
+   "item": {
+    "date": "2028-01-01",
+    "includes_tax": true,
+    "lines": [
+     {
+      "amount": "10100.00",
+      "category": "small_scale_reduced"
+     }
+    ]
+   },
+   "lines": [],
+   "net": "",
+   "note": "公告2023年第19号 到 2027-12-31 为止，次日：range",
+   "params": {
+    "country": "CN"
+   },
+   "problems": [
+    {
+     "code": "range",
+     "field": "date"
+    }
+   ],
+   "rounding": "document",
+   "source": "reference",
+   "tax": "",
+   "valid": false
+  },
+  {
+   "by_rate": [
+    {
+     "gross": "10300.00",
+     "net": "10000.00",
+     "rate": "3",
+     "tax": "300.00"
+    },
+    {
+     "gross": "500.00",
+     "net": "500.00",
+     "rate": "0",
+     "tax": "0.00"
+    }
+   ],
+   "gross": "10800.00",
+   "item": {
+    "date": "2025-12-31",
+    "includes_tax": true,
+    "lines": [
+     {
+      "amount": "10300.00",
+      "category": "small_scale"
+     },
+     {
+      "amount": "500.00",
+      "category": "zero"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "gross": "",
+     "net": "",
+     "rate": "3",
+     "tax": ""
+    },
+    {
+     "gross": "",
+     "net": "",
+     "rate": "0",
+     "tax": ""
+    }
+   ],
+   "net": "10500.00",
+   "note": "增值税法施行前一天：财税〔2016〕36号 的征收率 3% 与零税率，10300 ÷ 1.03 × 3% = 300.00",
+   "params": {
+    "country": "CN"
+   },
+   "problems": [],
+   "rounding": "document",
+   "source": "reference",
+   "tax": "300.00",
+   "valid": true
+  },
+  {
+   "by_rate": [],
+   "gross": "",
+   "item": {
+    "date": "2012-08-31",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "100.00",
+      "category": "general"
+     }
+    ]
+   },
+   "lines": [],
+   "net": "",
+   "note": "Real Decreto-ley 20/2012 artículo 23 之前（18% 没有转录）：range",
+   "params": {
+    "country": "ES"
+   },
+   "problems": [
+    {
+     "code": "range",
+     "field": "date"
+    }
+   ],
+   "rounding": "document",
+   "source": "reference",
+   "tax": "",
+   "valid": false
+  },
+  {
+   "by_rate": [
+    {
+     "gross": "1129999999999.98",
+     "net": "999999999999.98",
+     "rate": "13",
+     "tax": "130000000000.00"
+    },
+    {
+     "gross": "0.01",
+     "net": "0.01",
+     "rate": "9",
+     "tax": "0.00"
+    }
+   ],
+   "gross": "1129999999999.99",
+   "item": {
+    "date": "2025-06-30",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "999999999999.98",
+      "category": "general"
+     },
+     {
+      "amount": "0.01",
+      "category": "low"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "gross": "1129999999999.98",
+     "net": "999999999999.98",
+     "rate": "13",
+     "tax": "130000000000.00"
+    },
+    {
+     "gross": "0.01",
+     "net": "0.01",
+     "rate": "9",
+     "tax": "0.00"
+    }
+   ],
+   "net": "999999999999.99",
+   "note": "合计正好等于上限 999999999999.99，可以计算：13% 的一行 129999999999.9974 舍入为 130000000000.00",
+   "params": {
+    "country": "CN",
+    "rounding": "line"
+   },
+   "problems": [],
+   "rounding": "line",
+   "source": "reference",
+   "tax": "130000000000.00",
+   "valid": true
+  },
+  {
+   "by_rate": [],
+   "gross": "",
+   "item": {
+    "date": "2025-06-30",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "999999999999.99",
+      "category": "general"
+     },
+     {
+      "amount": "0.01",
+      "category": "low"
+     }
+    ]
+   },
+   "lines": [],
+   "net": "",
+   "note": "合计 1000000000000.00 超过上限 999999999999.99：lines 的 amount",
+   "params": {
+    "country": "CN"
+   },
+   "problems": [
+    {
+     "code": "amount",
+     "field": "lines"
+    }
+   ],
+   "rounding": "document",
+   "source": "reference",
+   "tax": "",
+   "valid": false
+  },
+  {
+   "by_rate": [],
+   "gross": "",
+   "item": {
+    "date": "2025-02-29",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "1.005",
+      "category": "general"
+     },
+     {
+      "amount": "1234567890123.00",
+      "category": "general"
+     }
+    ]
+   },
+   "lines": [],
+   "net": "",
+   "note": "2025 年没有 2 月 29 日；三位小数与 13 位整数都不是金额",
+   "params": {
+    "country": "CN"
+   },
+   "problems": [
+    {
+     "code": "date",
+     "field": "date"
+    },
+    {
+     "code": "amount",
+     "field": "lines[0].amount"
+    },
+    {
+     "code": "amount",
+     "field": "lines[1].amount"
+    }
+   ],
+   "rounding": "document",
+   "source": "reference",
+   "tax": "",
+   "valid": false
+  },
+  {
+   "by_rate": [],
+   "gross": "",
+   "item": {
+    "date": "2025-06-30",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "1.00",
+      "category": "services"
+     },
+     {
+      "amount": "-0.01",
+      "category": "general"
+     }
+    ]
+   },
+   "lines": [],
+   "net": "",
+   "note": "services 是中国的类别，西班牙没有；负的金额",
+   "params": {
+    "country": "ES"
+   },
+   "problems": [
+    {
+     "code": "category",
+     "field": "lines[0].category"
+    },
+    {
+     "code": "amount",
+     "field": "lines[1].amount"
+    }
+   ],
+   "rounding": "document",
+   "source": "reference",
+   "tax": "",
+   "valid": false
+  },
+  {
+   "by_rate": [],
+   "gross": "",
+   "item": {
+    "date": "2018-04-30",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "1.00",
+      "category": "luxury"
+     }
+    ]
+   },
+   "lines": [],
+   "net": "",
+   "note": "两个阶段：没有的类别先报出，不再按日期查规则（不报 range）",
+   "params": {
+    "country": "CN"
+   },
+   "problems": [
+    {
+     "code": "category",
+     "field": "lines[0].category"
+    }
+   ],
+   "rounding": "document",
+   "source": "reference",
+   "tax": "",
+   "valid": false
+  },
+  {
+   "by_rate": [
+    {
+     "gross": "0.26",
+     "net": "0.25",
+     "rate": "4",
+     "tax": "0.01"
+    }
+   ],
+   "gross": "0.26",
+   "item": {
+    "date": "2025-06-30",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "0.13",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "0.12",
+      "category": "super_reduced"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "gross": "0.14",
+     "net": "0.13",
+     "rate": "4",
+     "tax": "0.01"
+    },
+    {
+     "gross": "0.12",
+     "net": "0.12",
+     "rate": "4",
+     "tax": "0.00"
+    }
+   ],
+   "net": "0.25",
+   "note": "逐行舍入：0.13 × 4% = 0.0052 舍入为 0.01，0.12 × 4% = 0.0048 舍入为 0.00；整张单据会是 0.25 × 4% = 0.01",
+   "params": {
+    "country": "ES",
+    "rounding": "line"
+   },
+   "problems": [],
+   "rounding": "line",
+   "source": "reference",
+   "tax": "0.01",
+   "valid": true
   }
  ]
 }

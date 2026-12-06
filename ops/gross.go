@@ -15,7 +15,7 @@ func Grosser(country string) (func(*Rules, gen.GrossFromNetItem) gen.GrossFromNe
 }
 
 func grossInvalid(f *fields) gen.GrossFromNetResult {
-	return gen.GrossFromNetResult{Problems: f.problems, Rules: []gen.RuleUsed{}}
+	return gen.GrossFromNetResult{Problems: f.sorted(), Rules: []gen.RuleUsed{}}
 }
 
 const cent = Dec(unit / 100)

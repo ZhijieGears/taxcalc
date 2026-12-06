@@ -1,0 +1,11873 @@
+{
+ "note": "invopop/gobl v0.513.0 (regimes/es, rounding precise) on Spanish VAT documents without the tax, dated from 2012-09-01; taxcalc must give the same lines' rates and totals by rate.",
+ "vectors": [
+  {
+   "item": {
+    "date": "2019-01-16",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "61643.63",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "79659.66",
+      "category": "general"
+     },
+     {
+      "amount": "4120.53",
+      "category": "reduced"
+     },
+     {
+      "amount": "44938.39",
+      "category": "general"
+     },
+     {
+      "amount": "18373.12",
+      "category": "reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "64109.38",
+      "net": "61643.63",
+      "rate": "4",
+      "tax": "2465.75"
+     },
+     {
+      "gross": "150763.64",
+      "net": "124598.05",
+      "rate": "21",
+      "tax": "26165.59"
+     },
+     {
+      "gross": "24743.02",
+      "net": "22493.65",
+      "rate": "10",
+      "tax": "2249.37"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2022-10-18",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "12144.85",
+      "category": "reduced"
+     },
+     {
+      "amount": "78357.63",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "50858.68",
+      "category": "general"
+     },
+     {
+      "amount": "33033.06",
+      "category": "general"
+     },
+     {
+      "amount": "64048.61",
+      "category": "general"
+     },
+     {
+      "amount": "2162.29",
+      "category": "reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "15737.85",
+      "net": "14307.14",
+      "rate": "10",
+      "tax": "1430.71"
+     },
+     {
+      "gross": "81491.94",
+      "net": "78357.63",
+      "rate": "4",
+      "tax": "3134.31"
+     },
+     {
+      "gross": "179007.82",
+      "net": "147940.35",
+      "rate": "21",
+      "tax": "31067.47"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2014-02-14",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "82300.16",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "46077.16",
+      "category": "reduced"
+     },
+     {
+      "amount": "67326.29",
+      "category": "reduced"
+     },
+     {
+      "amount": "743.59",
+      "category": "reduced"
+     },
+     {
+      "amount": "94720.79",
+      "category": "super_reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "184101.79",
+      "net": "177020.95",
+      "rate": "4",
+      "tax": "7080.84"
+     },
+     {
+      "gross": "125561.74",
+      "net": "114147.04",
+      "rate": "10",
+      "tax": "11414.70"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2018-10-02",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "90342.27",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "38649.27",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "5338.32",
+      "category": "reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "134151.20",
+      "net": "128991.54",
+      "rate": "4",
+      "tax": "5159.66"
+     },
+     {
+      "gross": "5872.15",
+      "net": "5338.32",
+      "rate": "10",
+      "tax": "533.83"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2019-05-24",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "55938.15",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "82398.54",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "89258.53",
+      "category": "reduced"
+     },
+     {
+      "amount": "29412.43",
+      "category": "general"
+     },
+     {
+      "amount": "58879.89",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "83397.62",
+      "category": "super_reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "291838.77",
+      "net": "280614.20",
+      "rate": "4",
+      "tax": "11224.57"
+     },
+     {
+      "gross": "98184.38",
+      "net": "89258.53",
+      "rate": "10",
+      "tax": "8925.85"
+     },
+     {
+      "gross": "35589.04",
+      "net": "29412.43",
+      "rate": "21",
+      "tax": "6176.61"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2024-05-20",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "40755.33",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "78306.62",
+      "category": "general"
+     },
+     {
+      "amount": "23346.48",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "55361.29",
+      "category": "super_reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "124241.62",
+      "net": "119463.10",
+      "rate": "4",
+      "tax": "4778.52"
+     },
+     {
+      "gross": "94751.01",
+      "net": "78306.62",
+      "rate": "21",
+      "tax": "16444.39"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2018-07-24",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "85709.57",
+      "category": "reduced"
+     },
+     {
+      "amount": "72069.90",
+      "category": "general"
+     },
+     {
+      "amount": "59325.07",
+      "category": "reduced"
+     },
+     {
+      "amount": "16396.78",
+      "category": "general"
+     },
+     {
+      "amount": "23149.54",
+      "category": "general"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "159538.10",
+      "net": "145034.64",
+      "rate": "10",
+      "tax": "14503.46"
+     },
+     {
+      "gross": "135055.63",
+      "net": "111616.22",
+      "rate": "21",
+      "tax": "23439.41"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2021-05-05",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "85545.05",
+      "category": "general"
+     },
+     {
+      "amount": "55948.50",
+      "category": "general"
+     },
+     {
+      "amount": "20352.31",
+      "category": "general"
+     },
+     {
+      "amount": "32362.07",
+      "category": "reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "195833.49",
+      "net": "161845.86",
+      "rate": "21",
+      "tax": "33987.63"
+     },
+     {
+      "gross": "35598.28",
+      "net": "32362.07",
+      "rate": "10",
+      "tax": "3236.21"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2017-03-13",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "97415.16",
+      "category": "general"
+     },
+     {
+      "amount": "39554.38",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "75483.79",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "90474.30",
+      "category": "reduced"
+     },
+     {
+      "amount": "17929.95",
+      "category": "general"
+     },
+     {
+      "amount": "25167.32",
+      "category": "super_reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "139567.58",
+      "net": "115345.11",
+      "rate": "21",
+      "tax": "24222.47"
+     },
+     {
+      "gross": "145813.71",
+      "net": "140205.49",
+      "rate": "4",
+      "tax": "5608.22"
+     },
+     {
+      "gross": "99521.73",
+      "net": "90474.30",
+      "rate": "10",
+      "tax": "9047.43"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2025-03-13",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "49855.15",
+      "category": "super_reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "51849.36",
+      "net": "49855.15",
+      "rate": "4",
+      "tax": "1994.21"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2012-12-25",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "48283.44",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "78405.48",
+      "category": "reduced"
+     },
+     {
+      "amount": "54648.01",
+      "category": "general"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "50214.78",
+      "net": "48283.44",
+      "rate": "4",
+      "tax": "1931.34"
+     },
+     {
+      "gross": "86246.03",
+      "net": "78405.48",
+      "rate": "10",
+      "tax": "7840.55"
+     },
+     {
+      "gross": "66124.09",
+      "net": "54648.01",
+      "rate": "21",
+      "tax": "11476.08"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2013-06-25",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "99434.58",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "49230.23",
+      "category": "super_reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "154611.40",
+      "net": "148664.81",
+      "rate": "4",
+      "tax": "5946.59"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2016-08-19",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "81952.95",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "18039.10",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "66673.58",
+      "category": "reduced"
+     },
+     {
+      "amount": "45648.13",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "7655.75",
+      "category": "super_reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "159427.77",
+      "net": "153295.93",
+      "rate": "4",
+      "tax": "6131.84"
+     },
+     {
+      "gross": "73340.94",
+      "net": "66673.58",
+      "rate": "10",
+      "tax": "6667.36"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2023-06-16",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "85003.12",
+      "category": "reduced"
+     },
+     {
+      "amount": "56268.12",
+      "category": "general"
+     },
+     {
+      "amount": "70220.36",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "42298.11",
+      "category": "reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "140031.35",
+      "net": "127301.23",
+      "rate": "10",
+      "tax": "12730.12"
+     },
+     {
+      "gross": "68084.43",
+      "net": "56268.12",
+      "rate": "21",
+      "tax": "11816.31"
+     },
+     {
+      "gross": "73029.17",
+      "net": "70220.36",
+      "rate": "4",
+      "tax": "2808.81"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2016-09-02",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "87447.55",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "23336.72",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "15657.53",
+      "category": "reduced"
+     },
+     {
+      "amount": "89860.14",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "81835.42",
+      "category": "general"
+     },
+     {
+      "amount": "28640.78",
+      "category": "general"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "208670.19",
+      "net": "200644.41",
+      "rate": "4",
+      "tax": "8025.78"
+     },
+     {
+      "gross": "17223.28",
+      "net": "15657.53",
+      "rate": "10",
+      "tax": "1565.75"
+     },
+     {
+      "gross": "133676.20",
+      "net": "110476.20",
+      "rate": "21",
+      "tax": "23200.00"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2013-02-09",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "51035.48",
+      "category": "general"
+     },
+     {
+      "amount": "44166.13",
+      "category": "general"
+     },
+     {
+      "amount": "94559.72",
+      "category": "super_reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "115193.95",
+      "net": "95201.61",
+      "rate": "21",
+      "tax": "19992.34"
+     },
+     {
+      "gross": "98342.11",
+      "net": "94559.72",
+      "rate": "4",
+      "tax": "3782.39"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2023-06-10",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "88555.93",
+      "category": "reduced"
+     },
+     {
+      "amount": "62778.55",
+      "category": "reduced"
+     },
+     {
+      "amount": "35544.43",
+      "category": "reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "205566.80",
+      "net": "186878.91",
+      "rate": "10",
+      "tax": "18687.89"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2012-11-05",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "77894.30",
+      "category": "general"
+     },
+     {
+      "amount": "98125.36",
+      "category": "general"
+     },
+     {
+      "amount": "52261.26",
+      "category": "reduced"
+     },
+     {
+      "amount": "80782.33",
+      "category": "reduced"
+     },
+     {
+      "amount": "50026.47",
+      "category": "reduced"
+     },
+     {
+      "amount": "74062.25",
+      "category": "general"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "302599.11",
+      "net": "250081.91",
+      "rate": "21",
+      "tax": "52517.20"
+     },
+     {
+      "gross": "201377.07",
+      "net": "183070.06",
+      "rate": "10",
+      "tax": "18307.01"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2015-11-27",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "40510.17",
+      "category": "general"
+     },
+     {
+      "amount": "39845.70",
+      "category": "general"
+     },
+     {
+      "amount": "42543.54",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "63177.28",
+      "category": "general"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "173675.11",
+      "net": "143533.15",
+      "rate": "21",
+      "tax": "30141.96"
+     },
+     {
+      "gross": "44245.28",
+      "net": "42543.54",
+      "rate": "4",
+      "tax": "1701.74"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2022-08-20",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "7075.43",
+      "category": "general"
+     },
+     {
+      "amount": "25333.86",
+      "category": "reduced"
+     },
+     {
+      "amount": "9587.16",
+      "category": "super_reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "8561.27",
+      "net": "7075.43",
+      "rate": "21",
+      "tax": "1485.84"
+     },
+     {
+      "gross": "27867.25",
+      "net": "25333.86",
+      "rate": "10",
+      "tax": "2533.39"
+     },
+     {
+      "gross": "9970.65",
+      "net": "9587.16",
+      "rate": "4",
+      "tax": "383.49"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2016-04-23",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "64778.13",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "4689.63",
+      "category": "general"
+     },
+     {
+      "amount": "72778.20",
+      "category": "general"
+     },
+     {
+      "amount": "97483.10",
+      "category": "reduced"
+     },
+     {
+      "amount": "20606.93",
+      "category": "reduced"
+     },
+     {
+      "amount": "52789.14",
+      "category": "super_reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "122269.96",
+      "net": "117567.27",
+      "rate": "4",
+      "tax": "4702.69"
+     },
+     {
+      "gross": "93736.07",
+      "net": "77467.83",
+      "rate": "21",
+      "tax": "16268.24"
+     },
+     {
+      "gross": "129899.03",
+      "net": "118090.03",
+      "rate": "10",
+      "tax": "11809.00"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2014-01-17",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "31358.38",
+      "category": "reduced"
+     },
+     {
+      "amount": "92534.04",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "4989.45",
+      "category": "general"
+     },
+     {
+      "amount": "6357.77",
+      "category": "general"
+     },
+     {
+      "amount": "26430.63",
+      "category": "reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "63567.91",
+      "net": "57789.01",
+      "rate": "10",
+      "tax": "5778.90"
+     },
+     {
+      "gross": "96235.40",
+      "net": "92534.04",
+      "rate": "4",
+      "tax": "3701.36"
+     },
+     {
+      "gross": "13730.14",
+      "net": "11347.22",
+      "rate": "21",
+      "tax": "2382.92"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2023-12-03",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "72929.49",
+      "category": "general"
+     },
+     {
+      "amount": "72728.09",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "91804.04",
+      "category": "general"
+     },
+     {
+      "amount": "39115.28",
+      "category": "general"
+     },
+     {
+      "amount": "30872.39",
+      "category": "general"
+     },
+     {
+      "amount": "4256.34",
+      "category": "reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "284012.65",
+      "net": "234721.20",
+      "rate": "21",
+      "tax": "49291.45"
+     },
+     {
+      "gross": "75637.21",
+      "net": "72728.09",
+      "rate": "4",
+      "tax": "2909.12"
+     },
+     {
+      "gross": "4681.97",
+      "net": "4256.34",
+      "rate": "10",
+      "tax": "425.63"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2021-01-08",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "5723.67",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "15551.08",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "23141.70",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "65546.36",
+      "category": "reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "46193.11",
+      "net": "44416.45",
+      "rate": "4",
+      "tax": "1776.66"
+     },
+     {
+      "gross": "72101.00",
+      "net": "65546.36",
+      "rate": "10",
+      "tax": "6554.64"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2015-07-22",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "84892.76",
+      "category": "general"
+     },
+     {
+      "amount": "71540.73",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "85109.90",
+      "category": "reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "102720.24",
+      "net": "84892.76",
+      "rate": "21",
+      "tax": "17827.48"
+     },
+     {
+      "gross": "74402.36",
+      "net": "71540.73",
+      "rate": "4",
+      "tax": "2861.63"
+     },
+     {
+      "gross": "93620.89",
+      "net": "85109.90",
+      "rate": "10",
+      "tax": "8510.99"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2026-12-23",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "47140.13",
+      "category": "general"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "57039.56",
+      "net": "47140.13",
+      "rate": "21",
+      "tax": "9899.43"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2024-09-07",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "6665.71",
+      "category": "general"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "8065.51",
+      "net": "6665.71",
+      "rate": "21",
+      "tax": "1399.80"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2024-06-20",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "36708.14",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "76734.02",
+      "category": "reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "38176.47",
+      "net": "36708.14",
+      "rate": "4",
+      "tax": "1468.33"
+     },
+     {
+      "gross": "84407.42",
+      "net": "76734.02",
+      "rate": "10",
+      "tax": "7673.40"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2020-08-10",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "24173.91",
+      "category": "reduced"
+     },
+     {
+      "amount": "91906.99",
+      "category": "general"
+     },
+     {
+      "amount": "7458.29",
+      "category": "reduced"
+     },
+     {
+      "amount": "20214.67",
+      "category": "reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "57031.56",
+      "net": "51846.87",
+      "rate": "10",
+      "tax": "5184.69"
+     },
+     {
+      "gross": "111207.46",
+      "net": "91906.99",
+      "rate": "21",
+      "tax": "19300.47"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2016-07-22",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "26499.94",
+      "category": "reduced"
+     },
+     {
+      "amount": "5768.95",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "97809.77",
+      "category": "general"
+     },
+     {
+      "amount": "27522.35",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "36760.76",
+      "category": "general"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "29149.93",
+      "net": "26499.94",
+      "rate": "10",
+      "tax": "2649.99"
+     },
+     {
+      "gross": "34622.95",
+      "net": "33291.30",
+      "rate": "4",
+      "tax": "1331.65"
+     },
+     {
+      "gross": "162830.34",
+      "net": "134570.53",
+      "rate": "21",
+      "tax": "28259.81"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2023-06-26",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "58455.37",
+      "category": "super_reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "60793.58",
+      "net": "58455.37",
+      "rate": "4",
+      "tax": "2338.21"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2025-04-29",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "85734.43",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "73208.52",
+      "category": "reduced"
+     },
+     {
+      "amount": "36443.63",
+      "category": "general"
+     },
+     {
+      "amount": "65908.13",
+      "category": "reduced"
+     },
+     {
+      "amount": "88987.01",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "47042.39",
+      "category": "general"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "181710.30",
+      "net": "174721.44",
+      "rate": "4",
+      "tax": "6988.86"
+     },
+     {
+      "gross": "153028.32",
+      "net": "139116.65",
+      "rate": "10",
+      "tax": "13911.67"
+     },
+     {
+      "gross": "101018.08",
+      "net": "83486.02",
+      "rate": "21",
+      "tax": "17532.06"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2018-09-13",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "65168.20",
+      "category": "reduced"
+     },
+     {
+      "amount": "41426.94",
+      "category": "general"
+     },
+     {
+      "amount": "55110.76",
+      "category": "general"
+     },
+     {
+      "amount": "97647.99",
+      "category": "general"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "71685.02",
+      "net": "65168.20",
+      "rate": "10",
+      "tax": "6516.82"
+     },
+     {
+      "gross": "234964.68",
+      "net": "194185.69",
+      "rate": "21",
+      "tax": "40778.99"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2025-01-04",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "97969.96",
+      "category": "reduced"
+     },
+     {
+      "amount": "10877.36",
+      "category": "reduced"
+     },
+     {
+      "amount": "54069.94",
+      "category": "general"
+     },
+     {
+      "amount": "54849.72",
+      "category": "general"
+     },
+     {
+      "amount": "86075.19",
+      "category": "reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "214414.76",
+      "net": "194922.51",
+      "rate": "10",
+      "tax": "19492.25"
+     },
+     {
+      "gross": "131792.79",
+      "net": "108919.66",
+      "rate": "21",
+      "tax": "22873.13"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2024-09-22",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "2940.75",
+      "category": "reduced"
+     },
+     {
+      "amount": "39706.89",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "36996.67",
+      "category": "general"
+     },
+     {
+      "amount": "19954.57",
+      "category": "reduced"
+     },
+     {
+      "amount": "43462.12",
+      "category": "general"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "25184.85",
+      "net": "22895.32",
+      "rate": "10",
+      "tax": "2289.53"
+     },
+     {
+      "gross": "41295.17",
+      "net": "39706.89",
+      "rate": "4",
+      "tax": "1588.28"
+     },
+     {
+      "gross": "97355.14",
+      "net": "80458.79",
+      "rate": "21",
+      "tax": "16896.35"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2020-12-01",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "74355.59",
+      "category": "general"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "89970.26",
+      "net": "74355.59",
+      "rate": "21",
+      "tax": "15614.67"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2018-05-18",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "16959.00",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "11993.37",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "13114.62",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "65507.09",
+      "category": "general"
+     },
+     {
+      "amount": "8381.89",
+      "category": "general"
+     },
+     {
+      "amount": "74825.07",
+      "category": "reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "43749.67",
+      "net": "42066.99",
+      "rate": "4",
+      "tax": "1682.68"
+     },
+     {
+      "gross": "89405.67",
+      "net": "73888.98",
+      "rate": "21",
+      "tax": "15516.69"
+     },
+     {
+      "gross": "82307.58",
+      "net": "74825.07",
+      "rate": "10",
+      "tax": "7482.51"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2015-07-08",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "56892.61",
+      "category": "reduced"
+     },
+     {
+      "amount": "10166.43",
+      "category": "general"
+     },
+     {
+      "amount": "64142.19",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "91457.36",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "40932.69",
+      "category": "reduced"
+     },
+     {
+      "amount": "48202.66",
+      "category": "general"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "107607.83",
+      "net": "97825.30",
+      "rate": "10",
+      "tax": "9782.53"
+     },
+     {
+      "gross": "70626.60",
+      "net": "58369.09",
+      "rate": "21",
+      "tax": "12257.51"
+     },
+     {
+      "gross": "161823.53",
+      "net": "155599.55",
+      "rate": "4",
+      "tax": "6223.98"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2019-09-14",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "24980.32",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "38522.39",
+      "category": "reduced"
+     },
+     {
+      "amount": "93917.91",
+      "category": "super_reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "123654.16",
+      "net": "118898.23",
+      "rate": "4",
+      "tax": "4755.93"
+     },
+     {
+      "gross": "42374.63",
+      "net": "38522.39",
+      "rate": "10",
+      "tax": "3852.24"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2015-01-31",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "44624.49",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "67186.67",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "15883.30",
+      "category": "general"
+     },
+     {
+      "amount": "36989.08",
+      "category": "reduced"
+     },
+     {
+      "amount": "51814.05",
+      "category": "general"
+     },
+     {
+      "amount": "40794.44",
+      "category": "general"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "116283.61",
+      "net": "111811.16",
+      "rate": "4",
+      "tax": "4472.45"
+     },
+     {
+      "gross": "131275.07",
+      "net": "108491.79",
+      "rate": "21",
+      "tax": "22783.28"
+     },
+     {
+      "gross": "40687.99",
+      "net": "36989.08",
+      "rate": "10",
+      "tax": "3698.91"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2026-09-04",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "71457.22",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "24224.80",
+      "category": "general"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "74315.51",
+      "net": "71457.22",
+      "rate": "4",
+      "tax": "2858.29"
+     },
+     {
+      "gross": "29312.01",
+      "net": "24224.80",
+      "rate": "21",
+      "tax": "5087.21"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2019-06-17",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "12061.66",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "82484.43",
+      "category": "general"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "12544.13",
+      "net": "12061.66",
+      "rate": "4",
+      "tax": "482.47"
+     },
+     {
+      "gross": "99806.16",
+      "net": "82484.43",
+      "rate": "21",
+      "tax": "17321.73"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2013-04-19",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "63421.38",
+      "category": "general"
+     },
+     {
+      "amount": "61794.12",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "83294.26",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "46300.09",
+      "category": "reduced"
+     },
+     {
+      "amount": "1360.59",
+      "category": "general"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "78386.18",
+      "net": "64781.97",
+      "rate": "21",
+      "tax": "13604.21"
+     },
+     {
+      "gross": "150891.92",
+      "net": "145088.38",
+      "rate": "4",
+      "tax": "5803.54"
+     },
+     {
+      "gross": "50930.10",
+      "net": "46300.09",
+      "rate": "10",
+      "tax": "4630.01"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2020-06-12",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "70164.54",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "5099.30",
+      "category": "general"
+     },
+     {
+      "amount": "45994.28",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "30508.28",
+      "category": "reduced"
+     },
+     {
+      "amount": "75539.83",
+      "category": "general"
+     },
+     {
+      "amount": "15339.38",
+      "category": "reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "120805.17",
+      "net": "116158.82",
+      "rate": "4",
+      "tax": "4646.35"
+     },
+     {
+      "gross": "97573.35",
+      "net": "80639.13",
+      "rate": "21",
+      "tax": "16934.22"
+     },
+     {
+      "gross": "50432.43",
+      "net": "45847.66",
+      "rate": "10",
+      "tax": "4584.77"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2013-05-17",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "94899.06",
+      "category": "general"
+     },
+     {
+      "amount": "34445.45",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "18070.20",
+      "category": "general"
+     },
+     {
+      "amount": "94842.93",
+      "category": "general"
+     },
+     {
+      "amount": "68316.64",
+      "category": "reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "251452.75",
+      "net": "207812.19",
+      "rate": "21",
+      "tax": "43640.56"
+     },
+     {
+      "gross": "35823.27",
+      "net": "34445.45",
+      "rate": "4",
+      "tax": "1377.82"
+     },
+     {
+      "gross": "75148.30",
+      "net": "68316.64",
+      "rate": "10",
+      "tax": "6831.66"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2026-01-15",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "65477.83",
+      "category": "reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "72025.61",
+      "net": "65477.83",
+      "rate": "10",
+      "tax": "6547.78"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2022-09-12",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "51902.34",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "91176.71",
+      "category": "reduced"
+     },
+     {
+      "amount": "97628.54",
+      "category": "general"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "53978.43",
+      "net": "51902.34",
+      "rate": "4",
+      "tax": "2076.09"
+     },
+     {
+      "gross": "100294.38",
+      "net": "91176.71",
+      "rate": "10",
+      "tax": "9117.67"
+     },
+     {
+      "gross": "118130.53",
+      "net": "97628.54",
+      "rate": "21",
+      "tax": "20501.99"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2016-06-30",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "97382.56",
+      "category": "super_reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "101277.86",
+      "net": "97382.56",
+      "rate": "4",
+      "tax": "3895.30"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2015-06-19",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "56347.80",
+      "category": "reduced"
+     },
+     {
+      "amount": "98978.69",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "10053.53",
+      "category": "general"
+     },
+     {
+      "amount": "8925.50",
+      "category": "super_reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "61982.58",
+      "net": "56347.80",
+      "rate": "10",
+      "tax": "5634.78"
+     },
+     {
+      "gross": "112220.36",
+      "net": "107904.19",
+      "rate": "4",
+      "tax": "4316.17"
+     },
+     {
+      "gross": "12164.77",
+      "net": "10053.53",
+      "rate": "21",
+      "tax": "2111.24"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2018-03-16",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "82610.75",
+      "category": "reduced"
+     },
+     {
+      "amount": "78074.29",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "80817.95",
+      "category": "reduced"
+     },
+     {
+      "amount": "57486.93",
+      "category": "super_reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "179771.57",
+      "net": "163428.70",
+      "rate": "10",
+      "tax": "16342.87"
+     },
+     {
+      "gross": "140983.67",
+      "net": "135561.22",
+      "rate": "4",
+      "tax": "5422.45"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2022-11-04",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "42712.74",
+      "category": "reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "46984.01",
+      "net": "42712.74",
+      "rate": "10",
+      "tax": "4271.27"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2016-03-23",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "18795.84",
+      "category": "reduced"
+     },
+     {
+      "amount": "29938.28",
+      "category": "super_reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "20675.42",
+      "net": "18795.84",
+      "rate": "10",
+      "tax": "1879.58"
+     },
+     {
+      "gross": "31135.81",
+      "net": "29938.28",
+      "rate": "4",
+      "tax": "1197.53"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2015-07-06",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "54140.10",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "90050.29",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "49333.46",
+      "category": "general"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "149958.01",
+      "net": "144190.39",
+      "rate": "4",
+      "tax": "5767.62"
+     },
+     {
+      "gross": "59693.49",
+      "net": "49333.46",
+      "rate": "21",
+      "tax": "10360.03"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2014-11-20",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "41006.64",
+      "category": "general"
+     },
+     {
+      "amount": "60274.33",
+      "category": "general"
+     },
+     {
+      "amount": "71209.74",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "14652.70",
+      "category": "reduced"
+     },
+     {
+      "amount": "52999.95",
+      "category": "reduced"
+     },
+     {
+      "amount": "74181.06",
+      "category": "reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "122549.97",
+      "net": "101280.97",
+      "rate": "21",
+      "tax": "21269.00"
+     },
+     {
+      "gross": "74058.13",
+      "net": "71209.74",
+      "rate": "4",
+      "tax": "2848.39"
+     },
+     {
+      "gross": "156017.08",
+      "net": "141833.71",
+      "rate": "10",
+      "tax": "14183.37"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2014-11-08",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "68076.44",
+      "category": "reduced"
+     },
+     {
+      "amount": "43358.57",
+      "category": "reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "122578.51",
+      "net": "111435.01",
+      "rate": "10",
+      "tax": "11143.50"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2018-08-08",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "32321.94",
+      "category": "super_reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "33614.82",
+      "net": "32321.94",
+      "rate": "4",
+      "tax": "1292.88"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2015-07-17",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "29337.85",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "739.46",
+      "category": "reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "30511.36",
+      "net": "29337.85",
+      "rate": "4",
+      "tax": "1173.51"
+     },
+     {
+      "gross": "813.41",
+      "net": "739.46",
+      "rate": "10",
+      "tax": "73.95"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2020-07-18",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "53173.19",
+      "category": "reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "58490.51",
+      "net": "53173.19",
+      "rate": "10",
+      "tax": "5317.32"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2024-02-24",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "71945.90",
+      "category": "reduced"
+     },
+     {
+      "amount": "46042.19",
+      "category": "super_reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "79140.49",
+      "net": "71945.90",
+      "rate": "10",
+      "tax": "7194.59"
+     },
+     {
+      "gross": "47883.88",
+      "net": "46042.19",
+      "rate": "4",
+      "tax": "1841.69"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2018-08-02",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "30532.04",
+      "category": "reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "33585.24",
+      "net": "30532.04",
+      "rate": "10",
+      "tax": "3053.20"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2016-05-12",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "39692.50",
+      "category": "general"
+     },
+     {
+      "amount": "77354.14",
+      "category": "reduced"
+     },
+     {
+      "amount": "52984.52",
+      "category": "general"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "112139.19",
+      "net": "92677.02",
+      "rate": "21",
+      "tax": "19462.17"
+     },
+     {
+      "gross": "85089.55",
+      "net": "77354.14",
+      "rate": "10",
+      "tax": "7735.41"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2018-02-26",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "4493.01",
+      "category": "general"
+     },
+     {
+      "amount": "52539.01",
+      "category": "reduced"
+     },
+     {
+      "amount": "60126.10",
+      "category": "general"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "78189.12",
+      "net": "64619.11",
+      "rate": "21",
+      "tax": "13570.01"
+     },
+     {
+      "gross": "57792.91",
+      "net": "52539.01",
+      "rate": "10",
+      "tax": "5253.90"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2016-04-20",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "43037.81",
+      "category": "super_reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "44759.32",
+      "net": "43037.81",
+      "rate": "4",
+      "tax": "1721.51"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2023-09-15",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "45896.99",
+      "category": "reduced"
+     },
+     {
+      "amount": "75261.77",
+      "category": "reduced"
+     },
+     {
+      "amount": "56571.68",
+      "category": "general"
+     },
+     {
+      "amount": "95838.88",
+      "category": "reduced"
+     },
+     {
+      "amount": "76503.37",
+      "category": "reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "322851.11",
+      "net": "293501.01",
+      "rate": "10",
+      "tax": "29350.10"
+     },
+     {
+      "gross": "68451.73",
+      "net": "56571.68",
+      "rate": "21",
+      "tax": "11880.05"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2023-06-07",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "68423.82",
+      "category": "reduced"
+     },
+     {
+      "amount": "20421.08",
+      "category": "reduced"
+     },
+     {
+      "amount": "67244.95",
+      "category": "reduced"
+     },
+     {
+      "amount": "57072.51",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "31105.16",
+      "category": "super_reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "171698.84",
+      "net": "156089.85",
+      "rate": "10",
+      "tax": "15608.99"
+     },
+     {
+      "gross": "91704.78",
+      "net": "88177.67",
+      "rate": "4",
+      "tax": "3527.11"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2026-12-17",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "33012.16",
+      "category": "reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "36313.38",
+      "net": "33012.16",
+      "rate": "10",
+      "tax": "3301.22"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2014-08-05",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "50433.61",
+      "category": "super_reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "52450.95",
+      "net": "50433.61",
+      "rate": "4",
+      "tax": "2017.34"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2018-07-01",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "38254.25",
+      "category": "general"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "46287.64",
+      "net": "38254.25",
+      "rate": "21",
+      "tax": "8033.39"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2023-05-21",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "76182.15",
+      "category": "super_reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "79229.44",
+      "net": "76182.15",
+      "rate": "4",
+      "tax": "3047.29"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2018-01-22",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "78519.06",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "79941.48",
+      "category": "super_reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "164798.96",
+      "net": "158460.54",
+      "rate": "4",
+      "tax": "6338.42"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2024-11-02",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "17093.96",
+      "category": "general"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "20683.69",
+      "net": "17093.96",
+      "rate": "21",
+      "tax": "3589.73"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2019-06-29",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "92620.20",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "97898.15",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "55302.66",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "51434.39",
+      "category": "general"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "255653.85",
+      "net": "245821.01",
+      "rate": "4",
+      "tax": "9832.84"
+     },
+     {
+      "gross": "62235.61",
+      "net": "51434.39",
+      "rate": "21",
+      "tax": "10801.22"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2018-01-07",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "67816.18",
+      "category": "general"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "82057.58",
+      "net": "67816.18",
+      "rate": "21",
+      "tax": "14241.40"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2025-01-30",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "77451.88",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "50529.36",
+      "category": "general"
+     },
+     {
+      "amount": "16757.57",
+      "category": "reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "80549.96",
+      "net": "77451.88",
+      "rate": "4",
+      "tax": "3098.08"
+     },
+     {
+      "gross": "61140.53",
+      "net": "50529.36",
+      "rate": "21",
+      "tax": "10611.17"
+     },
+     {
+      "gross": "18433.33",
+      "net": "16757.57",
+      "rate": "10",
+      "tax": "1675.76"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2025-01-19",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "45467.08",
+      "category": "reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "50013.79",
+      "net": "45467.08",
+      "rate": "10",
+      "tax": "4546.71"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2020-04-27",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "16966.26",
+      "category": "reduced"
+     },
+     {
+      "amount": "69100.95",
+      "category": "general"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "18662.89",
+      "net": "16966.26",
+      "rate": "10",
+      "tax": "1696.63"
+     },
+     {
+      "gross": "83612.15",
+      "net": "69100.95",
+      "rate": "21",
+      "tax": "14511.20"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2026-04-21",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "64899.02",
+      "category": "super_reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "67494.98",
+      "net": "64899.02",
+      "rate": "4",
+      "tax": "2595.96"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2025-10-02",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "76003.45",
+      "category": "reduced"
+     },
+     {
+      "amount": "63252.54",
+      "category": "reduced"
+     },
+     {
+      "amount": "95995.23",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "4133.32",
+      "category": "reduced"
+     },
+     {
+      "amount": "20714.70",
+      "category": "general"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "157728.24",
+      "net": "143389.31",
+      "rate": "10",
+      "tax": "14338.93"
+     },
+     {
+      "gross": "99835.04",
+      "net": "95995.23",
+      "rate": "4",
+      "tax": "3839.81"
+     },
+     {
+      "gross": "25064.79",
+      "net": "20714.70",
+      "rate": "21",
+      "tax": "4350.09"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2020-01-08",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "58601.35",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "52942.49",
+      "category": "general"
+     },
+     {
+      "amount": "15974.69",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "60006.48",
+      "category": "reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "77559.08",
+      "net": "74576.04",
+      "rate": "4",
+      "tax": "2983.04"
+     },
+     {
+      "gross": "64060.41",
+      "net": "52942.49",
+      "rate": "21",
+      "tax": "11117.92"
+     },
+     {
+      "gross": "66007.13",
+      "net": "60006.48",
+      "rate": "10",
+      "tax": "6000.65"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2013-02-15",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "44197.74",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "92316.12",
+      "category": "reduced"
+     },
+     {
+      "amount": "15741.41",
+      "category": "super_reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "62336.72",
+      "net": "59939.15",
+      "rate": "4",
+      "tax": "2397.57"
+     },
+     {
+      "gross": "101547.73",
+      "net": "92316.12",
+      "rate": "10",
+      "tax": "9231.61"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2020-09-01",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "3997.61",
+      "category": "reduced"
+     },
+     {
+      "amount": "54396.27",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "21349.29",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "40415.67",
+      "category": "reduced"
+     },
+     {
+      "amount": "32484.55",
+      "category": "reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "84587.61",
+      "net": "76897.83",
+      "rate": "10",
+      "tax": "7689.78"
+     },
+     {
+      "gross": "78775.38",
+      "net": "75745.56",
+      "rate": "4",
+      "tax": "3029.82"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2020-01-23",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "17473.10",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "90974.57",
+      "category": "general"
+     },
+     {
+      "amount": "30574.98",
+      "category": "general"
+     },
+     {
+      "amount": "83921.92",
+      "category": "general"
+     },
+     {
+      "amount": "10953.93",
+      "category": "general"
+     },
+     {
+      "amount": "89143.37",
+      "category": "super_reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "110881.13",
+      "net": "106616.47",
+      "rate": "4",
+      "tax": "4264.66"
+     },
+     {
+      "gross": "261874.73",
+      "net": "216425.40",
+      "rate": "21",
+      "tax": "45449.33"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2019-06-26",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "73595.90",
+      "category": "reduced"
+     },
+     {
+      "amount": "40818.53",
+      "category": "general"
+     },
+     {
+      "amount": "9304.78",
+      "category": "general"
+     },
+     {
+      "amount": "35539.82",
+      "category": "reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "120049.29",
+      "net": "109135.72",
+      "rate": "10",
+      "tax": "10913.57"
+     },
+     {
+      "gross": "60649.21",
+      "net": "50123.31",
+      "rate": "21",
+      "tax": "10525.90"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2025-10-14",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "30677.36",
+      "category": "reduced"
+     },
+     {
+      "amount": "51681.63",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "9536.23",
+      "category": "reduced"
+     },
+     {
+      "amount": "54351.23",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "99307.77",
+      "category": "general"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "44234.95",
+      "net": "40213.59",
+      "rate": "10",
+      "tax": "4021.36"
+     },
+     {
+      "gross": "110274.17",
+      "net": "106032.86",
+      "rate": "4",
+      "tax": "4241.31"
+     },
+     {
+      "gross": "120162.40",
+      "net": "99307.77",
+      "rate": "21",
+      "tax": "20854.63"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2021-01-23",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "89325.73",
+      "category": "reduced"
+     },
+     {
+      "amount": "63791.64",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "70201.38",
+      "category": "general"
+     },
+     {
+      "amount": "18548.71",
+      "category": "reduced"
+     },
+     {
+      "amount": "71738.43",
+      "category": "general"
+     },
+     {
+      "amount": "5747.23",
+      "category": "general"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "118661.88",
+      "net": "107874.44",
+      "rate": "10",
+      "tax": "10787.44"
+     },
+     {
+      "gross": "66343.31",
+      "net": "63791.64",
+      "rate": "4",
+      "tax": "2551.67"
+     },
+     {
+      "gross": "178701.32",
+      "net": "147687.04",
+      "rate": "21",
+      "tax": "31014.28"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2026-01-04",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "84530.46",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "34323.35",
+      "category": "super_reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "123607.96",
+      "net": "118853.81",
+      "rate": "4",
+      "tax": "4754.15"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2014-04-13",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "151.84",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "92954.78",
+      "category": "reduced"
+     },
+     {
+      "amount": "3148.57",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "20721.45",
+      "category": "general"
+     },
+     {
+      "amount": "75133.30",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "55712.23",
+      "category": "reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "81571.06",
+      "net": "78433.71",
+      "rate": "4",
+      "tax": "3137.35"
+     },
+     {
+      "gross": "163533.71",
+      "net": "148667.01",
+      "rate": "10",
+      "tax": "14866.70"
+     },
+     {
+      "gross": "25072.95",
+      "net": "20721.45",
+      "rate": "21",
+      "tax": "4351.50"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2014-06-22",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "22237.23",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "24268.91",
+      "category": "general"
+     },
+     {
+      "amount": "81776.96",
+      "category": "general"
+     },
+     {
+      "amount": "35738.40",
+      "category": "general"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "23126.72",
+      "net": "22237.23",
+      "rate": "4",
+      "tax": "889.49"
+     },
+     {
+      "gross": "171558.97",
+      "net": "141784.27",
+      "rate": "21",
+      "tax": "29774.70"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2021-08-18",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "82563.41",
+      "category": "general"
+     },
+     {
+      "amount": "53470.29",
+      "category": "general"
+     },
+     {
+      "amount": "73855.63",
+      "category": "reduced"
+     },
+     {
+      "amount": "22574.60",
+      "category": "general"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "191916.04",
+      "net": "158608.30",
+      "rate": "21",
+      "tax": "33307.74"
+     },
+     {
+      "gross": "81241.19",
+      "net": "73855.63",
+      "rate": "10",
+      "tax": "7385.56"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2024-04-04",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "33894.70",
+      "category": "reduced"
+     },
+     {
+      "amount": "51108.84",
+      "category": "reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "93503.89",
+      "net": "85003.54",
+      "rate": "10",
+      "tax": "8500.35"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2019-01-10",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "89312.14",
+      "category": "reduced"
+     },
+     {
+      "amount": "96225.15",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "41815.61",
+      "category": "general"
+     },
+     {
+      "amount": "42551.37",
+      "category": "reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "145049.86",
+      "net": "131863.51",
+      "rate": "10",
+      "tax": "13186.35"
+     },
+     {
+      "gross": "100074.16",
+      "net": "96225.15",
+      "rate": "4",
+      "tax": "3849.01"
+     },
+     {
+      "gross": "50596.89",
+      "net": "41815.61",
+      "rate": "21",
+      "tax": "8781.28"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2022-10-15",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "77718.01",
+      "category": "general"
+     },
+     {
+      "amount": "77190.19",
+      "category": "reduced"
+     },
+     {
+      "amount": "80588.23",
+      "category": "reduced"
+     },
+     {
+      "amount": "42320.05",
+      "category": "reduced"
+     },
+     {
+      "amount": "54689.76",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "77052.30",
+      "category": "general"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "187272.08",
+      "net": "154770.31",
+      "rate": "21",
+      "tax": "32501.77"
+     },
+     {
+      "gross": "220108.32",
+      "net": "200098.47",
+      "rate": "10",
+      "tax": "20009.85"
+     },
+     {
+      "gross": "56877.35",
+      "net": "54689.76",
+      "rate": "4",
+      "tax": "2187.59"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2013-12-23",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "42245.46",
+      "category": "general"
+     },
+     {
+      "amount": "65689.11",
+      "category": "reduced"
+     },
+     {
+      "amount": "88715.37",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "96287.86",
+      "category": "reduced"
+     },
+     {
+      "amount": "92184.81",
+      "category": "general"
+     },
+     {
+      "amount": "76452.79",
+      "category": "general"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "255168.50",
+      "net": "210883.06",
+      "rate": "21",
+      "tax": "44285.44"
+     },
+     {
+      "gross": "178174.67",
+      "net": "161976.97",
+      "rate": "10",
+      "tax": "16197.70"
+     },
+     {
+      "gross": "92263.98",
+      "net": "88715.37",
+      "rate": "4",
+      "tax": "3548.61"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2022-10-19",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "19043.77",
+      "category": "general"
+     },
+     {
+      "amount": "47300.94",
+      "category": "reduced"
+     },
+     {
+      "amount": "77947.84",
+      "category": "general"
+     },
+     {
+      "amount": "12636.85",
+      "category": "reduced"
+     },
+     {
+      "amount": "86965.50",
+      "category": "general"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "222588.10",
+      "net": "183957.11",
+      "rate": "21",
+      "tax": "38630.99"
+     },
+     {
+      "gross": "65931.57",
+      "net": "59937.79",
+      "rate": "10",
+      "tax": "5993.78"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2012-10-04",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "76643.11",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "14114.31",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "44445.64",
+      "category": "general"
+     },
+     {
+      "amount": "49638.29",
+      "category": "reduced"
+     },
+     {
+      "amount": "7193.67",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "8422.36",
+      "category": "general"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "101869.13",
+      "net": "97951.09",
+      "rate": "4",
+      "tax": "3918.04"
+     },
+     {
+      "gross": "63970.28",
+      "net": "52868.00",
+      "rate": "21",
+      "tax": "11102.28"
+     },
+     {
+      "gross": "54602.12",
+      "net": "49638.29",
+      "rate": "10",
+      "tax": "4963.83"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2019-09-03",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "30700.83",
+      "category": "super_reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "31928.86",
+      "net": "30700.83",
+      "rate": "4",
+      "tax": "1228.03"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2012-09-29",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "3324.72",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "36774.83",
+      "category": "super_reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "41703.53",
+      "net": "40099.55",
+      "rate": "4",
+      "tax": "1603.98"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2025-12-02",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "68863.48",
+      "category": "reduced"
+     },
+     {
+      "amount": "85432.90",
+      "category": "general"
+     },
+     {
+      "amount": "20193.34",
+      "category": "reduced"
+     },
+     {
+      "amount": "3171.67",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "73045.77",
+      "category": "general"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "97962.50",
+      "net": "89056.82",
+      "rate": "10",
+      "tax": "8905.68"
+     },
+     {
+      "gross": "191759.19",
+      "net": "158478.67",
+      "rate": "21",
+      "tax": "33280.52"
+     },
+     {
+      "gross": "3298.54",
+      "net": "3171.67",
+      "rate": "4",
+      "tax": "126.87"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2016-09-26",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "86176.02",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "37125.10",
+      "category": "general"
+     },
+     {
+      "amount": "80157.86",
+      "category": "general"
+     },
+     {
+      "amount": "11497.49",
+      "category": "general"
+     },
+     {
+      "amount": "96050.35",
+      "category": "reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "89623.06",
+      "net": "86176.02",
+      "rate": "4",
+      "tax": "3447.04"
+     },
+     {
+      "gross": "155824.34",
+      "net": "128780.45",
+      "rate": "21",
+      "tax": "27043.89"
+     },
+     {
+      "gross": "105655.39",
+      "net": "96050.35",
+      "rate": "10",
+      "tax": "9605.04"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2019-11-02",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "76262.93",
+      "category": "reduced"
+     },
+     {
+      "amount": "40970.66",
+      "category": "general"
+     },
+     {
+      "amount": "19656.87",
+      "category": "reduced"
+     },
+     {
+      "amount": "98019.27",
+      "category": "reduced"
+     },
+     {
+      "amount": "85521.20",
+      "category": "super_reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "213332.98",
+      "net": "193939.07",
+      "rate": "10",
+      "tax": "19393.91"
+     },
+     {
+      "gross": "49574.50",
+      "net": "40970.66",
+      "rate": "21",
+      "tax": "8603.84"
+     },
+     {
+      "gross": "88942.05",
+      "net": "85521.20",
+      "rate": "4",
+      "tax": "3420.85"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2022-04-21",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "19692.70",
+      "category": "general"
+     },
+     {
+      "amount": "53078.69",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "64744.39",
+      "category": "general"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "102168.88",
+      "net": "84437.09",
+      "rate": "21",
+      "tax": "17731.79"
+     },
+     {
+      "gross": "55201.84",
+      "net": "53078.69",
+      "rate": "4",
+      "tax": "2123.15"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2021-02-02",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "76995.16",
+      "category": "reduced"
+     },
+     {
+      "amount": "39805.42",
+      "category": "reduced"
+     },
+     {
+      "amount": "52069.40",
+      "category": "general"
+     },
+     {
+      "amount": "98629.36",
+      "category": "general"
+     },
+     {
+      "amount": "25308.39",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "1525.16",
+      "category": "super_reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "128480.64",
+      "net": "116800.58",
+      "rate": "10",
+      "tax": "11680.06"
+     },
+     {
+      "gross": "182345.50",
+      "net": "150698.76",
+      "rate": "21",
+      "tax": "31646.74"
+     },
+     {
+      "gross": "27906.89",
+      "net": "26833.55",
+      "rate": "4",
+      "tax": "1073.34"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2026-11-14",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "72923.16",
+      "category": "general"
+     },
+     {
+      "amount": "34478.15",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "11252.11",
+      "category": "general"
+     },
+     {
+      "amount": "95383.11",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "6346.22",
+      "category": "reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "101852.08",
+      "net": "84175.27",
+      "rate": "21",
+      "tax": "17676.81"
+     },
+     {
+      "gross": "135055.71",
+      "net": "129861.26",
+      "rate": "4",
+      "tax": "5194.45"
+     },
+     {
+      "gross": "6980.84",
+      "net": "6346.22",
+      "rate": "10",
+      "tax": "634.62"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2025-04-29",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "31756.98",
+      "category": "general"
+     },
+     {
+      "amount": "1054.67",
+      "category": "reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "38425.95",
+      "net": "31756.98",
+      "rate": "21",
+      "tax": "6668.97"
+     },
+     {
+      "gross": "1160.14",
+      "net": "1054.67",
+      "rate": "10",
+      "tax": "105.47"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2025-12-22",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "33294.72",
+      "category": "reduced"
+     },
+     {
+      "amount": "72716.23",
+      "category": "general"
+     },
+     {
+      "amount": "54209.24",
+      "category": "general"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "36624.19",
+      "net": "33294.72",
+      "rate": "10",
+      "tax": "3329.47"
+     },
+     {
+      "gross": "153579.82",
+      "net": "126925.47",
+      "rate": "21",
+      "tax": "26654.35"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2024-03-29",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "35023.22",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "55250.50",
+      "category": "reduced"
+     },
+     {
+      "amount": "63005.73",
+      "category": "reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "36424.15",
+      "net": "35023.22",
+      "rate": "4",
+      "tax": "1400.93"
+     },
+     {
+      "gross": "130081.85",
+      "net": "118256.23",
+      "rate": "10",
+      "tax": "11825.62"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2019-08-15",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "59081.66",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "75247.47",
+      "category": "reduced"
+     },
+     {
+      "amount": "33995.87",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "37672.35",
+      "category": "reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "96800.63",
+      "net": "93077.53",
+      "rate": "4",
+      "tax": "3723.10"
+     },
+     {
+      "gross": "124211.80",
+      "net": "112919.82",
+      "rate": "10",
+      "tax": "11291.98"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2012-12-04",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "10050.37",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "85039.27",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "73849.20",
+      "category": "super_reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "175696.39",
+      "net": "168938.84",
+      "rate": "4",
+      "tax": "6757.55"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2014-09-28",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "83747.80",
+      "category": "reduced"
+     },
+     {
+      "amount": "13041.68",
+      "category": "reduced"
+     },
+     {
+      "amount": "4325.38",
+      "category": "reduced"
+     },
+     {
+      "amount": "80751.07",
+      "category": "general"
+     },
+     {
+      "amount": "83893.59",
+      "category": "super_reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "111226.35",
+      "net": "101114.86",
+      "rate": "10",
+      "tax": "10111.49"
+     },
+     {
+      "gross": "97708.79",
+      "net": "80751.07",
+      "rate": "21",
+      "tax": "16957.72"
+     },
+     {
+      "gross": "87249.33",
+      "net": "83893.59",
+      "rate": "4",
+      "tax": "3355.74"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2021-03-20",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "17609.81",
+      "category": "general"
+     },
+     {
+      "amount": "71685.52",
+      "category": "reduced"
+     },
+     {
+      "amount": "60999.07",
+      "category": "reduced"
+     },
+     {
+      "amount": "93831.34",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "49614.74",
+      "category": "super_reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "21307.87",
+      "net": "17609.81",
+      "rate": "21",
+      "tax": "3698.06"
+     },
+     {
+      "gross": "145953.05",
+      "net": "132684.59",
+      "rate": "10",
+      "tax": "13268.46"
+     },
+     {
+      "gross": "149183.92",
+      "net": "143446.08",
+      "rate": "4",
+      "tax": "5737.84"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2015-11-03",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "10986.81",
+      "category": "super_reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "11426.28",
+      "net": "10986.81",
+      "rate": "4",
+      "tax": "439.47"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2015-10-05",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "90746.74",
+      "category": "reduced"
+     },
+     {
+      "amount": "11110.44",
+      "category": "reduced"
+     },
+     {
+      "amount": "20572.04",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "26181.69",
+      "category": "reduced"
+     },
+     {
+      "amount": "22602.08",
+      "category": "general"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "140842.76",
+      "net": "128038.87",
+      "rate": "10",
+      "tax": "12803.89"
+     },
+     {
+      "gross": "21394.92",
+      "net": "20572.04",
+      "rate": "4",
+      "tax": "822.88"
+     },
+     {
+      "gross": "27348.52",
+      "net": "22602.08",
+      "rate": "21",
+      "tax": "4746.44"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2019-08-03",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "19581.58",
+      "category": "reduced"
+     },
+     {
+      "amount": "6748.12",
+      "category": "reduced"
+     },
+     {
+      "amount": "13769.23",
+      "category": "general"
+     },
+     {
+      "amount": "9366.29",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "98307.68",
+      "category": "reduced"
+     },
+     {
+      "amount": "55276.83",
+      "category": "general"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "137101.12",
+      "net": "124637.38",
+      "rate": "10",
+      "tax": "12463.74"
+     },
+     {
+      "gross": "83545.73",
+      "net": "69046.06",
+      "rate": "21",
+      "tax": "14499.67"
+     },
+     {
+      "gross": "9740.94",
+      "net": "9366.29",
+      "rate": "4",
+      "tax": "374.65"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2017-08-18",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "76822.64",
+      "category": "general"
+     },
+     {
+      "amount": "9062.52",
+      "category": "general"
+     },
+     {
+      "amount": "84730.29",
+      "category": "general"
+     },
+     {
+      "amount": "84194.73",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "50802.23",
+      "category": "general"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "267915.39",
+      "net": "221417.68",
+      "rate": "21",
+      "tax": "46497.71"
+     },
+     {
+      "gross": "87562.52",
+      "net": "84194.73",
+      "rate": "4",
+      "tax": "3367.79"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2026-07-24",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "77364.68",
+      "category": "reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "85101.15",
+      "net": "77364.68",
+      "rate": "10",
+      "tax": "7736.47"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2012-10-21",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "53185.95",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "59064.24",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "7592.40",
+      "category": "general"
+     },
+     {
+      "amount": "67920.83",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "6496.31",
+      "category": "general"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "187377.86",
+      "net": "180171.02",
+      "rate": "4",
+      "tax": "7206.84"
+     },
+     {
+      "gross": "17047.34",
+      "net": "14088.71",
+      "rate": "21",
+      "tax": "2958.63"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2016-11-04",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "13449.88",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "8840.95",
+      "category": "reduced"
+     },
+     {
+      "amount": "36878.08",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "7752.16",
+      "category": "general"
+     },
+     {
+      "amount": "87251.08",
+      "category": "reduced"
+     },
+     {
+      "amount": "31505.96",
+      "category": "reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "52341.08",
+      "net": "50327.96",
+      "rate": "4",
+      "tax": "2013.12"
+     },
+     {
+      "gross": "140357.79",
+      "net": "127597.99",
+      "rate": "10",
+      "tax": "12759.80"
+     },
+     {
+      "gross": "9380.11",
+      "net": "7752.16",
+      "rate": "21",
+      "tax": "1627.95"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2025-09-11",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "62273.15",
+      "category": "reduced"
+     },
+     {
+      "amount": "36666.69",
+      "category": "general"
+     },
+     {
+      "amount": "14259.13",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "96237.56",
+      "category": "general"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "68500.47",
+      "net": "62273.15",
+      "rate": "10",
+      "tax": "6227.32"
+     },
+     {
+      "gross": "160814.14",
+      "net": "132904.25",
+      "rate": "21",
+      "tax": "27909.89"
+     },
+     {
+      "gross": "14829.50",
+      "net": "14259.13",
+      "rate": "4",
+      "tax": "570.37"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2022-07-25",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "79578.07",
+      "category": "general"
+     },
+     {
+      "amount": "5468.14",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "90102.89",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "73975.76",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "6950.41",
+      "category": "reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "96289.46",
+      "net": "79578.07",
+      "rate": "21",
+      "tax": "16711.39"
+     },
+     {
+      "gross": "176328.66",
+      "net": "169546.79",
+      "rate": "4",
+      "tax": "6781.87"
+     },
+     {
+      "gross": "7645.45",
+      "net": "6950.41",
+      "rate": "10",
+      "tax": "695.04"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2019-03-13",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "38928.98",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "63859.74",
+      "category": "general"
+     },
+     {
+      "amount": "92241.36",
+      "category": "super_reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "136417.15",
+      "net": "131170.34",
+      "rate": "4",
+      "tax": "5246.81"
+     },
+     {
+      "gross": "77270.29",
+      "net": "63859.74",
+      "rate": "21",
+      "tax": "13410.55"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2022-01-22",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "44233.65",
+      "category": "general"
+     },
+     {
+      "amount": "34423.79",
+      "category": "general"
+     },
+     {
+      "amount": "55682.10",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "56155.67",
+      "category": "super_reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "95175.50",
+      "net": "78657.44",
+      "rate": "21",
+      "tax": "16518.06"
+     },
+     {
+      "gross": "116311.28",
+      "net": "111837.77",
+      "rate": "4",
+      "tax": "4473.51"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2015-02-22",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "2456.23",
+      "category": "general"
+     },
+     {
+      "amount": "74434.84",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "87656.31",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "53053.50",
+      "category": "general"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "67166.77",
+      "net": "55509.73",
+      "rate": "21",
+      "tax": "11657.04"
+     },
+     {
+      "gross": "168574.80",
+      "net": "162091.15",
+      "rate": "4",
+      "tax": "6483.65"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2022-06-29",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "50472.24",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "99988.43",
+      "category": "super_reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "156479.10",
+      "net": "150460.67",
+      "rate": "4",
+      "tax": "6018.43"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2021-12-16",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "6262.45",
+      "category": "reduced"
+     },
+     {
+      "amount": "98066.62",
+      "category": "reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "114761.98",
+      "net": "104329.07",
+      "rate": "10",
+      "tax": "10432.91"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2021-12-29",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "31627.82",
+      "category": "super_reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "32892.93",
+      "net": "31627.82",
+      "rate": "4",
+      "tax": "1265.11"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2012-09-03",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "56088.82",
+      "category": "reduced"
+     },
+     {
+      "amount": "65966.65",
+      "category": "general"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "61697.70",
+      "net": "56088.82",
+      "rate": "10",
+      "tax": "5608.88"
+     },
+     {
+      "gross": "79819.65",
+      "net": "65966.65",
+      "rate": "21",
+      "tax": "13853.00"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2012-10-12",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "38057.07",
+      "category": "reduced"
+     },
+     {
+      "amount": "26137.52",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "9304.73",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "68670.69",
+      "category": "general"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "41862.78",
+      "net": "38057.07",
+      "rate": "10",
+      "tax": "3805.71"
+     },
+     {
+      "gross": "36859.94",
+      "net": "35442.25",
+      "rate": "4",
+      "tax": "1417.69"
+     },
+     {
+      "gross": "83091.53",
+      "net": "68670.69",
+      "rate": "21",
+      "tax": "14420.84"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2022-05-22",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "16320.59",
+      "category": "general"
+     },
+     {
+      "amount": "75536.70",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "35260.90",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "82422.46",
+      "category": "reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "19747.91",
+      "net": "16320.59",
+      "rate": "21",
+      "tax": "3427.32"
+     },
+     {
+      "gross": "115229.50",
+      "net": "110797.60",
+      "rate": "4",
+      "tax": "4431.90"
+     },
+     {
+      "gross": "90664.71",
+      "net": "82422.46",
+      "rate": "10",
+      "tax": "8242.25"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2026-09-06",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "39919.84",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "40439.74",
+      "category": "reduced"
+     },
+     {
+      "amount": "37547.04",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "27854.47",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "6140.48",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "27079.85",
+      "category": "reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "115920.30",
+      "net": "111461.83",
+      "rate": "4",
+      "tax": "4458.47"
+     },
+     {
+      "gross": "74271.55",
+      "net": "67519.59",
+      "rate": "10",
+      "tax": "6751.96"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2023-04-12",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "77752.20",
+      "category": "reduced"
+     },
+     {
+      "amount": "20220.47",
+      "category": "reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "107769.94",
+      "net": "97972.67",
+      "rate": "10",
+      "tax": "9797.27"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2019-07-04",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "68636.32",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "85241.26",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "15807.11",
+      "category": "general"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "160032.68",
+      "net": "153877.58",
+      "rate": "4",
+      "tax": "6155.10"
+     },
+     {
+      "gross": "19126.60",
+      "net": "15807.11",
+      "rate": "21",
+      "tax": "3319.49"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2013-12-23",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "91879.33",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "51771.83",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "77782.33",
+      "category": "reduced"
+     },
+     {
+      "amount": "6438.23",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "70576.08",
+      "category": "reduced"
+     },
+     {
+      "amount": "61407.57",
+      "category": "super_reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "219956.84",
+      "net": "211496.96",
+      "rate": "4",
+      "tax": "8459.88"
+     },
+     {
+      "gross": "163194.25",
+      "net": "148358.41",
+      "rate": "10",
+      "tax": "14835.84"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2024-04-03",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "23015.40",
+      "category": "general"
+     },
+     {
+      "amount": "92121.64",
+      "category": "reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "27848.63",
+      "net": "23015.40",
+      "rate": "21",
+      "tax": "4833.23"
+     },
+     {
+      "gross": "101333.80",
+      "net": "92121.64",
+      "rate": "10",
+      "tax": "9212.16"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2016-11-05",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "60668.18",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "78326.63",
+      "category": "reduced"
+     },
+     {
+      "amount": "38849.51",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "3655.81",
+      "category": "general"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "103498.40",
+      "net": "99517.69",
+      "rate": "4",
+      "tax": "3980.71"
+     },
+     {
+      "gross": "86159.29",
+      "net": "78326.63",
+      "rate": "10",
+      "tax": "7832.66"
+     },
+     {
+      "gross": "4423.53",
+      "net": "3655.81",
+      "rate": "21",
+      "tax": "767.72"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2014-04-02",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "72750.68",
+      "category": "general"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "88028.32",
+      "net": "72750.68",
+      "rate": "21",
+      "tax": "15277.64"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2020-01-05",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "24958.39",
+      "category": "general"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "30199.65",
+      "net": "24958.39",
+      "rate": "21",
+      "tax": "5241.26"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2025-02-26",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "87907.12",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "46359.28",
+      "category": "general"
+     },
+     {
+      "amount": "61612.62",
+      "category": "reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "91423.40",
+      "net": "87907.12",
+      "rate": "4",
+      "tax": "3516.28"
+     },
+     {
+      "gross": "56094.73",
+      "net": "46359.28",
+      "rate": "21",
+      "tax": "9735.45"
+     },
+     {
+      "gross": "67773.88",
+      "net": "61612.62",
+      "rate": "10",
+      "tax": "6161.26"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2023-01-31",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "79004.07",
+      "category": "general"
+     },
+     {
+      "amount": "85256.84",
+      "category": "reduced"
+     },
+     {
+      "amount": "36607.49",
+      "category": "reduced"
+     },
+     {
+      "amount": "87870.08",
+      "category": "reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "95594.92",
+      "net": "79004.07",
+      "rate": "21",
+      "tax": "16590.85"
+     },
+     {
+      "gross": "230707.85",
+      "net": "209734.41",
+      "rate": "10",
+      "tax": "20973.44"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2024-05-13",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "59489.05",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "90682.67",
+      "category": "general"
+     },
+     {
+      "amount": "64417.35",
+      "category": "general"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "61868.61",
+      "net": "59489.05",
+      "rate": "4",
+      "tax": "2379.56"
+     },
+     {
+      "gross": "187671.02",
+      "net": "155100.02",
+      "rate": "21",
+      "tax": "32571.00"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2014-09-17",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "4786.10",
+      "category": "general"
+     },
+     {
+      "amount": "52055.45",
+      "category": "super_reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "5791.18",
+      "net": "4786.10",
+      "rate": "21",
+      "tax": "1005.08"
+     },
+     {
+      "gross": "54137.67",
+      "net": "52055.45",
+      "rate": "4",
+      "tax": "2082.22"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2022-12-29",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "6602.16",
+      "category": "reduced"
+     },
+     {
+      "amount": "29250.88",
+      "category": "general"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "7262.38",
+      "net": "6602.16",
+      "rate": "10",
+      "tax": "660.22"
+     },
+     {
+      "gross": "35393.56",
+      "net": "29250.88",
+      "rate": "21",
+      "tax": "6142.68"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2018-09-29",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "76233.70",
+      "category": "general"
+     },
+     {
+      "amount": "83636.10",
+      "category": "reduced"
+     },
+     {
+      "amount": "2767.27",
+      "category": "reduced"
+     },
+     {
+      "amount": "72684.02",
+      "category": "super_reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "92242.78",
+      "net": "76233.70",
+      "rate": "21",
+      "tax": "16009.08"
+     },
+     {
+      "gross": "95043.71",
+      "net": "86403.37",
+      "rate": "10",
+      "tax": "8640.34"
+     },
+     {
+      "gross": "75591.38",
+      "net": "72684.02",
+      "rate": "4",
+      "tax": "2907.36"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2021-07-06",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "45416.99",
+      "category": "super_reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "47233.67",
+      "net": "45416.99",
+      "rate": "4",
+      "tax": "1816.68"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2019-06-06",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "86502.06",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "68387.50",
+      "category": "super_reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "161085.14",
+      "net": "154889.56",
+      "rate": "4",
+      "tax": "6195.58"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2025-02-13",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "46894.99",
+      "category": "reduced"
+     },
+     {
+      "amount": "12795.47",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "61060.66",
+      "category": "super_reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "51584.49",
+      "net": "46894.99",
+      "rate": "10",
+      "tax": "4689.50"
+     },
+     {
+      "gross": "76810.38",
+      "net": "73856.13",
+      "rate": "4",
+      "tax": "2954.25"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2016-09-07",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "59437.33",
+      "category": "reduced"
+     },
+     {
+      "amount": "36499.47",
+      "category": "reduced"
+     },
+     {
+      "amount": "33607.85",
+      "category": "super_reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "105530.48",
+      "net": "95936.80",
+      "rate": "10",
+      "tax": "9593.68"
+     },
+     {
+      "gross": "34952.16",
+      "net": "33607.85",
+      "rate": "4",
+      "tax": "1344.31"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2022-11-03",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "18228.76",
+      "category": "super_reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "18957.91",
+      "net": "18228.76",
+      "rate": "4",
+      "tax": "729.15"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2017-08-26",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "85832.40",
+      "category": "general"
+     },
+     {
+      "amount": "22314.24",
+      "category": "reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "103857.20",
+      "net": "85832.40",
+      "rate": "21",
+      "tax": "18024.80"
+     },
+     {
+      "gross": "24545.66",
+      "net": "22314.24",
+      "rate": "10",
+      "tax": "2231.42"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2026-07-25",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "78172.80",
+      "category": "general"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "94589.09",
+      "net": "78172.80",
+      "rate": "21",
+      "tax": "16416.29"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2022-11-13",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "85818.72",
+      "category": "reduced"
+     },
+     {
+      "amount": "12022.34",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "65622.92",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "4175.47",
+      "category": "super_reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "94400.59",
+      "net": "85818.72",
+      "rate": "10",
+      "tax": "8581.87"
+     },
+     {
+      "gross": "85093.56",
+      "net": "81820.73",
+      "rate": "4",
+      "tax": "3272.83"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2025-12-19",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "48556.43",
+      "category": "reduced"
+     },
+     {
+      "amount": "68285.55",
+      "category": "reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "128526.18",
+      "net": "116841.98",
+      "rate": "10",
+      "tax": "11684.20"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2020-01-05",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "99067.20",
+      "category": "reduced"
+     },
+     {
+      "amount": "31316.90",
+      "category": "general"
+     },
+     {
+      "amount": "68112.15",
+      "category": "general"
+     },
+     {
+      "amount": "46986.08",
+      "category": "reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "160658.61",
+      "net": "146053.28",
+      "rate": "10",
+      "tax": "14605.33"
+     },
+     {
+      "gross": "120309.15",
+      "net": "99429.05",
+      "rate": "21",
+      "tax": "20880.10"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2024-03-03",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "18352.35",
+      "category": "general"
+     },
+     {
+      "amount": "73833.71",
+      "category": "reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "22206.34",
+      "net": "18352.35",
+      "rate": "21",
+      "tax": "3853.99"
+     },
+     {
+      "gross": "81217.08",
+      "net": "73833.71",
+      "rate": "10",
+      "tax": "7383.37"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2021-07-16",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "84446.50",
+      "category": "general"
+     },
+     {
+      "amount": "38121.61",
+      "category": "reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "102180.27",
+      "net": "84446.50",
+      "rate": "21",
+      "tax": "17733.77"
+     },
+     {
+      "gross": "41933.77",
+      "net": "38121.61",
+      "rate": "10",
+      "tax": "3812.16"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2019-11-16",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "35062.58",
+      "category": "reduced"
+     },
+     {
+      "amount": "58952.23",
+      "category": "general"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "38568.84",
+      "net": "35062.58",
+      "rate": "10",
+      "tax": "3506.26"
+     },
+     {
+      "gross": "71332.20",
+      "net": "58952.23",
+      "rate": "21",
+      "tax": "12379.97"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2018-11-25",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "30361.88",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "70038.97",
+      "category": "super_reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "104416.88",
+      "net": "100400.85",
+      "rate": "4",
+      "tax": "4016.03"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2013-04-08",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "21661.20",
+      "category": "reduced"
+     },
+     {
+      "amount": "99362.01",
+      "category": "reduced"
+     },
+     {
+      "amount": "23320.50",
+      "category": "reduced"
+     },
+     {
+      "amount": "48494.91",
+      "category": "super_reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "158778.08",
+      "net": "144343.71",
+      "rate": "10",
+      "tax": "14434.37"
+     },
+     {
+      "gross": "50434.71",
+      "net": "48494.91",
+      "rate": "4",
+      "tax": "1939.80"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2025-05-10",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "3017.72",
+      "category": "general"
+     },
+     {
+      "amount": "8855.03",
+      "category": "reduced"
+     },
+     {
+      "amount": "92773.16",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "32019.69",
+      "category": "reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "3651.44",
+      "net": "3017.72",
+      "rate": "21",
+      "tax": "633.72"
+     },
+     {
+      "gross": "44962.19",
+      "net": "40874.72",
+      "rate": "10",
+      "tax": "4087.47"
+     },
+     {
+      "gross": "96484.09",
+      "net": "92773.16",
+      "rate": "4",
+      "tax": "3710.93"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2019-10-10",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "40051.19",
+      "category": "general"
+     },
+     {
+      "amount": "12806.22",
+      "category": "reduced"
+     },
+     {
+      "amount": "5930.07",
+      "category": "general"
+     },
+     {
+      "amount": "57584.89",
+      "category": "reduced"
+     },
+     {
+      "amount": "1933.80",
+      "category": "reduced"
+     },
+     {
+      "amount": "73063.03",
+      "category": "super_reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "55637.32",
+      "net": "45981.26",
+      "rate": "21",
+      "tax": "9656.06"
+     },
+     {
+      "gross": "79557.40",
+      "net": "72324.91",
+      "rate": "10",
+      "tax": "7232.49"
+     },
+     {
+      "gross": "75985.55",
+      "net": "73063.03",
+      "rate": "4",
+      "tax": "2922.52"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2024-10-26",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "7863.13",
+      "category": "general"
+     },
+     {
+      "amount": "24669.90",
+      "category": "reduced"
+     },
+     {
+      "amount": "37618.33",
+      "category": "super_reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "9514.39",
+      "net": "7863.13",
+      "rate": "21",
+      "tax": "1651.26"
+     },
+     {
+      "gross": "27136.89",
+      "net": "24669.90",
+      "rate": "10",
+      "tax": "2466.99"
+     },
+     {
+      "gross": "39123.06",
+      "net": "37618.33",
+      "rate": "4",
+      "tax": "1504.73"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2019-05-13",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "9707.40",
+      "category": "reduced"
+     },
+     {
+      "amount": "84645.01",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "17473.69",
+      "category": "reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "29899.20",
+      "net": "27181.09",
+      "rate": "10",
+      "tax": "2718.11"
+     },
+     {
+      "gross": "88030.81",
+      "net": "84645.01",
+      "rate": "4",
+      "tax": "3385.80"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2022-10-05",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "61331.23",
+      "category": "reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "67464.35",
+      "net": "61331.23",
+      "rate": "10",
+      "tax": "6133.12"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2025-10-25",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "68905.27",
+      "category": "general"
+     },
+     {
+      "amount": "12705.78",
+      "category": "reduced"
+     },
+     {
+      "amount": "95155.97",
+      "category": "super_reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "83375.38",
+      "net": "68905.27",
+      "rate": "21",
+      "tax": "14470.11"
+     },
+     {
+      "gross": "13976.36",
+      "net": "12705.78",
+      "rate": "10",
+      "tax": "1270.58"
+     },
+     {
+      "gross": "98962.21",
+      "net": "95155.97",
+      "rate": "4",
+      "tax": "3806.24"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2017-04-17",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "6818.82",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "69073.37",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "16584.75",
+      "category": "general"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "78927.88",
+      "net": "75892.19",
+      "rate": "4",
+      "tax": "3035.69"
+     },
+     {
+      "gross": "20067.55",
+      "net": "16584.75",
+      "rate": "21",
+      "tax": "3482.80"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2026-09-16",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "16508.49",
+      "category": "general"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "19975.27",
+      "net": "16508.49",
+      "rate": "21",
+      "tax": "3466.78"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2026-09-28",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "90405.97",
+      "category": "reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "99446.57",
+      "net": "90405.97",
+      "rate": "10",
+      "tax": "9040.60"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2013-08-26",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "32608.55",
+      "category": "general"
+     },
+     {
+      "amount": "93346.30",
+      "category": "general"
+     },
+     {
+      "amount": "79366.59",
+      "category": "reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "152405.37",
+      "net": "125954.85",
+      "rate": "21",
+      "tax": "26450.52"
+     },
+     {
+      "gross": "87303.25",
+      "net": "79366.59",
+      "rate": "10",
+      "tax": "7936.66"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2015-10-01",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "72281.73",
+      "category": "general"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "87460.89",
+      "net": "72281.73",
+      "rate": "21",
+      "tax": "15179.16"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2016-02-27",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "88135.78",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "58977.17",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "9503.67",
+      "category": "reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "152997.47",
+      "net": "147112.95",
+      "rate": "4",
+      "tax": "5884.52"
+     },
+     {
+      "gross": "10454.04",
+      "net": "9503.67",
+      "rate": "10",
+      "tax": "950.37"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2015-12-07",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "30347.57",
+      "category": "general"
+     },
+     {
+      "amount": "24183.72",
+      "category": "reduced"
+     },
+     {
+      "amount": "57451.83",
+      "category": "reduced"
+     },
+     {
+      "amount": "92318.63",
+      "category": "reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "36720.56",
+      "net": "30347.57",
+      "rate": "21",
+      "tax": "6372.99"
+     },
+     {
+      "gross": "191349.60",
+      "net": "173954.18",
+      "rate": "10",
+      "tax": "17395.42"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2014-04-22",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "55353.66",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "78800.27",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "49543.54",
+      "category": "general"
+     },
+     {
+      "amount": "96885.06",
+      "category": "reduced"
+     },
+     {
+      "amount": "29058.67",
+      "category": "general"
+     },
+     {
+      "amount": "29542.46",
+      "category": "reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "139520.09",
+      "net": "134153.93",
+      "rate": "4",
+      "tax": "5366.16"
+     },
+     {
+      "gross": "95108.67",
+      "net": "78602.21",
+      "rate": "21",
+      "tax": "16506.46"
+     },
+     {
+      "gross": "139070.27",
+      "net": "126427.52",
+      "rate": "10",
+      "tax": "12642.75"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2017-12-06",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "50009.53",
+      "category": "reduced"
+     },
+     {
+      "amount": "32686.59",
+      "category": "reduced"
+     },
+     {
+      "amount": "80527.27",
+      "category": "reduced"
+     },
+     {
+      "amount": "24944.94",
+      "category": "general"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "179545.73",
+      "net": "163223.39",
+      "rate": "10",
+      "tax": "16322.34"
+     },
+     {
+      "gross": "30183.38",
+      "net": "24944.94",
+      "rate": "21",
+      "tax": "5238.44"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2015-08-22",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "45746.77",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "58983.22",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "15829.00",
+      "category": "reduced"
+     },
+     {
+      "amount": "61451.58",
+      "category": "super_reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "172828.83",
+      "net": "166181.57",
+      "rate": "4",
+      "tax": "6647.26"
+     },
+     {
+      "gross": "17411.90",
+      "net": "15829.00",
+      "rate": "10",
+      "tax": "1582.90"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2014-07-08",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "33835.61",
+      "category": "general"
+     },
+     {
+      "amount": "95618.33",
+      "category": "reduced"
+     },
+     {
+      "amount": "52245.56",
+      "category": "general"
+     },
+     {
+      "amount": "40055.75",
+      "category": "reduced"
+     },
+     {
+      "amount": "37030.07",
+      "category": "super_reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "104158.22",
+      "net": "86081.17",
+      "rate": "21",
+      "tax": "18077.05"
+     },
+     {
+      "gross": "149241.49",
+      "net": "135674.08",
+      "rate": "10",
+      "tax": "13567.41"
+     },
+     {
+      "gross": "38511.27",
+      "net": "37030.07",
+      "rate": "4",
+      "tax": "1481.20"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2015-11-16",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "70939.86",
+      "category": "reduced"
+     },
+     {
+      "amount": "5372.25",
+      "category": "general"
+     },
+     {
+      "amount": "55648.64",
+      "category": "general"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "78033.85",
+      "net": "70939.86",
+      "rate": "10",
+      "tax": "7093.99"
+     },
+     {
+      "gross": "73835.28",
+      "net": "61020.89",
+      "rate": "21",
+      "tax": "12814.39"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2025-10-08",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "85738.03",
+      "category": "reduced"
+     },
+     {
+      "amount": "13566.03",
+      "category": "reduced"
+     },
+     {
+      "amount": "50126.90",
+      "category": "general"
+     },
+     {
+      "amount": "55938.36",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "39442.55",
+      "category": "general"
+     },
+     {
+      "amount": "28065.82",
+      "category": "reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "140106.87",
+      "net": "127369.88",
+      "rate": "10",
+      "tax": "12736.99"
+     },
+     {
+      "gross": "108379.03",
+      "net": "89569.45",
+      "rate": "21",
+      "tax": "18809.58"
+     },
+     {
+      "gross": "58175.89",
+      "net": "55938.36",
+      "rate": "4",
+      "tax": "2237.53"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2020-06-19",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "70705.29",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "19241.65",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "65932.30",
+      "category": "reduced"
+     },
+     {
+      "amount": "20573.50",
+      "category": "general"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "93544.82",
+      "net": "89946.94",
+      "rate": "4",
+      "tax": "3597.88"
+     },
+     {
+      "gross": "72525.53",
+      "net": "65932.30",
+      "rate": "10",
+      "tax": "6593.23"
+     },
+     {
+      "gross": "24893.94",
+      "net": "20573.50",
+      "rate": "21",
+      "tax": "4320.44"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2014-07-22",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "96241.12",
+      "category": "reduced"
+     },
+     {
+      "amount": "13576.27",
+      "category": "reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "120799.13",
+      "net": "109817.39",
+      "rate": "10",
+      "tax": "10981.74"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2022-07-13",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "86812.21",
+      "category": "reduced"
+     },
+     {
+      "amount": "68746.09",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "63373.90",
+      "category": "super_reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "95493.43",
+      "net": "86812.21",
+      "rate": "10",
+      "tax": "8681.22"
+     },
+     {
+      "gross": "137404.79",
+      "net": "132119.99",
+      "rate": "4",
+      "tax": "5284.80"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2024-04-11",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "39906.65",
+      "category": "general"
+     },
+     {
+      "amount": "90228.94",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "3001.35",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "66334.78",
+      "category": "general"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "128552.13",
+      "net": "106241.43",
+      "rate": "21",
+      "tax": "22310.70"
+     },
+     {
+      "gross": "96959.50",
+      "net": "93230.29",
+      "rate": "4",
+      "tax": "3729.21"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2018-03-05",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "78490.33",
+      "category": "super_reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "81629.94",
+      "net": "78490.33",
+      "rate": "4",
+      "tax": "3139.61"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2014-08-20",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "68970.28",
+      "category": "reduced"
+     },
+     {
+      "amount": "30628.95",
+      "category": "super_reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "75867.31",
+      "net": "68970.28",
+      "rate": "10",
+      "tax": "6897.03"
+     },
+     {
+      "gross": "31854.11",
+      "net": "30628.95",
+      "rate": "4",
+      "tax": "1225.16"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2025-06-15",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "98595.84",
+      "category": "reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "108455.42",
+      "net": "98595.84",
+      "rate": "10",
+      "tax": "9859.58"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2021-06-05",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "46188.93",
+      "category": "reduced"
+     },
+     {
+      "amount": "3336.10",
+      "category": "general"
+     },
+     {
+      "amount": "76371.70",
+      "category": "general"
+     },
+     {
+      "amount": "3365.13",
+      "category": "reduced"
+     },
+     {
+      "amount": "6252.57",
+      "category": "reduced"
+     },
+     {
+      "amount": "82063.58",
+      "category": "reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "151657.23",
+      "net": "137870.21",
+      "rate": "10",
+      "tax": "13787.02"
+     },
+     {
+      "gross": "96446.44",
+      "net": "79707.80",
+      "rate": "21",
+      "tax": "16738.64"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2021-10-15",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "52604.14",
+      "category": "super_reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "54708.31",
+      "net": "52604.14",
+      "rate": "4",
+      "tax": "2104.17"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2017-02-09",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "99362.86",
+      "category": "general"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "120229.06",
+      "net": "99362.86",
+      "rate": "21",
+      "tax": "20866.20"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2022-06-10",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "59953.64",
+      "category": "reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "65949.00",
+      "net": "59953.64",
+      "rate": "10",
+      "tax": "5995.36"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2023-04-20",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "74067.31",
+      "category": "general"
+     },
+     {
+      "amount": "47395.13",
+      "category": "reduced"
+     },
+     {
+      "amount": "2774.66",
+      "category": "reduced"
+     },
+     {
+      "amount": "19624.83",
+      "category": "reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "89621.45",
+      "net": "74067.31",
+      "rate": "21",
+      "tax": "15554.14"
+     },
+     {
+      "gross": "76774.08",
+      "net": "69794.62",
+      "rate": "10",
+      "tax": "6979.46"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2012-11-05",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "99127.86",
+      "category": "general"
+     },
+     {
+      "amount": "37834.24",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "94498.05",
+      "category": "general"
+     },
+     {
+      "amount": "12879.08",
+      "category": "general"
+     },
+     {
+      "amount": "42217.89",
+      "category": "super_reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "249871.04",
+      "net": "206504.99",
+      "rate": "21",
+      "tax": "43366.05"
+     },
+     {
+      "gross": "83254.22",
+      "net": "80052.13",
+      "rate": "4",
+      "tax": "3202.09"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2026-02-08",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "30664.33",
+      "category": "general"
+     },
+     {
+      "amount": "62952.35",
+      "category": "reduced"
+     },
+     {
+      "amount": "67626.12",
+      "category": "super_reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "37103.84",
+      "net": "30664.33",
+      "rate": "21",
+      "tax": "6439.51"
+     },
+     {
+      "gross": "69247.59",
+      "net": "62952.35",
+      "rate": "10",
+      "tax": "6295.24"
+     },
+     {
+      "gross": "70331.16",
+      "net": "67626.12",
+      "rate": "4",
+      "tax": "2705.04"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2026-02-02",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "84610.49",
+      "category": "super_reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "87994.91",
+      "net": "84610.49",
+      "rate": "4",
+      "tax": "3384.42"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2024-03-19",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "59945.81",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "68157.90",
+      "category": "general"
+     },
+     {
+      "amount": "33777.96",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "4787.55",
+      "category": "general"
+     },
+     {
+      "amount": "59409.66",
+      "category": "general"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "97472.72",
+      "net": "93723.77",
+      "rate": "4",
+      "tax": "3748.95"
+     },
+     {
+      "gross": "160149.68",
+      "net": "132355.11",
+      "rate": "21",
+      "tax": "27794.57"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2012-11-20",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "19978.63",
+      "category": "general"
+     },
+     {
+      "amount": "18173.62",
+      "category": "general"
+     },
+     {
+      "amount": "73303.64",
+      "category": "general"
+     },
+     {
+      "amount": "58517.74",
+      "category": "reduced"
+     },
+     {
+      "amount": "43481.64",
+      "category": "general"
+     },
+     {
+      "amount": "36332.74",
+      "category": "reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "187474.41",
+      "net": "154937.53",
+      "rate": "21",
+      "tax": "32536.88"
+     },
+     {
+      "gross": "104335.53",
+      "net": "94850.48",
+      "rate": "10",
+      "tax": "9485.05"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2019-01-16",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "42417.19",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "83042.37",
+      "category": "super_reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "130477.94",
+      "net": "125459.56",
+      "rate": "4",
+      "tax": "5018.38"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2017-10-07",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "19837.64",
+      "category": "reduced"
+     },
+     {
+      "amount": "60921.10",
+      "category": "general"
+     },
+     {
+      "amount": "20917.25",
+      "category": "general"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "21821.40",
+      "net": "19837.64",
+      "rate": "10",
+      "tax": "1983.76"
+     },
+     {
+      "gross": "99024.40",
+      "net": "81838.35",
+      "rate": "21",
+      "tax": "17186.05"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2017-01-05",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "17460.25",
+      "category": "reduced"
+     },
+     {
+      "amount": "64806.12",
+      "category": "reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "90493.01",
+      "net": "82266.37",
+      "rate": "10",
+      "tax": "8226.64"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2012-10-30",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "35721.31",
+      "category": "general"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "43222.79",
+      "net": "35721.31",
+      "rate": "21",
+      "tax": "7501.48"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2021-11-16",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "38263.41",
+      "category": "super_reduced"
+     },
+     {
+      "amount": "81364.19",
+      "category": "general"
+     },
+     {
+      "amount": "82256.66",
+      "category": "reduced"
+     },
+     {
+      "amount": "2254.90",
+      "category": "reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "39793.95",
+      "net": "38263.41",
+      "rate": "4",
+      "tax": "1530.54"
+     },
+     {
+      "gross": "98450.67",
+      "net": "81364.19",
+      "rate": "21",
+      "tax": "17086.48"
+     },
+     {
+      "gross": "92962.72",
+      "net": "84511.56",
+      "rate": "10",
+      "tax": "8451.16"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2026-11-30",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "19639.52",
+      "category": "general"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "23763.82",
+      "net": "19639.52",
+      "rate": "21",
+      "tax": "4124.30"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "21",
+      "tax": ""
+     }
+    ]
+   }
+  },
+  {
+   "item": {
+    "date": "2023-02-03",
+    "includes_tax": false,
+    "lines": [
+     {
+      "amount": "76639.71",
+      "category": "reduced"
+     },
+     {
+      "amount": "88964.12",
+      "category": "super_reduced"
+     }
+    ]
+   },
+   "result": {
+    "by_rate": [
+     {
+      "gross": "84303.68",
+      "net": "76639.71",
+      "rate": "10",
+      "tax": "7663.97"
+     },
+     {
+      "gross": "92522.68",
+      "net": "88964.12",
+      "rate": "4",
+      "tax": "3558.56"
+     }
+    ],
+    "lines": [
+     {
+      "gross": "",
+      "net": "",
+      "rate": "10",
+      "tax": ""
+     },
+     {
+      "gross": "",
+      "net": "",
+      "rate": "4",
+      "tax": ""
+     }
+    ]
+   }
+  }
+ ]
+}

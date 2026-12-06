@@ -18,8 +18,17 @@ const unit = 1_000_000
 
 var errRange = errors.New("amount out of range")
 
+// maxMoney is 999999999999.99, the largest amount of the ProblemCode amount in contract/openapi.yaml v0.1.0; a
+// document's lines may add up to no more.
+const maxMoney = Dec(999_999_999_999_990_000)
+
 func ParseMoney(s string) (Dec, bool) {
 	return parseDec(s, 2)
+}
+
+// ParseRate reads a percentage with up to four decimals, the precision Dec keeps exact (see Dec).
+func ParseRate(s string) (Dec, bool) {
+	return parseDec(s, 4)
 }
 
 func ParseDec(s string) (Dec, bool) {

@@ -1,1880 +1,902 @@
 {
  "operation": "calculateContributions",
- "note": "España, Régimen General: la Orden de cotización de cada año (Orden PJC/178/2025, Orden PJC/297/2026)；bases entre el mínimo del grupo y el máximo, base de contingencias profesionales con el tope mínimo del artículo 2.2, cotización adicional de solidaridad por tramos sobre el exceso；cada línea redondeada al céntimo. Los valores esperados los calcula una implementación independiente con Decimal.",
+ "note": "西班牙 Régimen General 的月度社会保险缴费：Orden PJC/178/2025（2025 年）与 Orden PJC/297/2026（2026 年）的 bases、topes 与 tipos，含 mecanismo de equidad intergeneracional 与 cotización adicional de solidaridad。没有找到可用的官方算例，期望值全部由独立的参照实现按两份 Orden 计算（source 为 reference）。",
+ "echo": [
+  "rules",
+  "rules_version"
+ ],
  "cases": [
   {
-   "params": {
-    "country": "ES"
-   },
+   "employee": "130.00",
+   "employer": "643.00",
    "item": {
+    "contract": "indefinite",
     "date": "2026-01-31",
-    "scheme": "general",
     "group": 7,
     "remuneration": "2000.00",
-    "contract": "indefinite",
+    "scheme": "general",
     "work_injury_rate": "1.5"
    },
-   "note": "Orden PJC/297/2026 artículos 3, 4 y 33：grupo 7，contrato indefinido，entre la base mínima y la máxima",
-   "valid": true,
-   "problems": [],
    "lines": [
     {
-     "concept": "common",
      "base": "2000.00",
-     "employer_rate": "23.6",
+     "concept": "common",
+     "employee": "94.00",
      "employee_rate": "4.7",
      "employer": "472.00",
-     "employee": "94.00"
+     "employer_rate": "23.6"
     },
     {
-     "concept": "intergenerational_equity",
      "base": "2000.00",
-     "employer_rate": "0.75",
+     "concept": "intergenerational_equity",
+     "employee": "3.00",
      "employee_rate": "0.15",
      "employer": "15.00",
-     "employee": "3.00"
+     "employer_rate": "0.75"
     },
     {
-     "concept": "work_injury",
      "base": "2000.00",
-     "employer_rate": "1.5",
+     "concept": "work_injury",
+     "employee": "0.00",
      "employee_rate": "0",
      "employer": "30.00",
-     "employee": "0.00"
+     "employer_rate": "1.5"
     },
     {
-     "concept": "unemployment",
      "base": "2000.00",
-     "employer_rate": "5.5",
+     "concept": "unemployment",
+     "employee": "31.00",
      "employee_rate": "1.55",
      "employer": "110.00",
-     "employee": "31.00"
+     "employer_rate": "5.5"
     },
     {
-     "concept": "wage_guarantee",
      "base": "2000.00",
-     "employer_rate": "0.2",
+     "concept": "wage_guarantee",
+     "employee": "0.00",
      "employee_rate": "0",
      "employer": "4.00",
-     "employee": "0.00"
+     "employer_rate": "0.2"
     },
     {
-     "concept": "training",
      "base": "2000.00",
-     "employer_rate": "0.6",
+     "concept": "training",
+     "employee": "2.00",
      "employee_rate": "0.1",
      "employer": "12.00",
-     "employee": "2.00"
+     "employer_rate": "0.6"
     }
    ],
-   "employer": "643.00",
-   "employee": "130.00",
-   "rules": [
-    {
-     "rule": "ss.general.base_group_7",
-     "region": "",
-     "valid_from": "2026-01-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
-      }
-     ]
-    },
-    {
-     "rule": "ss.general.professional_base",
-     "region": "",
-     "valid_from": "2026-01-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
-      }
-     ]
-    },
-    {
-     "rule": "ss.general.common",
-     "region": "",
-     "valid_from": "2026-01-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
-      }
-     ]
-    },
-    {
-     "rule": "ss.general.intergenerational_equity",
-     "region": "",
-     "valid_from": "2026-01-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
-      }
-     ]
-    },
-    {
-     "rule": "ss.general.unemployment_indefinite",
-     "region": "",
-     "valid_from": "2026-01-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
-      }
-     ]
-    },
-    {
-     "rule": "ss.general.wage_guarantee",
-     "region": "",
-     "valid_from": "2026-01-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
-      }
-     ]
-    },
-    {
-     "rule": "ss.general.training",
-     "region": "",
-     "valid_from": "2026-01-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
-      }
-     ]
-    },
-    {
-     "rule": "ss.general.solidarity",
-     "region": "",
-     "valid_from": "2026-01-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
-      }
-     ]
-    }
-   ],
-   "rules_version": "2026.12.06.2"
-  },
-  {
+   "note": "Orden PJC/297/2026 artículos 3、4、16、33：grupo 7、contrato indefinido，2000.00 在 base mínima 1424.40 与 base máxima 5101.20 之间，各项的 base 都是 2000.00",
    "params": {
     "country": "ES"
    },
+   "problems": [],
+   "source": "reference",
+   "valid": true
+  },
+  {
+   "employee": "121.23",
+   "employer": "601.39",
    "item": {
+    "contract": "indefinite",
     "date": "2026-03-31",
-    "scheme": "general",
     "group": 1,
     "remuneration": "1500.00",
-    "contract": "indefinite",
+    "scheme": "general",
     "work_injury_rate": "1.5"
    },
-   "note": "Orden PJC/297/2026：remuneración por debajo de la base mínima del grupo 1；la base de contingencias profesionales usa el tope mínimo del artículo 2.2",
-   "valid": true,
-   "problems": [],
    "lines": [
     {
-     "concept": "common",
      "base": "1989.30",
-     "employer_rate": "23.6",
+     "concept": "common",
+     "employee": "93.50",
      "employee_rate": "4.7",
      "employer": "469.47",
-     "employee": "93.50"
+     "employer_rate": "23.6"
     },
     {
-     "concept": "intergenerational_equity",
      "base": "1989.30",
-     "employer_rate": "0.75",
+     "concept": "intergenerational_equity",
+     "employee": "2.98",
      "employee_rate": "0.15",
      "employer": "14.92",
-     "employee": "2.98"
+     "employer_rate": "0.75"
     },
     {
-     "concept": "work_injury",
      "base": "1500.00",
-     "employer_rate": "1.5",
+     "concept": "work_injury",
+     "employee": "0.00",
      "employee_rate": "0",
      "employer": "22.50",
-     "employee": "0.00"
+     "employer_rate": "1.5"
     },
     {
-     "concept": "unemployment",
      "base": "1500.00",
-     "employer_rate": "5.5",
+     "concept": "unemployment",
+     "employee": "23.25",
      "employee_rate": "1.55",
      "employer": "82.50",
-     "employee": "23.25"
+     "employer_rate": "5.5"
     },
     {
-     "concept": "wage_guarantee",
      "base": "1500.00",
-     "employer_rate": "0.2",
+     "concept": "wage_guarantee",
+     "employee": "0.00",
      "employee_rate": "0",
      "employer": "3.00",
-     "employee": "0.00"
+     "employer_rate": "0.2"
     },
     {
-     "concept": "training",
      "base": "1500.00",
-     "employer_rate": "0.6",
+     "concept": "training",
+     "employee": "1.50",
      "employee_rate": "0.1",
      "employer": "9.00",
-     "employee": "1.50"
+     "employer_rate": "0.6"
     }
    ],
-   "employer": "601.39",
-   "employee": "121.23",
-   "rules": [
-    {
-     "rule": "ss.general.base_group_1",
-     "region": "",
-     "valid_from": "2026-01-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
-      }
-     ]
-    },
-    {
-     "rule": "ss.general.professional_base",
-     "region": "",
-     "valid_from": "2026-01-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
-      }
-     ]
-    },
-    {
-     "rule": "ss.general.common",
-     "region": "",
-     "valid_from": "2026-01-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
-      }
-     ]
-    },
-    {
-     "rule": "ss.general.intergenerational_equity",
-     "region": "",
-     "valid_from": "2026-01-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
-      }
-     ]
-    },
-    {
-     "rule": "ss.general.unemployment_indefinite",
-     "region": "",
-     "valid_from": "2026-01-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
-      }
-     ]
-    },
-    {
-     "rule": "ss.general.wage_guarantee",
-     "region": "",
-     "valid_from": "2026-01-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
-      }
-     ]
-    },
-    {
-     "rule": "ss.general.training",
-     "region": "",
-     "valid_from": "2026-01-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
-      }
-     ]
-    },
-    {
-     "rule": "ss.general.solidarity",
-     "region": "",
-     "valid_from": "2026-01-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
-      }
-     ]
-    }
-   ],
-   "rules_version": "2026.12.06.2"
-  },
-  {
+   "note": "Orden PJC/297/2026：低于 grupo 1 的 base mínima 1989.30，contingencias comunes 与 equidad intergeneracional 按 1989.30；contingencias profesionales 的 base 只受 artículo 2.2 的 tope mínimo 1424.40 限制，仍是 1500.00",
    "params": {
     "country": "ES"
    },
+   "problems": [],
+   "source": "reference",
+   "valid": true
+  },
+  {
+   "employee": "117.94",
+   "employer": "640.09",
    "item": {
+    "contract": "temporary",
     "date": "2026-06-30",
-    "scheme": "general",
     "group": 3,
     "remuneration": "1800.55",
-    "contract": "temporary",
+    "scheme": "general",
     "work_injury_rate": "3.7"
    },
-   "note": "Orden PJC/297/2026：contrato de duración determinada, desempleo 6,70 + 1,60",
-   "valid": true,
-   "problems": [],
    "lines": [
     {
-     "concept": "common",
      "base": "1800.55",
-     "employer_rate": "23.6",
+     "concept": "common",
+     "employee": "84.63",
      "employee_rate": "4.7",
      "employer": "424.93",
-     "employee": "84.63"
+     "employer_rate": "23.6"
     },
     {
-     "concept": "intergenerational_equity",
      "base": "1800.55",
-     "employer_rate": "0.75",
+     "concept": "intergenerational_equity",
+     "employee": "2.70",
      "employee_rate": "0.15",
      "employer": "13.50",
-     "employee": "2.70"
+     "employer_rate": "0.75"
     },
     {
-     "concept": "work_injury",
      "base": "1800.55",
-     "employer_rate": "3.7",
+     "concept": "work_injury",
+     "employee": "0.00",
      "employee_rate": "0",
      "employer": "66.62",
-     "employee": "0.00"
+     "employer_rate": "3.7"
     },
     {
-     "concept": "unemployment",
      "base": "1800.55",
-     "employer_rate": "6.7",
+     "concept": "unemployment",
+     "employee": "28.81",
      "employee_rate": "1.6",
      "employer": "120.64",
-     "employee": "28.81"
+     "employer_rate": "6.7"
     },
     {
-     "concept": "wage_guarantee",
      "base": "1800.55",
-     "employer_rate": "0.2",
+     "concept": "wage_guarantee",
+     "employee": "0.00",
      "employee_rate": "0",
      "employer": "3.60",
-     "employee": "0.00"
+     "employer_rate": "0.2"
     },
     {
-     "concept": "training",
      "base": "1800.55",
-     "employer_rate": "0.6",
+     "concept": "training",
+     "employee": "1.80",
      "employee_rate": "0.1",
      "employer": "10.80",
-     "employee": "1.80"
+     "employer_rate": "0.6"
     }
    ],
-   "employer": "640.09",
-   "employee": "117.94",
-   "rules": [
-    {
-     "rule": "ss.general.base_group_3",
-     "region": "",
-     "valid_from": "2026-01-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
-      }
-     ]
-    },
-    {
-     "rule": "ss.general.professional_base",
-     "region": "",
-     "valid_from": "2026-01-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
-      }
-     ]
-    },
-    {
-     "rule": "ss.general.common",
-     "region": "",
-     "valid_from": "2026-01-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
-      }
-     ]
-    },
-    {
-     "rule": "ss.general.intergenerational_equity",
-     "region": "",
-     "valid_from": "2026-01-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
-      }
-     ]
-    },
-    {
-     "rule": "ss.general.unemployment_temporary",
-     "region": "",
-     "valid_from": "2026-01-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
-      }
-     ]
-    },
-    {
-     "rule": "ss.general.wage_guarantee",
-     "region": "",
-     "valid_from": "2026-01-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
-      }
-     ]
-    },
-    {
-     "rule": "ss.general.training",
-     "region": "",
-     "valid_from": "2026-01-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
-      }
-     ]
-    },
-    {
-     "rule": "ss.general.solidarity",
-     "region": "",
-     "valid_from": "2026-01-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
-      }
-     ]
-    }
-   ],
-   "rules_version": "2026.12.06.2"
-  },
-  {
+   "note": "Orden PJC/297/2026 artículo 33.2：contrato de duración determinada，desempleo 6.70 + 1.60",
    "params": {
     "country": "ES"
    },
+   "problems": [],
+   "source": "reference",
+   "valid": true
+  },
+  {
+   "employee": "340.08",
+   "employer": "1682.61",
    "item": {
+    "contract": "indefinite",
     "date": "2026-12-31",
-    "scheme": "general",
     "group": 1,
     "remuneration": "9000.00",
-    "contract": "indefinite",
+    "scheme": "general",
     "work_injury_rate": "1.5"
    },
-   "note": "Orden PJC/297/2026：por encima de la base máxima, cotización adicional de solidaridad en los tres tramos",
-   "valid": true,
-   "problems": [],
    "lines": [
     {
-     "concept": "common",
      "base": "5101.20",
-     "employer_rate": "23.6",
+     "concept": "common",
+     "employee": "239.76",
      "employee_rate": "4.7",
      "employer": "1203.88",
-     "employee": "239.76"
+     "employer_rate": "23.6"
     },
     {
-     "concept": "intergenerational_equity",
      "base": "5101.20",
-     "employer_rate": "0.75",
+     "concept": "intergenerational_equity",
+     "employee": "7.65",
      "employee_rate": "0.15",
      "employer": "38.26",
-     "employee": "7.65"
+     "employer_rate": "0.75"
     },
     {
-     "concept": "work_injury",
      "base": "5101.20",
-     "employer_rate": "1.5",
+     "concept": "work_injury",
+     "employee": "0.00",
      "employee_rate": "0",
      "employer": "76.52",
-     "employee": "0.00"
+     "employer_rate": "1.5"
     },
     {
-     "concept": "unemployment",
      "base": "5101.20",
-     "employer_rate": "5.5",
+     "concept": "unemployment",
+     "employee": "79.07",
      "employee_rate": "1.55",
      "employer": "280.57",
-     "employee": "79.07"
+     "employer_rate": "5.5"
     },
     {
-     "concept": "wage_guarantee",
      "base": "5101.20",
-     "employer_rate": "0.2",
+     "concept": "wage_guarantee",
+     "employee": "0.00",
      "employee_rate": "0",
      "employer": "10.20",
-     "employee": "0.00"
+     "employer_rate": "0.2"
     },
     {
-     "concept": "training",
      "base": "5101.20",
-     "employer_rate": "0.6",
+     "concept": "training",
+     "employee": "5.10",
      "employee_rate": "0.1",
      "employer": "30.61",
-     "employee": "5.10"
+     "employer_rate": "0.6"
     },
     {
-     "concept": "solidarity",
      "base": "510.12",
-     "employer_rate": "0.96",
+     "concept": "solidarity",
+     "employee": "0.97",
      "employee_rate": "0.19",
      "employer": "4.90",
-     "employee": "0.97"
+     "employer_rate": "0.96"
     },
     {
-     "concept": "solidarity",
      "base": "2040.48",
-     "employer_rate": "1.04",
+     "concept": "solidarity",
+     "employee": "4.29",
      "employee_rate": "0.21",
      "employer": "21.22",
-     "employee": "4.29"
+     "employer_rate": "1.04"
     },
     {
-     "concept": "solidarity",
      "base": "1348.20",
-     "employer_rate": "1.22",
+     "concept": "solidarity",
+     "employee": "3.24",
      "employee_rate": "0.24",
      "employer": "16.45",
-     "employee": "3.24"
+     "employer_rate": "1.22"
     }
    ],
-   "employer": "1682.61",
-   "employee": "340.08",
-   "rules": [
-    {
-     "rule": "ss.general.base_group_1",
-     "region": "",
-     "valid_from": "2026-01-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
-      }
-     ]
-    },
-    {
-     "rule": "ss.general.professional_base",
-     "region": "",
-     "valid_from": "2026-01-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
-      }
-     ]
-    },
-    {
-     "rule": "ss.general.common",
-     "region": "",
-     "valid_from": "2026-01-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
-      }
-     ]
-    },
-    {
-     "rule": "ss.general.intergenerational_equity",
-     "region": "",
-     "valid_from": "2026-01-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
-      }
-     ]
-    },
-    {
-     "rule": "ss.general.unemployment_indefinite",
-     "region": "",
-     "valid_from": "2026-01-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
-      }
-     ]
-    },
-    {
-     "rule": "ss.general.wage_guarantee",
-     "region": "",
-     "valid_from": "2026-01-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
-      }
-     ]
-    },
-    {
-     "rule": "ss.general.training",
-     "region": "",
-     "valid_from": "2026-01-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
-      }
-     ]
-    },
-    {
-     "rule": "ss.general.solidarity",
-     "region": "",
-     "valid_from": "2026-01-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
-      }
-     ]
-    }
-   ],
-   "rules_version": "2026.12.06.2"
-  },
-  {
+   "note": "Orden PJC/297/2026 artículo 17：超过 base máxima 5101.20，solidaridad 三段：510.12（至 5611.32）、2040.48（至 7651.80）、1348.20",
    "params": {
     "country": "ES"
    },
+   "problems": [],
+   "source": "reference",
+   "valid": true
+  },
+  {
+   "employee": "332.34",
+   "employer": "1643.87",
    "item": {
+    "contract": "indefinite",
     "date": "2026-12-31",
-    "scheme": "general",
     "group": 1,
     "remuneration": "5500.00",
-    "contract": "indefinite",
+    "scheme": "general",
     "work_injury_rate": "1.5"
    },
-   "note": "Orden PJC/297/2026：solo el primer tramo de solidaridad",
-   "valid": true,
-   "problems": [],
    "lines": [
     {
-     "concept": "common",
      "base": "5101.20",
-     "employer_rate": "23.6",
+     "concept": "common",
+     "employee": "239.76",
      "employee_rate": "4.7",
      "employer": "1203.88",
-     "employee": "239.76"
+     "employer_rate": "23.6"
     },
     {
-     "concept": "intergenerational_equity",
      "base": "5101.20",
-     "employer_rate": "0.75",
+     "concept": "intergenerational_equity",
+     "employee": "7.65",
      "employee_rate": "0.15",
      "employer": "38.26",
-     "employee": "7.65"
+     "employer_rate": "0.75"
     },
     {
-     "concept": "work_injury",
      "base": "5101.20",
-     "employer_rate": "1.5",
+     "concept": "work_injury",
+     "employee": "0.00",
      "employee_rate": "0",
      "employer": "76.52",
-     "employee": "0.00"
+     "employer_rate": "1.5"
     },
     {
-     "concept": "unemployment",
      "base": "5101.20",
-     "employer_rate": "5.5",
+     "concept": "unemployment",
+     "employee": "79.07",
      "employee_rate": "1.55",
      "employer": "280.57",
-     "employee": "79.07"
+     "employer_rate": "5.5"
     },
     {
-     "concept": "wage_guarantee",
      "base": "5101.20",
-     "employer_rate": "0.2",
+     "concept": "wage_guarantee",
+     "employee": "0.00",
      "employee_rate": "0",
      "employer": "10.20",
-     "employee": "0.00"
+     "employer_rate": "0.2"
     },
     {
-     "concept": "training",
      "base": "5101.20",
-     "employer_rate": "0.6",
+     "concept": "training",
+     "employee": "5.10",
      "employee_rate": "0.1",
      "employer": "30.61",
-     "employee": "5.10"
+     "employer_rate": "0.6"
     },
     {
-     "concept": "solidarity",
      "base": "398.80",
-     "employer_rate": "0.96",
+     "concept": "solidarity",
+     "employee": "0.76",
      "employee_rate": "0.19",
      "employer": "3.83",
-     "employee": "0.76"
+     "employer_rate": "0.96"
     }
    ],
-   "employer": "1643.87",
-   "employee": "332.34",
-   "rules": [
-    {
-     "rule": "ss.general.base_group_1",
-     "region": "",
-     "valid_from": "2026-01-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
-      }
-     ]
-    },
-    {
-     "rule": "ss.general.professional_base",
-     "region": "",
-     "valid_from": "2026-01-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
-      }
-     ]
-    },
-    {
-     "rule": "ss.general.common",
-     "region": "",
-     "valid_from": "2026-01-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
-      }
-     ]
-    },
-    {
-     "rule": "ss.general.intergenerational_equity",
-     "region": "",
-     "valid_from": "2026-01-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
-      }
-     ]
-    },
-    {
-     "rule": "ss.general.unemployment_indefinite",
-     "region": "",
-     "valid_from": "2026-01-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
-      }
-     ]
-    },
-    {
-     "rule": "ss.general.wage_guarantee",
-     "region": "",
-     "valid_from": "2026-01-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
-      }
-     ]
-    },
-    {
-     "rule": "ss.general.training",
-     "region": "",
-     "valid_from": "2026-01-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
-      }
-     ]
-    },
-    {
-     "rule": "ss.general.solidarity",
-     "region": "",
-     "valid_from": "2026-01-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
-      }
-     ]
-    }
-   ],
-   "rules_version": "2026.12.06.2"
-  },
-  {
+   "note": "Orden PJC/297/2026 artículo 17：只有第一段 solidaridad，5500.00 − 5101.20 = 398.80",
    "params": {
     "country": "ES"
    },
+   "problems": [],
+   "source": "reference",
+   "valid": true
+  },
+  {
+   "employee": "104.00",
+   "employer": "597.60",
    "item": {
+    "contract": "indefinite",
     "date": "2026-04-30",
-    "scheme": "general",
+    "days": 30,
     "group": 9,
     "remuneration": "1600.00",
-    "contract": "indefinite",
-    "work_injury_rate": "6.7",
-    "days": 30
+    "scheme": "general",
+    "work_injury_rate": "6.7"
    },
-   "note": "Orden PJC/297/2026：grupo 9 con bases diarias, 30 días",
-   "valid": true,
-   "problems": [],
    "lines": [
     {
-     "concept": "common",
      "base": "1600.00",
-     "employer_rate": "23.6",
+     "concept": "common",
+     "employee": "75.20",
      "employee_rate": "4.7",
      "employer": "377.60",
-     "employee": "75.20"
+     "employer_rate": "23.6"
     },
     {
-     "concept": "intergenerational_equity",
      "base": "1600.00",
-     "employer_rate": "0.75",
+     "concept": "intergenerational_equity",
+     "employee": "2.40",
      "employee_rate": "0.15",
      "employer": "12.00",
-     "employee": "2.40"
+     "employer_rate": "0.75"
     },
     {
-     "concept": "work_injury",
      "base": "1600.00",
-     "employer_rate": "6.7",
+     "concept": "work_injury",
+     "employee": "0.00",
      "employee_rate": "0",
      "employer": "107.20",
-     "employee": "0.00"
+     "employer_rate": "6.7"
     },
     {
-     "concept": "unemployment",
      "base": "1600.00",
-     "employer_rate": "5.5",
+     "concept": "unemployment",
+     "employee": "24.80",
      "employee_rate": "1.55",
      "employer": "88.00",
-     "employee": "24.80"
+     "employer_rate": "5.5"
     },
     {
-     "concept": "wage_guarantee",
      "base": "1600.00",
-     "employer_rate": "0.2",
+     "concept": "wage_guarantee",
+     "employee": "0.00",
      "employee_rate": "0",
      "employer": "3.20",
-     "employee": "0.00"
+     "employer_rate": "0.2"
     },
     {
-     "concept": "training",
      "base": "1600.00",
-     "employer_rate": "0.6",
+     "concept": "training",
+     "employee": "1.60",
      "employee_rate": "0.1",
      "employer": "9.60",
-     "employee": "1.60"
+     "employer_rate": "0.6"
     }
    ],
-   "employer": "597.60",
-   "employee": "104.00",
-   "rules": [
-    {
-     "rule": "ss.general.base_group_9",
-     "region": "",
-     "valid_from": "2026-01-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
-      }
-     ]
-    },
-    {
-     "rule": "ss.general.professional_base",
-     "region": "",
-     "valid_from": "2026-01-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
-      }
-     ]
-    },
-    {
-     "rule": "ss.general.common",
-     "region": "",
-     "valid_from": "2026-01-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
-      }
-     ]
-    },
-    {
-     "rule": "ss.general.intergenerational_equity",
-     "region": "",
-     "valid_from": "2026-01-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
-      }
-     ]
-    },
-    {
-     "rule": "ss.general.unemployment_indefinite",
-     "region": "",
-     "valid_from": "2026-01-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
-      }
-     ]
-    },
-    {
-     "rule": "ss.general.wage_guarantee",
-     "region": "",
-     "valid_from": "2026-01-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
-      }
-     ]
-    },
-    {
-     "rule": "ss.general.training",
-     "region": "",
-     "valid_from": "2026-01-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
-      }
-     ]
-    },
-    {
-     "rule": "ss.general.solidarity",
-     "region": "",
-     "valid_from": "2026-01-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
-      }
-     ]
-    }
-   ],
-   "rules_version": "2026.12.06.2"
-  },
-  {
+   "note": "Orden PJC/297/2026 artículo 3：grupo 9 按日 base，30 天的 base mínima 47.48 × 30 = 1424.40，1600.00 在范围内",
    "params": {
     "country": "ES"
    },
+   "problems": [],
+   "source": "reference",
+   "valid": true
+  },
+  {
+   "employee": "46.65",
+   "employer": "237.51",
    "item": {
+    "contract": "temporary",
     "date": "2026-05-31",
-    "scheme": "general",
+    "days": 15,
     "group": 11,
     "remuneration": "500.00",
-    "contract": "temporary",
-    "work_injury_rate": "1.5",
-    "days": 15
+    "scheme": "general",
+    "work_injury_rate": "1.5"
    },
-   "note": "Orden PJC/297/2026：grupo 11 con bases diarias, 15 días, por debajo del mínimo",
-   "valid": true,
-   "problems": [],
    "lines": [
     {
-     "concept": "common",
      "base": "712.20",
-     "employer_rate": "23.6",
+     "concept": "common",
+     "employee": "33.47",
      "employee_rate": "4.7",
      "employer": "168.08",
-     "employee": "33.47"
+     "employer_rate": "23.6"
     },
     {
-     "concept": "intergenerational_equity",
      "base": "712.20",
-     "employer_rate": "0.75",
+     "concept": "intergenerational_equity",
+     "employee": "1.07",
      "employee_rate": "0.15",
      "employer": "5.34",
-     "employee": "1.07"
+     "employer_rate": "0.75"
     },
     {
-     "concept": "work_injury",
      "base": "712.20",
-     "employer_rate": "1.5",
+     "concept": "work_injury",
+     "employee": "0.00",
      "employee_rate": "0",
      "employer": "10.68",
-     "employee": "0.00"
+     "employer_rate": "1.5"
     },
     {
-     "concept": "unemployment",
      "base": "712.20",
-     "employer_rate": "6.7",
+     "concept": "unemployment",
+     "employee": "11.40",
      "employee_rate": "1.6",
      "employer": "47.72",
-     "employee": "11.40"
+     "employer_rate": "6.7"
     },
     {
-     "concept": "wage_guarantee",
      "base": "712.20",
-     "employer_rate": "0.2",
+     "concept": "wage_guarantee",
+     "employee": "0.00",
      "employee_rate": "0",
      "employer": "1.42",
-     "employee": "0.00"
+     "employer_rate": "0.2"
     },
     {
-     "concept": "training",
      "base": "712.20",
-     "employer_rate": "0.6",
+     "concept": "training",
+     "employee": "0.71",
      "employee_rate": "0.1",
      "employer": "4.27",
-     "employee": "0.71"
+     "employer_rate": "0.6"
     }
    ],
-   "employer": "237.51",
-   "employee": "46.65",
-   "rules": [
-    {
-     "rule": "ss.general.base_group_11",
-     "region": "",
-     "valid_from": "2026-01-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
-      }
-     ]
-    },
-    {
-     "rule": "ss.general.professional_base",
-     "region": "",
-     "valid_from": "2026-01-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
-      }
-     ]
-    },
-    {
-     "rule": "ss.general.common",
-     "region": "",
-     "valid_from": "2026-01-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
-      }
-     ]
-    },
-    {
-     "rule": "ss.general.intergenerational_equity",
-     "region": "",
-     "valid_from": "2026-01-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
-      }
-     ]
-    },
-    {
-     "rule": "ss.general.unemployment_temporary",
-     "region": "",
-     "valid_from": "2026-01-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
-      }
-     ]
-    },
-    {
-     "rule": "ss.general.wage_guarantee",
-     "region": "",
-     "valid_from": "2026-01-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
-      }
-     ]
-    },
-    {
-     "rule": "ss.general.training",
-     "region": "",
-     "valid_from": "2026-01-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
-      }
-     ]
-    },
-    {
-     "rule": "ss.general.solidarity",
-     "region": "",
-     "valid_from": "2026-01-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
-      }
-     ]
-    }
-   ],
-   "rules_version": "2026.12.06.2"
-  },
-  {
+   "note": "Orden PJC/297/2026：grupo 11 按日 base，15 天，低于 base mínima 47.48 × 15 = 712.20，各项按 712.20",
    "params": {
     "country": "ES"
    },
+   "problems": [],
+   "source": "reference",
+   "valid": true
+  },
+  {
+   "employee": "162.00",
+   "employer": "801.75",
    "item": {
+    "contract": "indefinite",
     "date": "2025-01-01",
-    "scheme": "general",
     "group": 2,
     "remuneration": "2500.00",
-    "contract": "indefinite",
+    "scheme": "general",
     "work_injury_rate": "1.5"
    },
-   "note": "Orden PJC/178/2025：2025, grupo 2",
-   "valid": true,
-   "problems": [],
    "lines": [
     {
-     "concept": "common",
      "base": "2500.00",
-     "employer_rate": "23.6",
+     "concept": "common",
+     "employee": "117.50",
      "employee_rate": "4.7",
      "employer": "590.00",
-     "employee": "117.50"
+     "employer_rate": "23.6"
     },
     {
-     "concept": "intergenerational_equity",
      "base": "2500.00",
-     "employer_rate": "0.67",
+     "concept": "intergenerational_equity",
+     "employee": "3.25",
      "employee_rate": "0.13",
      "employer": "16.75",
-     "employee": "3.25"
+     "employer_rate": "0.67"
     },
     {
-     "concept": "work_injury",
      "base": "2500.00",
-     "employer_rate": "1.5",
+     "concept": "work_injury",
+     "employee": "0.00",
      "employee_rate": "0",
      "employer": "37.50",
-     "employee": "0.00"
+     "employer_rate": "1.5"
     },
     {
-     "concept": "unemployment",
      "base": "2500.00",
-     "employer_rate": "5.5",
+     "concept": "unemployment",
+     "employee": "38.75",
      "employee_rate": "1.55",
      "employer": "137.50",
-     "employee": "38.75"
+     "employer_rate": "5.5"
     },
     {
-     "concept": "wage_guarantee",
      "base": "2500.00",
-     "employer_rate": "0.2",
+     "concept": "wage_guarantee",
+     "employee": "0.00",
      "employee_rate": "0",
      "employer": "5.00",
-     "employee": "0.00"
+     "employer_rate": "0.2"
     },
     {
-     "concept": "training",
      "base": "2500.00",
-     "employer_rate": "0.6",
+     "concept": "training",
+     "employee": "2.50",
      "employee_rate": "0.1",
      "employer": "15.00",
-     "employee": "2.50"
+     "employer_rate": "0.6"
     }
    ],
-   "employer": "801.75",
-   "employee": "162.00",
-   "rules": [
-    {
-     "rule": "ss.general.base_group_2",
-     "region": "",
-     "valid_from": "2025-01-01",
-     "valid_until": "2026-01-01",
-     "sources": [
-      {
-       "title": "Orden PJC/178/2025, de 25 de febrero, normas legales de cotización a la Seguridad Social para 2025 (BOE-A-2025-3780)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-3780"
-      }
-     ]
-    },
-    {
-     "rule": "ss.general.professional_base",
-     "region": "",
-     "valid_from": "2025-01-01",
-     "valid_until": "2026-01-01",
-     "sources": [
-      {
-       "title": "Orden PJC/178/2025, de 25 de febrero, normas legales de cotización a la Seguridad Social para 2025 (BOE-A-2025-3780)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-3780"
-      }
-     ]
-    },
-    {
-     "rule": "ss.general.common",
-     "region": "",
-     "valid_from": "2025-01-01",
-     "valid_until": "2026-01-01",
-     "sources": [
-      {
-       "title": "Orden PJC/178/2025, de 25 de febrero, normas legales de cotización a la Seguridad Social para 2025 (BOE-A-2025-3780)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-3780"
-      }
-     ]
-    },
-    {
-     "rule": "ss.general.intergenerational_equity",
-     "region": "",
-     "valid_from": "2025-01-01",
-     "valid_until": "2026-01-01",
-     "sources": [
-      {
-       "title": "Orden PJC/178/2025, de 25 de febrero, normas legales de cotización a la Seguridad Social para 2025 (BOE-A-2025-3780)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-3780"
-      }
-     ]
-    },
-    {
-     "rule": "ss.general.unemployment_indefinite",
-     "region": "",
-     "valid_from": "2025-01-01",
-     "valid_until": "2026-01-01",
-     "sources": [
-      {
-       "title": "Orden PJC/178/2025, de 25 de febrero, normas legales de cotización a la Seguridad Social para 2025 (BOE-A-2025-3780)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-3780"
-      }
-     ]
-    },
-    {
-     "rule": "ss.general.wage_guarantee",
-     "region": "",
-     "valid_from": "2025-01-01",
-     "valid_until": "2026-01-01",
-     "sources": [
-      {
-       "title": "Orden PJC/178/2025, de 25 de febrero, normas legales de cotización a la Seguridad Social para 2025 (BOE-A-2025-3780)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-3780"
-      }
-     ]
-    },
-    {
-     "rule": "ss.general.training",
-     "region": "",
-     "valid_from": "2025-01-01",
-     "valid_until": "2026-01-01",
-     "sources": [
-      {
-       "title": "Orden PJC/178/2025, de 25 de febrero, normas legales de cotización a la Seguridad Social para 2025 (BOE-A-2025-3780)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-3780"
-      }
-     ]
-    },
-    {
-     "rule": "ss.general.solidarity",
-     "region": "",
-     "valid_from": "2025-01-01",
-     "valid_until": "2026-01-01",
-     "sources": [
-      {
-       "title": "Orden PJC/178/2025, de 25 de febrero, normas legales de cotización a la Seguridad Social para 2025 (BOE-A-2025-3780)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-3780"
-      }
-     ]
-    }
-   ],
-   "rules_version": "2026.12.06.2"
-  },
-  {
+   "note": "Orden PJC/178/2025 的第一天：grupo 2，equidad intergeneracional 0.67 + 0.13",
    "params": {
     "country": "ES"
    },
+   "problems": [],
+   "source": "reference",
+   "valid": true
+  },
+  {
+   "employee": "323.43",
+   "employer": "1600.78",
    "item": {
+    "contract": "indefinite",
     "date": "2025-12-31",
-    "scheme": "general",
     "group": 1,
     "remuneration": "8000.00",
-    "contract": "indefinite",
+    "scheme": "general",
     "work_injury_rate": "1.5"
    },
-   "note": "Orden PJC/178/2025：2025, mecanismo de equidad intergeneracional 0,67 + 0,13 y solidaridad 0,92 / 1 / 1,17",
-   "valid": true,
-   "problems": [],
    "lines": [
     {
-     "concept": "common",
      "base": "4909.50",
-     "employer_rate": "23.6",
+     "concept": "common",
+     "employee": "230.75",
      "employee_rate": "4.7",
      "employer": "1158.64",
-     "employee": "230.75"
+     "employer_rate": "23.6"
     },
     {
-     "concept": "intergenerational_equity",
      "base": "4909.50",
-     "employer_rate": "0.67",
+     "concept": "intergenerational_equity",
+     "employee": "6.38",
      "employee_rate": "0.13",
      "employer": "32.89",
-     "employee": "6.38"
+     "employer_rate": "0.67"
     },
     {
-     "concept": "work_injury",
      "base": "4909.50",
-     "employer_rate": "1.5",
+     "concept": "work_injury",
+     "employee": "0.00",
      "employee_rate": "0",
      "employer": "73.64",
-     "employee": "0.00"
+     "employer_rate": "1.5"
     },
     {
-     "concept": "unemployment",
      "base": "4909.50",
-     "employer_rate": "5.5",
+     "concept": "unemployment",
+     "employee": "76.10",
      "employee_rate": "1.55",
      "employer": "270.02",
-     "employee": "76.10"
+     "employer_rate": "5.5"
     },
     {
-     "concept": "wage_guarantee",
      "base": "4909.50",
-     "employer_rate": "0.2",
+     "concept": "wage_guarantee",
+     "employee": "0.00",
      "employee_rate": "0",
      "employer": "9.82",
-     "employee": "0.00"
+     "employer_rate": "0.2"
     },
     {
-     "concept": "training",
      "base": "4909.50",
-     "employer_rate": "0.6",
+     "concept": "training",
+     "employee": "4.91",
      "employee_rate": "0.1",
      "employer": "29.46",
-     "employee": "4.91"
+     "employer_rate": "0.6"
     },
     {
-     "concept": "solidarity",
      "base": "490.95",
-     "employer_rate": "0.77",
+     "concept": "solidarity",
+     "employee": "0.74",
      "employee_rate": "0.15",
      "employer": "3.78",
-     "employee": "0.74"
+     "employer_rate": "0.77"
     },
     {
-     "concept": "solidarity",
      "base": "1963.80",
-     "employer_rate": "0.83",
+     "concept": "solidarity",
+     "employee": "3.34",
      "employee_rate": "0.17",
      "employer": "16.30",
-     "employee": "3.34"
+     "employer_rate": "0.83"
     },
     {
-     "concept": "solidarity",
      "base": "635.75",
-     "employer_rate": "0.98",
+     "concept": "solidarity",
+     "employee": "1.21",
      "employee_rate": "0.19",
      "employer": "6.23",
-     "employee": "1.21"
+     "employer_rate": "0.98"
     }
    ],
-   "employer": "1600.78",
-   "employee": "323.43",
-   "rules": [
-    {
-     "rule": "ss.general.base_group_1",
-     "region": "",
-     "valid_from": "2025-01-01",
-     "valid_until": "2026-01-01",
-     "sources": [
-      {
-       "title": "Orden PJC/178/2025, de 25 de febrero, normas legales de cotización a la Seguridad Social para 2025 (BOE-A-2025-3780)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-3780"
-      }
-     ]
-    },
-    {
-     "rule": "ss.general.professional_base",
-     "region": "",
-     "valid_from": "2025-01-01",
-     "valid_until": "2026-01-01",
-     "sources": [
-      {
-       "title": "Orden PJC/178/2025, de 25 de febrero, normas legales de cotización a la Seguridad Social para 2025 (BOE-A-2025-3780)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-3780"
-      }
-     ]
-    },
-    {
-     "rule": "ss.general.common",
-     "region": "",
-     "valid_from": "2025-01-01",
-     "valid_until": "2026-01-01",
-     "sources": [
-      {
-       "title": "Orden PJC/178/2025, de 25 de febrero, normas legales de cotización a la Seguridad Social para 2025 (BOE-A-2025-3780)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-3780"
-      }
-     ]
-    },
-    {
-     "rule": "ss.general.intergenerational_equity",
-     "region": "",
-     "valid_from": "2025-01-01",
-     "valid_until": "2026-01-01",
-     "sources": [
-      {
-       "title": "Orden PJC/178/2025, de 25 de febrero, normas legales de cotización a la Seguridad Social para 2025 (BOE-A-2025-3780)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-3780"
-      }
-     ]
-    },
-    {
-     "rule": "ss.general.unemployment_indefinite",
-     "region": "",
-     "valid_from": "2025-01-01",
-     "valid_until": "2026-01-01",
-     "sources": [
-      {
-       "title": "Orden PJC/178/2025, de 25 de febrero, normas legales de cotización a la Seguridad Social para 2025 (BOE-A-2025-3780)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-3780"
-      }
-     ]
-    },
-    {
-     "rule": "ss.general.wage_guarantee",
-     "region": "",
-     "valid_from": "2025-01-01",
-     "valid_until": "2026-01-01",
-     "sources": [
-      {
-       "title": "Orden PJC/178/2025, de 25 de febrero, normas legales de cotización a la Seguridad Social para 2025 (BOE-A-2025-3780)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-3780"
-      }
-     ]
-    },
-    {
-     "rule": "ss.general.training",
-     "region": "",
-     "valid_from": "2025-01-01",
-     "valid_until": "2026-01-01",
-     "sources": [
-      {
-       "title": "Orden PJC/178/2025, de 25 de febrero, normas legales de cotización a la Seguridad Social para 2025 (BOE-A-2025-3780)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-3780"
-      }
-     ]
-    },
-    {
-     "rule": "ss.general.solidarity",
-     "region": "",
-     "valid_from": "2025-01-01",
-     "valid_until": "2026-01-01",
-     "sources": [
-      {
-       "title": "Orden PJC/178/2025, de 25 de febrero, normas legales de cotización a la Seguridad Social para 2025 (BOE-A-2025-3780)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-3780"
-      }
-     ]
-    }
-   ],
-   "rules_version": "2026.12.06.2"
-  },
-  {
+   "note": "Orden PJC/178/2025 的最后一天：base máxima 4909.50，solidaridad 0.92 / 1 / 1.17 三段：490.95、1963.80、635.75",
    "params": {
     "country": "ES"
    },
+   "problems": [],
+   "source": "reference",
+   "valid": true
+  },
+  {
+   "employee": "332.75",
+   "employer": "1801.76",
    "item": {
+    "contract": "temporary",
     "date": "2025-07-31",
-    "scheme": "general",
+    "days": 31,
     "group": 10,
     "remuneration": "6000.00",
-    "contract": "temporary",
-    "work_injury_rate": "3.6",
-    "days": 31
+    "scheme": "general",
+    "work_injury_rate": "3.6"
    },
-   "note": "Orden PJC/178/2025：grupo 10 con bases diarias, 31 días, por encima del máximo",
-   "valid": true,
-   "problems": [],
    "lines": [
     {
-     "concept": "common",
      "base": "5073.15",
-     "employer_rate": "23.6",
+     "concept": "common",
+     "employee": "238.44",
      "employee_rate": "4.7",
      "employer": "1197.26",
-     "employee": "238.44"
+     "employer_rate": "23.6"
     },
     {
-     "concept": "intergenerational_equity",
      "base": "5073.15",
-     "employer_rate": "0.67",
+     "concept": "intergenerational_equity",
+     "employee": "6.60",
      "employee_rate": "0.13",
      "employer": "33.99",
-     "employee": "6.60"
+     "employer_rate": "0.67"
     },
     {
-     "concept": "work_injury",
      "base": "5073.15",
-     "employer_rate": "3.6",
+     "concept": "work_injury",
+     "employee": "0.00",
      "employee_rate": "0",
      "employer": "182.63",
-     "employee": "0.00"
+     "employer_rate": "3.6"
     },
     {
-     "concept": "unemployment",
      "base": "5073.15",
-     "employer_rate": "6.7",
+     "concept": "unemployment",
+     "employee": "81.17",
      "employee_rate": "1.6",
      "employer": "339.90",
-     "employee": "81.17"
+     "employer_rate": "6.7"
     },
     {
-     "concept": "wage_guarantee",
      "base": "5073.15",
-     "employer_rate": "0.2",
+     "concept": "wage_guarantee",
+     "employee": "0.00",
      "employee_rate": "0",
      "employer": "10.15",
-     "employee": "0.00"
+     "employer_rate": "0.2"
     },
     {
-     "concept": "training",
      "base": "5073.15",
-     "employer_rate": "0.6",
+     "concept": "training",
+     "employee": "5.07",
      "employee_rate": "0.1",
      "employer": "30.44",
-     "employee": "5.07"
+     "employer_rate": "0.6"
     },
     {
+     "base": "507.32",
      "concept": "solidarity",
-     "base": "490.95",
-     "employer_rate": "0.77",
+     "employee": "0.76",
      "employee_rate": "0.15",
-     "employer": "3.78",
-     "employee": "0.74"
+     "employer": "3.91",
+     "employer_rate": "0.77"
     },
     {
+     "base": "419.53",
      "concept": "solidarity",
-     "base": "599.55",
-     "employer_rate": "0.83",
+     "employee": "0.71",
      "employee_rate": "0.17",
-     "employer": "4.98",
-     "employee": "1.02"
+     "employer": "3.48",
+     "employer_rate": "0.83"
     }
    ],
-   "employer": "1803.13",
-   "employee": "333.04",
-   "rules": [
-    {
-     "rule": "ss.general.base_group_10",
-     "region": "",
-     "valid_from": "2025-01-01",
-     "valid_until": "2026-01-01",
-     "sources": [
-      {
-       "title": "Orden PJC/178/2025, de 25 de febrero, normas legales de cotización a la Seguridad Social para 2025 (BOE-A-2025-3780)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-3780"
-      }
-     ]
-    },
-    {
-     "rule": "ss.general.professional_base",
-     "region": "",
-     "valid_from": "2025-01-01",
-     "valid_until": "2026-01-01",
-     "sources": [
-      {
-       "title": "Orden PJC/178/2025, de 25 de febrero, normas legales de cotización a la Seguridad Social para 2025 (BOE-A-2025-3780)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-3780"
-      }
-     ]
-    },
-    {
-     "rule": "ss.general.common",
-     "region": "",
-     "valid_from": "2025-01-01",
-     "valid_until": "2026-01-01",
-     "sources": [
-      {
-       "title": "Orden PJC/178/2025, de 25 de febrero, normas legales de cotización a la Seguridad Social para 2025 (BOE-A-2025-3780)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-3780"
-      }
-     ]
-    },
-    {
-     "rule": "ss.general.intergenerational_equity",
-     "region": "",
-     "valid_from": "2025-01-01",
-     "valid_until": "2026-01-01",
-     "sources": [
-      {
-       "title": "Orden PJC/178/2025, de 25 de febrero, normas legales de cotización a la Seguridad Social para 2025 (BOE-A-2025-3780)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-3780"
-      }
-     ]
-    },
-    {
-     "rule": "ss.general.unemployment_temporary",
-     "region": "",
-     "valid_from": "2025-01-01",
-     "valid_until": "2026-01-01",
-     "sources": [
-      {
-       "title": "Orden PJC/178/2025, de 25 de febrero, normas legales de cotización a la Seguridad Social para 2025 (BOE-A-2025-3780)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-3780"
-      }
-     ]
-    },
-    {
-     "rule": "ss.general.wage_guarantee",
-     "region": "",
-     "valid_from": "2025-01-01",
-     "valid_until": "2026-01-01",
-     "sources": [
-      {
-       "title": "Orden PJC/178/2025, de 25 de febrero, normas legales de cotización a la Seguridad Social para 2025 (BOE-A-2025-3780)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-3780"
-      }
-     ]
-    },
-    {
-     "rule": "ss.general.training",
-     "region": "",
-     "valid_from": "2025-01-01",
-     "valid_until": "2026-01-01",
-     "sources": [
-      {
-       "title": "Orden PJC/178/2025, de 25 de febrero, normas legales de cotización a la Seguridad Social para 2025 (BOE-A-2025-3780)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-3780"
-      }
-     ]
-    },
-    {
-     "rule": "ss.general.solidarity",
-     "region": "",
-     "valid_from": "2025-01-01",
-     "valid_until": "2026-01-01",
-     "sources": [
-      {
-       "title": "Orden PJC/178/2025, de 25 de febrero, normas legales de cotización a la Seguridad Social para 2025 (BOE-A-2025-3780)",
-       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-3780"
-      }
-     ]
-    }
-   ],
-   "rules_version": "2026.12.06.2"
-  },
-  {
+   "note": "Orden PJC/178/2025：grupo 10 按日 base，31 天的 base máxima 163.65 × 31 = 5073.15；solidaridad 按 artículo 17.2 自 5073.15 起，段界 110% = 5580.465、150% = 7609.725 舍入到分为 5580.47 与 7609.73（段界按 Ley General de la Seguridad Social artículo 19 bis 的 10%、50% 随按日的最高基数伸缩，舍入到分）",
    "params": {
     "country": "ES"
    },
+   "problems": [],
+   "source": "reference",
+   "valid": true
+  },
+  {
+   "employee": "",
+   "employer": "",
    "item": {
+    "contract": "indefinite",
     "date": "2024-12-31",
-    "scheme": "general",
     "group": 1,
     "remuneration": "2000.00",
-    "contract": "indefinite",
+    "scheme": "general",
     "work_injury_rate": "1.5"
    },
-   "note": "Antes de 2025 no está transcrito",
-   "valid": false,
+   "lines": [],
+   "note": "2025 年以前的 Orden de cotización 没有转录：range",
+   "params": {
+    "country": "ES"
+   },
    "problems": [
     {
      "code": "range",
      "field": "date"
     }
    ],
-   "lines": [],
-   "employer": "",
-   "employee": "",
-   "rules": [],
-   "rules_version": ""
+   "source": "reference",
+   "valid": false
   },
   {
+   "employee": "",
+   "employer": "",
+   "item": {
+    "date": "2026-01-31",
+    "remuneration": "2000.00",
+    "scheme": "general"
+   },
+   "lines": [],
+   "note": "缺 group、contract 与 work_injury_rate：missing",
    "params": {
     "country": "ES"
    },
-   "item": {
-    "date": "2026-01-31",
-    "scheme": "general",
-    "remuneration": "2000.00"
-   },
-   "note": "Faltan el grupo, el contrato y el tipo de accidentes de trabajo",
-   "valid": false,
    "problems": [
-    {
-     "code": "missing",
-     "field": "group"
-    },
     {
      "code": "missing",
      "field": "contract"
     },
     {
      "code": "missing",
+     "field": "group"
+    },
+    {
+     "code": "missing",
      "field": "work_injury_rate"
     }
    ],
-   "lines": [],
-   "employer": "",
-   "employee": "",
-   "rules": [],
-   "rules_version": ""
+   "source": "reference",
+   "valid": false
   },
   {
+   "employee": "",
+   "employer": "",
+   "item": {
+    "contract": "indefinite",
+    "date": "2026-01-31",
+    "group": 8,
+    "remuneration": "2000.00",
+    "scheme": "general",
+    "work_injury_rate": "1.5"
+   },
+   "lines": [],
+   "note": "grupo 8 按日 base，没给 days：missing",
    "params": {
     "country": "ES"
    },
-   "item": {
-    "date": "2026-01-31",
-    "scheme": "general",
-    "group": 8,
-    "remuneration": "2000.00",
-    "contract": "indefinite",
-    "work_injury_rate": "1.5"
-   },
-   "note": "Grupo con bases diarias sin días",
-   "valid": false,
    "problems": [
     {
      "code": "missing",
      "field": "days"
     }
    ],
-   "lines": [],
-   "employer": "",
-   "employee": "",
-   "rules": [],
-   "rules_version": ""
+   "source": "reference",
+   "valid": false
   },
   {
+   "employee": "",
+   "employer": "",
+   "item": {
+    "contract": "indefinite",
+    "date": "2026-01-31",
+    "days": 30,
+    "group": 2,
+    "remuneration": "2000.00",
+    "scheme": "general",
+    "work_injury_rate": "1.5"
+   },
+   "lines": [],
+   "note": "grupo 2 按月 base，给了 days 不忽略：unused",
    "params": {
     "country": "ES"
    },
-   "item": {
-    "date": "2026-01-31",
-    "scheme": "general",
-    "group": 2,
-    "days": 30,
-    "remuneration": "2000.00",
-    "contract": "indefinite",
-    "work_injury_rate": "1.5"
-   },
-   "note": "Días en un grupo con bases mensuales no se ignoran",
-   "valid": false,
    "problems": [
     {
      "code": "unused",
      "field": "days"
     }
    ],
-   "lines": [],
-   "employer": "",
-   "employee": "",
-   "rules": [],
-   "rules_version": ""
+   "source": "reference",
+   "valid": false
   },
   {
+   "employee": "",
+   "employer": "",
+   "item": {
+    "contract": "seasonal",
+    "date": "2026-01-31",
+    "group": 12,
+    "remuneration": "2000.00",
+    "scheme": "autonomos",
+    "work_injury_rate": "101"
+   },
+   "lines": [],
+   "note": "没有的 scheme、group、contract，work_injury_rate 超过 100",
    "params": {
     "country": "ES"
    },
-   "item": {
-    "date": "2026-01-31",
-    "scheme": "autonomos",
-    "group": 12,
-    "remuneration": "2000.00",
-    "contract": "seasonal",
-    "work_injury_rate": "101"
-   },
-   "note": "Régimen, grupo y contrato que no existen",
-   "valid": false,
    "problems": [
     {
      "code": "category",
-     "field": "scheme"
+     "field": "contract"
     },
     {
      "code": "category",
@@ -1882,18 +904,896 @@
     },
     {
      "code": "category",
-     "field": "contract"
+     "field": "scheme"
     },
     {
      "code": "amount",
      "field": "work_injury_rate"
     }
    ],
-   "lines": [],
-   "employer": "",
+   "source": "reference",
+   "valid": false
+  },
+  {
+   "employee": "331.58",
+   "employer": "1640.04",
+   "item": {
+    "contract": "indefinite",
+    "date": "2026-01-01",
+    "group": 1,
+    "remuneration": "5101.20",
+    "scheme": "general",
+    "work_injury_rate": "1.5"
+   },
+   "lines": [
+    {
+     "base": "5101.20",
+     "concept": "common",
+     "employee": "239.76",
+     "employee_rate": "4.7",
+     "employer": "1203.88",
+     "employer_rate": "23.6"
+    },
+    {
+     "base": "5101.20",
+     "concept": "intergenerational_equity",
+     "employee": "7.65",
+     "employee_rate": "0.15",
+     "employer": "38.26",
+     "employer_rate": "0.75"
+    },
+    {
+     "base": "5101.20",
+     "concept": "work_injury",
+     "employee": "0.00",
+     "employee_rate": "0",
+     "employer": "76.52",
+     "employer_rate": "1.5"
+    },
+    {
+     "base": "5101.20",
+     "concept": "unemployment",
+     "employee": "79.07",
+     "employee_rate": "1.55",
+     "employer": "280.57",
+     "employer_rate": "5.5"
+    },
+    {
+     "base": "5101.20",
+     "concept": "wage_guarantee",
+     "employee": "0.00",
+     "employee_rate": "0",
+     "employer": "10.20",
+     "employer_rate": "0.2"
+    },
+    {
+     "base": "5101.20",
+     "concept": "training",
+     "employee": "5.10",
+     "employee_rate": "0.1",
+     "employer": "30.61",
+     "employer_rate": "0.6"
+    }
+   ],
+   "note": "Orden PJC/297/2026 的第一天，正好等于 base máxima 5101.20：没有 solidaridad",
+   "params": {
+    "country": "ES"
+   },
+   "problems": [],
+   "source": "reference",
+   "valid": true
+  },
+  {
+   "employee": "331.58",
+   "employer": "1640.04",
+   "item": {
+    "contract": "indefinite",
+    "date": "2026-01-31",
+    "group": 1,
+    "remuneration": "5101.21",
+    "scheme": "general",
+    "work_injury_rate": "1.5"
+   },
+   "lines": [
+    {
+     "base": "5101.20",
+     "concept": "common",
+     "employee": "239.76",
+     "employee_rate": "4.7",
+     "employer": "1203.88",
+     "employer_rate": "23.6"
+    },
+    {
+     "base": "5101.20",
+     "concept": "intergenerational_equity",
+     "employee": "7.65",
+     "employee_rate": "0.15",
+     "employer": "38.26",
+     "employer_rate": "0.75"
+    },
+    {
+     "base": "5101.20",
+     "concept": "work_injury",
+     "employee": "0.00",
+     "employee_rate": "0",
+     "employer": "76.52",
+     "employer_rate": "1.5"
+    },
+    {
+     "base": "5101.20",
+     "concept": "unemployment",
+     "employee": "79.07",
+     "employee_rate": "1.55",
+     "employer": "280.57",
+     "employer_rate": "5.5"
+    },
+    {
+     "base": "5101.20",
+     "concept": "wage_guarantee",
+     "employee": "0.00",
+     "employee_rate": "0",
+     "employer": "10.20",
+     "employer_rate": "0.2"
+    },
+    {
+     "base": "5101.20",
+     "concept": "training",
+     "employee": "5.10",
+     "employee_rate": "0.1",
+     "employer": "30.61",
+     "employer_rate": "0.6"
+    },
+    {
+     "base": "0.01",
+     "concept": "solidarity",
+     "employee": "0.00",
+     "employee_rate": "0.19",
+     "employer": "0.00",
+     "employer_rate": "0.96"
+    }
+   ],
+   "note": "超过 base máxima 0.01：solidaridad 第一段 base 0.01，0.01 × 0.96% 与 × 0.19% 都舍入为 0.00",
+   "params": {
+    "country": "ES"
+   },
+   "problems": [],
+   "source": "reference",
+   "valid": true
+  },
+  {
+   "employee": "332.55",
+   "employer": "1644.94",
+   "item": {
+    "contract": "indefinite",
+    "date": "2026-01-31",
+    "group": 1,
+    "remuneration": "5611.32",
+    "scheme": "general",
+    "work_injury_rate": "1.5"
+   },
+   "lines": [
+    {
+     "base": "5101.20",
+     "concept": "common",
+     "employee": "239.76",
+     "employee_rate": "4.7",
+     "employer": "1203.88",
+     "employer_rate": "23.6"
+    },
+    {
+     "base": "5101.20",
+     "concept": "intergenerational_equity",
+     "employee": "7.65",
+     "employee_rate": "0.15",
+     "employer": "38.26",
+     "employer_rate": "0.75"
+    },
+    {
+     "base": "5101.20",
+     "concept": "work_injury",
+     "employee": "0.00",
+     "employee_rate": "0",
+     "employer": "76.52",
+     "employer_rate": "1.5"
+    },
+    {
+     "base": "5101.20",
+     "concept": "unemployment",
+     "employee": "79.07",
+     "employee_rate": "1.55",
+     "employer": "280.57",
+     "employer_rate": "5.5"
+    },
+    {
+     "base": "5101.20",
+     "concept": "wage_guarantee",
+     "employee": "0.00",
+     "employee_rate": "0",
+     "employer": "10.20",
+     "employer_rate": "0.2"
+    },
+    {
+     "base": "5101.20",
+     "concept": "training",
+     "employee": "5.10",
+     "employee_rate": "0.1",
+     "employer": "30.61",
+     "employer_rate": "0.6"
+    },
+    {
+     "base": "510.12",
+     "concept": "solidarity",
+     "employee": "0.97",
+     "employee_rate": "0.19",
+     "employer": "4.90",
+     "employer_rate": "0.96"
+    }
+   ],
+   "note": "正好到第一段的上界 5611.32（artículo 17.1.a）：只有第一段，base 510.12",
+   "params": {
+    "country": "ES"
+   },
+   "problems": [],
+   "source": "reference",
+   "valid": true
+  },
+  {
+   "employee": "332.55",
+   "employer": "1644.94",
+   "item": {
+    "contract": "indefinite",
+    "date": "2026-01-31",
+    "group": 1,
+    "remuneration": "5611.33",
+    "scheme": "general",
+    "work_injury_rate": "1.5"
+   },
+   "lines": [
+    {
+     "base": "5101.20",
+     "concept": "common",
+     "employee": "239.76",
+     "employee_rate": "4.7",
+     "employer": "1203.88",
+     "employer_rate": "23.6"
+    },
+    {
+     "base": "5101.20",
+     "concept": "intergenerational_equity",
+     "employee": "7.65",
+     "employee_rate": "0.15",
+     "employer": "38.26",
+     "employer_rate": "0.75"
+    },
+    {
+     "base": "5101.20",
+     "concept": "work_injury",
+     "employee": "0.00",
+     "employee_rate": "0",
+     "employer": "76.52",
+     "employer_rate": "1.5"
+    },
+    {
+     "base": "5101.20",
+     "concept": "unemployment",
+     "employee": "79.07",
+     "employee_rate": "1.55",
+     "employer": "280.57",
+     "employer_rate": "5.5"
+    },
+    {
+     "base": "5101.20",
+     "concept": "wage_guarantee",
+     "employee": "0.00",
+     "employee_rate": "0",
+     "employer": "10.20",
+     "employer_rate": "0.2"
+    },
+    {
+     "base": "5101.20",
+     "concept": "training",
+     "employee": "5.10",
+     "employee_rate": "0.1",
+     "employer": "30.61",
+     "employer_rate": "0.6"
+    },
+    {
+     "base": "510.12",
+     "concept": "solidarity",
+     "employee": "0.97",
+     "employee_rate": "0.19",
+     "employer": "4.90",
+     "employer_rate": "0.96"
+    },
+    {
+     "base": "0.01",
+     "concept": "solidarity",
+     "employee": "0.00",
+     "employee_rate": "0.21",
+     "employer": "0.00",
+     "employer_rate": "1.04"
+    }
+   ],
+   "note": "第二段的第一分（artículo 17.1.b 自 5611.33 起）：第二段 base 0.01",
+   "params": {
+    "country": "ES"
+   },
+   "problems": [],
+   "source": "reference",
+   "valid": true
+  },
+  {
+   "employee": "336.84",
+   "employer": "1666.16",
+   "item": {
+    "contract": "indefinite",
+    "date": "2026-01-31",
+    "group": 1,
+    "remuneration": "7651.80",
+    "scheme": "general",
+    "work_injury_rate": "1.5"
+   },
+   "lines": [
+    {
+     "base": "5101.20",
+     "concept": "common",
+     "employee": "239.76",
+     "employee_rate": "4.7",
+     "employer": "1203.88",
+     "employer_rate": "23.6"
+    },
+    {
+     "base": "5101.20",
+     "concept": "intergenerational_equity",
+     "employee": "7.65",
+     "employee_rate": "0.15",
+     "employer": "38.26",
+     "employer_rate": "0.75"
+    },
+    {
+     "base": "5101.20",
+     "concept": "work_injury",
+     "employee": "0.00",
+     "employee_rate": "0",
+     "employer": "76.52",
+     "employer_rate": "1.5"
+    },
+    {
+     "base": "5101.20",
+     "concept": "unemployment",
+     "employee": "79.07",
+     "employee_rate": "1.55",
+     "employer": "280.57",
+     "employer_rate": "5.5"
+    },
+    {
+     "base": "5101.20",
+     "concept": "wage_guarantee",
+     "employee": "0.00",
+     "employee_rate": "0",
+     "employer": "10.20",
+     "employer_rate": "0.2"
+    },
+    {
+     "base": "5101.20",
+     "concept": "training",
+     "employee": "5.10",
+     "employee_rate": "0.1",
+     "employer": "30.61",
+     "employer_rate": "0.6"
+    },
+    {
+     "base": "510.12",
+     "concept": "solidarity",
+     "employee": "0.97",
+     "employee_rate": "0.19",
+     "employer": "4.90",
+     "employer_rate": "0.96"
+    },
+    {
+     "base": "2040.48",
+     "concept": "solidarity",
+     "employee": "4.29",
+     "employee_rate": "0.21",
+     "employer": "21.22",
+     "employer_rate": "1.04"
+    }
+   ],
+   "note": "正好到第二段的上界 7651.80：两段，510.12 与 2040.48",
+   "params": {
+    "country": "ES"
+   },
+   "problems": [],
+   "source": "reference",
+   "valid": true
+  },
+  {
+   "employee": "336.84",
+   "employer": "1666.16",
+   "item": {
+    "contract": "indefinite",
+    "date": "2026-01-31",
+    "group": 1,
+    "remuneration": "7651.81",
+    "scheme": "general",
+    "work_injury_rate": "1.5"
+   },
+   "lines": [
+    {
+     "base": "5101.20",
+     "concept": "common",
+     "employee": "239.76",
+     "employee_rate": "4.7",
+     "employer": "1203.88",
+     "employer_rate": "23.6"
+    },
+    {
+     "base": "5101.20",
+     "concept": "intergenerational_equity",
+     "employee": "7.65",
+     "employee_rate": "0.15",
+     "employer": "38.26",
+     "employer_rate": "0.75"
+    },
+    {
+     "base": "5101.20",
+     "concept": "work_injury",
+     "employee": "0.00",
+     "employee_rate": "0",
+     "employer": "76.52",
+     "employer_rate": "1.5"
+    },
+    {
+     "base": "5101.20",
+     "concept": "unemployment",
+     "employee": "79.07",
+     "employee_rate": "1.55",
+     "employer": "280.57",
+     "employer_rate": "5.5"
+    },
+    {
+     "base": "5101.20",
+     "concept": "wage_guarantee",
+     "employee": "0.00",
+     "employee_rate": "0",
+     "employer": "10.20",
+     "employer_rate": "0.2"
+    },
+    {
+     "base": "5101.20",
+     "concept": "training",
+     "employee": "5.10",
+     "employee_rate": "0.1",
+     "employer": "30.61",
+     "employer_rate": "0.6"
+    },
+    {
+     "base": "510.12",
+     "concept": "solidarity",
+     "employee": "0.97",
+     "employee_rate": "0.19",
+     "employer": "4.90",
+     "employer_rate": "0.96"
+    },
+    {
+     "base": "2040.48",
+     "concept": "solidarity",
+     "employee": "4.29",
+     "employee_rate": "0.21",
+     "employer": "21.22",
+     "employer_rate": "1.04"
+    },
+    {
+     "base": "0.01",
+     "concept": "solidarity",
+     "employee": "0.00",
+     "employee_rate": "0.24",
+     "employer": "0.00",
+     "employer_rate": "1.22"
+    }
+   ],
+   "note": "超过 7651.80 的第一分进入第三段（artículo 17.1.c）",
+   "params": {
+    "country": "ES"
+   },
+   "problems": [],
+   "source": "reference",
+   "valid": true
+  },
+  {
+   "employee": "320.59",
+   "employer": "1657.94",
+   "item": {
+    "contract": "temporary",
+    "date": "2025-06-30",
+    "group": 1,
+    "remuneration": "4909.51",
+    "scheme": "general",
+    "work_injury_rate": "2"
+   },
+   "lines": [
+    {
+     "base": "4909.50",
+     "concept": "common",
+     "employee": "230.75",
+     "employee_rate": "4.7",
+     "employer": "1158.64",
+     "employer_rate": "23.6"
+    },
+    {
+     "base": "4909.50",
+     "concept": "intergenerational_equity",
+     "employee": "6.38",
+     "employee_rate": "0.13",
+     "employer": "32.89",
+     "employer_rate": "0.67"
+    },
+    {
+     "base": "4909.50",
+     "concept": "work_injury",
+     "employee": "0.00",
+     "employee_rate": "0",
+     "employer": "98.19",
+     "employer_rate": "2"
+    },
+    {
+     "base": "4909.50",
+     "concept": "unemployment",
+     "employee": "78.55",
+     "employee_rate": "1.6",
+     "employer": "328.94",
+     "employer_rate": "6.7"
+    },
+    {
+     "base": "4909.50",
+     "concept": "wage_guarantee",
+     "employee": "0.00",
+     "employee_rate": "0",
+     "employer": "9.82",
+     "employer_rate": "0.2"
+    },
+    {
+     "base": "4909.50",
+     "concept": "training",
+     "employee": "4.91",
+     "employee_rate": "0.1",
+     "employer": "29.46",
+     "employer_rate": "0.6"
+    },
+    {
+     "base": "0.01",
+     "concept": "solidarity",
+     "employee": "0.00",
+     "employee_rate": "0.15",
+     "employer": "0.00",
+     "employer_rate": "0.77"
+    }
+   ],
+   "note": "Orden PJC/178/2025：超过 base máxima 4909.50 的第一分",
+   "params": {
+    "country": "ES"
+   },
+   "problems": [],
+   "source": "reference",
+   "valid": true
+  },
+  {
+   "employee": "89.51",
+   "employer": "434.66",
+   "item": {
+    "contract": "indefinite",
+    "date": "2025-06-30",
+    "group": 7,
+    "remuneration": "1000.00",
+    "scheme": "general",
+    "work_injury_rate": "0.9"
+   },
+   "lines": [
+    {
+     "base": "1381.20",
+     "concept": "common",
+     "employee": "64.92",
+     "employee_rate": "4.7",
+     "employer": "325.96",
+     "employer_rate": "23.6"
+    },
+    {
+     "base": "1381.20",
+     "concept": "intergenerational_equity",
+     "employee": "1.80",
+     "employee_rate": "0.13",
+     "employer": "9.25",
+     "employer_rate": "0.67"
+    },
+    {
+     "base": "1381.20",
+     "concept": "work_injury",
+     "employee": "0.00",
+     "employee_rate": "0",
+     "employer": "12.43",
+     "employer_rate": "0.9"
+    },
+    {
+     "base": "1381.20",
+     "concept": "unemployment",
+     "employee": "21.41",
+     "employee_rate": "1.55",
+     "employer": "75.97",
+     "employer_rate": "5.5"
+    },
+    {
+     "base": "1381.20",
+     "concept": "wage_guarantee",
+     "employee": "0.00",
+     "employee_rate": "0",
+     "employer": "2.76",
+     "employer_rate": "0.2"
+    },
+    {
+     "base": "1381.20",
+     "concept": "training",
+     "employee": "1.38",
+     "employee_rate": "0.1",
+     "employer": "8.29",
+     "employer_rate": "0.6"
+    }
+   ],
+   "note": "Orden PJC/178/2025：低于 grupo 7 的 base mínima与 tope mínimo 1381.20，各项按 1381.20",
+   "params": {
+    "country": "ES"
+   },
+   "problems": [],
+   "source": "reference",
+   "valid": true
+  },
+  {
+   "employee": "318.83",
+   "employer": "1577.75",
+   "item": {
+    "contract": "indefinite",
+    "date": "2026-02-28",
+    "days": 28,
+    "group": 8,
+    "remuneration": "9000.00",
+    "scheme": "general",
+    "work_injury_rate": "1.5"
+   },
+   "lines": [
+    {
+     "base": "4761.12",
+     "concept": "common",
+     "employee": "223.77",
+     "employee_rate": "4.7",
+     "employer": "1123.62",
+     "employer_rate": "23.6"
+    },
+    {
+     "base": "4761.12",
+     "concept": "intergenerational_equity",
+     "employee": "7.14",
+     "employee_rate": "0.15",
+     "employer": "35.71",
+     "employer_rate": "0.75"
+    },
+    {
+     "base": "4761.12",
+     "concept": "work_injury",
+     "employee": "0.00",
+     "employee_rate": "0",
+     "employer": "71.42",
+     "employer_rate": "1.5"
+    },
+    {
+     "base": "4761.12",
+     "concept": "unemployment",
+     "employee": "73.80",
+     "employee_rate": "1.55",
+     "employer": "261.86",
+     "employer_rate": "5.5"
+    },
+    {
+     "base": "4761.12",
+     "concept": "wage_guarantee",
+     "employee": "0.00",
+     "employee_rate": "0",
+     "employer": "9.52",
+     "employer_rate": "0.2"
+    },
+    {
+     "base": "4761.12",
+     "concept": "training",
+     "employee": "4.76",
+     "employee_rate": "0.1",
+     "employer": "28.57",
+     "employer_rate": "0.6"
+    },
+    {
+     "base": "476.11",
+     "concept": "solidarity",
+     "employee": "0.90",
+     "employee_rate": "0.19",
+     "employer": "4.57",
+     "employer_rate": "0.96"
+    },
+    {
+     "base": "1904.45",
+     "concept": "solidarity",
+     "employee": "4.00",
+     "employee_rate": "0.21",
+     "employer": "19.81",
+     "employer_rate": "1.04"
+    },
+    {
+     "base": "1858.32",
+     "concept": "solidarity",
+     "employee": "4.46",
+     "employee_rate": "0.24",
+     "employer": "22.67",
+     "employer_rate": "1.22"
+    }
+   ],
+   "note": "grupo 8，28 天：base máxima 170.04 × 28 = 4761.12；段界 110% = 5237.232 与 150% = 7141.68，前者舍入为 5237.23（段界按 Ley General de la Seguridad Social artículo 19 bis 的 10%、50% 随按日的最高基数伸缩，舍入到分）",
+   "params": {
+    "country": "ES"
+   },
+   "problems": [],
+   "source": "reference",
+   "valid": true
+  },
+  {
+   "employee": "3.11",
+   "employer": "15.83",
+   "item": {
+    "contract": "temporary",
+    "date": "2026-01-31",
+    "days": 1,
+    "group": 9,
+    "remuneration": "0.00",
+    "scheme": "general",
+    "work_injury_rate": "1.5"
+   },
+   "lines": [
+    {
+     "base": "47.48",
+     "concept": "common",
+     "employee": "2.23",
+     "employee_rate": "4.7",
+     "employer": "11.21",
+     "employer_rate": "23.6"
+    },
+    {
+     "base": "47.48",
+     "concept": "intergenerational_equity",
+     "employee": "0.07",
+     "employee_rate": "0.15",
+     "employer": "0.36",
+     "employer_rate": "0.75"
+    },
+    {
+     "base": "47.48",
+     "concept": "work_injury",
+     "employee": "0.00",
+     "employee_rate": "0",
+     "employer": "0.71",
+     "employer_rate": "1.5"
+    },
+    {
+     "base": "47.48",
+     "concept": "unemployment",
+     "employee": "0.76",
+     "employee_rate": "1.6",
+     "employer": "3.18",
+     "employer_rate": "6.7"
+    },
+    {
+     "base": "47.48",
+     "concept": "wage_guarantee",
+     "employee": "0.00",
+     "employee_rate": "0",
+     "employer": "0.09",
+     "employer_rate": "0.2"
+    },
+    {
+     "base": "47.48",
+     "concept": "training",
+     "employee": "0.05",
+     "employee_rate": "0.1",
+     "employer": "0.28",
+     "employer_rate": "0.6"
+    }
+   ],
+   "note": "1 天、没有报酬：各项按一天的 base mínima 47.48",
+   "params": {
+    "country": "ES"
+   },
+   "problems": [],
+   "source": "reference",
+   "valid": true
+  },
+  {
    "employee": "",
-   "rules": [],
-   "rules_version": ""
+   "employer": "",
+   "item": {
+    "contract": "indefinite",
+    "date": "2026-01-31",
+    "days": 0,
+    "group": 0,
+    "remuneration": "-1.00",
+    "scheme": "general",
+    "work_injury_rate": "1.12345"
+   },
+   "lines": [],
+   "note": "group 0 不是组；group 不对时不再判断 days；负的报酬；work_injury_rate 小数位过多",
+   "params": {
+    "country": "ES"
+   },
+   "problems": [
+    {
+     "code": "category",
+     "field": "group"
+    },
+    {
+     "code": "amount",
+     "field": "remuneration"
+    },
+    {
+     "code": "amount",
+     "field": "work_injury_rate"
+    }
+   ],
+   "source": "reference",
+   "valid": false
+  },
+  {
+   "employee": "",
+   "employer": "",
+   "item": {
+    "contract": "indefinite",
+    "date": "2026-01-31",
+    "days": 32,
+    "group": 10,
+    "remuneration": "2000.00",
+    "scheme": "general",
+    "work_injury_rate": "1.5"
+   },
+   "lines": [],
+   "note": "一个月最多 31 天：days 不是 1–31 的天数：days",
+   "params": {
+    "country": "ES"
+   },
+   "problems": [
+    {
+     "code": "days",
+     "field": "days"
+    }
+   ],
+   "source": "reference",
+   "valid": false
+  },
+  {
+   "employee": "",
+   "employer": "",
+   "item": {
+    "contract": "indefinite",
+    "date": "2026-13-31",
+    "group": 1,
+    "remuneration": "2000.00",
+    "scheme": "general",
+    "work_injury_rate": "1.5"
+   },
+   "lines": [],
+   "note": "写错的日期",
+   "params": {
+    "country": "ES"
+   },
+   "problems": [
+    {
+     "code": "date",
+     "field": "date"
+    }
+   ],
+   "source": "reference",
+   "valid": false
   }
  ]
 }

@@ -1,8 +1,10 @@
 package ops
 
 import (
+	"cmp"
 	"maps"
 	"slices"
+	"strings"
 	"time"
 
 	"github.com/ZhijieGears/gearkit/go/datapack"
@@ -17,6 +19,7 @@ const (
 	ProblemRange      gen.ProblemCode = "range"
 	ProblemIncomeType gen.ProblemCode = "income_type"
 	ProblemMonths     gen.ProblemCode = "months"
+	ProblemDays       gen.ProblemCode = "days"
 	ProblemMissing    gen.ProblemCode = "missing"
 	ProblemUnused     gen.ProblemCode = "unused"
 	ProblemCategory   gen.ProblemCode = "category"
@@ -24,7 +27,7 @@ const (
 	ProblemLimit      gen.ProblemCode = "limit"
 )
 
-var Problems = []gen.ProblemCode{ProblemAmount, ProblemDate, ProblemRange, ProblemIncomeType, ProblemMonths, ProblemMissing, ProblemUnused, ProblemCategory, ProblemRelief, ProblemLimit}
+var Problems = []gen.ProblemCode{ProblemAmount, ProblemDate, ProblemRange, ProblemIncomeType, ProblemMonths, ProblemDays, ProblemMissing, ProblemUnused, ProblemCategory, ProblemRelief, ProblemLimit}
 
 type fields struct {
 	problems []gen.ItemProblem
@@ -35,6 +38,12 @@ func (f *fields) add(code gen.ProblemCode, field string) {
 }
 
 func (f *fields) ok() bool { return len(f.problems) == 0 }
+
+func (f *fields) sorted() []gen.ItemProblem {
+	return slices.SortedFunc(slices.Values(f.problems), func(a, b gen.ItemProblem) int {
+		return cmp.Or(strings.Compare(a.Field, b.Field), strings.Compare(string(a.Code), string(b.Code)))
+	})
+}
 
 func (f *fields) money(field string, v gen.OptMoney, need bool) Dec {
 	if !v.Set {

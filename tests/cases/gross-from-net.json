@@ -1,307 +1,392 @@
 {
  "operation": "grossFromNet",
- "note": "中国：由到手反算税前（工资薪金的累计预扣法与全年一次性奖金单独计税，同 withhold-income-tax.json 的规则）。期望值由正向计算核对：结果的税前按 withholdIncomeTax 算出的到手不少于要求，少一分就不够。",
+ "note": "中国由税后反算税前：取到手不少于 net 的最小税前（到分），税额按 withholdIncomeTax 的规则（国家税务总局公告2018年第61号、2020年第19号，财政部 税务总局公告2023年第30号等）。参考实现在月度税率表的每一档内二分查找并用正向计算核对。source 为网址的期望值来自官方预扣例题的反算，其余由独立参考实现计算。",
+ "echo": [
+  "rules",
+  "rules_version"
+ ],
  "cases": [
   {
-   "params": {
-    "country": "CN"
-   },
+   "gross": "30000.00",
    "item": {
     "date": "2019-01-31",
     "income_type": "wages",
+    "months": 1,
     "net": "24945",
     "pay_deductions": "4500",
-    "special_deductions": "4500",
     "special_additional_deductions": "2000",
-    "months": 1
+    "special_deductions": "4500"
    },
-   "note": "例题的第 1 个月反算：到手 30000−4500−555=24945 → 30000",
-   "valid": true,
-   "problems": [],
-   "gross": "30000.00",
-   "tax": "555.00",
    "net": "24945.00",
-   "rules": [
-    {
-     "rule": "iit.wages.monthly_deduction",
-     "region": "",
-     "valid_from": "2019-01-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "个人所得税扣缴申报管理办法（试行）（国家税务总局公告2018年第61号）",
-       "url": "https://www.gov.cn/gongbao/content/2019/content_5386991.htm"
-      }
-     ]
-    },
-    {
-     "rule": "iit.wages.withholding_scale",
-     "region": "",
-     "valid_from": "2019-01-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "个人所得税扣缴申报管理办法（试行）（国家税务总局公告2018年第61号）",
-       "url": "https://www.gov.cn/gongbao/content/2019/content_5386991.htm"
-      }
-     ]
-    }
-   ],
-   "rules_version": "2026.12.06.2"
-  },
-  {
+   "note": "中国政府网例题第1个月反算：到手30000−4500−555=24945 → 税前30000",
    "params": {
     "country": "CN"
    },
+   "problems": [],
+   "source": "https://www.gov.cn/zhengce/2019-02/19/content_5366661.htm",
+   "tax": "555.00",
+   "valid": true
+  },
+  {
+   "gross": "30000.00",
+   "item": {
+    "date": "2019-02-28",
+    "income_before": "30000",
+    "income_type": "wages",
+    "months": 2,
+    "net": "24875",
+    "pay_deductions": "4500",
+    "special_additional_deductions": "4000",
+    "special_deductions": "9000",
+    "withheld": "555"
+   },
+   "net": "24875.00",
+   "note": "同一例题第2个月反算：到手30000−4500−625=24875 → 税前30000",
+   "params": {
+    "country": "CN"
+   },
+   "problems": [],
+   "source": "https://www.gov.cn/zhengce/2019-02/19/content_5366661.htm",
+   "tax": "625.00",
+   "valid": true
+  },
+  {
+   "gross": "30000.00",
    "item": {
     "date": "2019-03-31",
+    "income_before": "60000",
     "income_type": "wages",
+    "months": 3,
     "net": "23650",
     "pay_deductions": "4500",
-    "income_before": "60000",
-    "special_deductions": "13500",
     "special_additional_deductions": "6000",
-    "withheld": "1180",
-    "months": 3
+    "special_deductions": "13500",
+    "withheld": "1180"
    },
-   "note": "例题的第 3 个月反算：30000−4500−1850=23650 → 30000",
-   "valid": true,
-   "problems": [],
-   "gross": "30000.00",
-   "tax": "1850.00",
    "net": "23650.00",
-   "rules": [
-    {
-     "rule": "iit.wages.monthly_deduction",
-     "region": "",
-     "valid_from": "2019-01-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "个人所得税扣缴申报管理办法（试行）（国家税务总局公告2018年第61号）",
-       "url": "https://www.gov.cn/gongbao/content/2019/content_5386991.htm"
-      }
-     ]
-    },
-    {
-     "rule": "iit.wages.withholding_scale",
-     "region": "",
-     "valid_from": "2019-01-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "个人所得税扣缴申报管理办法（试行）（国家税务总局公告2018年第61号）",
-       "url": "https://www.gov.cn/gongbao/content/2019/content_5386991.htm"
-      }
-     ]
-    }
-   ],
-   "rules_version": "2026.12.06.2"
-  },
-  {
+   "note": "同一例题第3个月反算：到手30000−4500−1850=23650 → 税前30000",
    "params": {
     "country": "CN"
    },
-   "item": {
-    "date": "2026-01-31",
-    "income_type": "wages",
-    "net": "3000",
-    "months": 1
-   },
-   "note": "到手不足减除费用时不扣税：到手 3000 → 3000",
-   "valid": true,
    "problems": [],
+   "source": "https://www.gov.cn/zhengce/2019-02/19/content_5366661.htm",
+   "tax": "1850.00",
+   "valid": true
+  },
+  {
+   "gross": "10000.00",
+   "item": {
+    "date": "2019-01-31",
+    "income_type": "wages",
+    "months": 1,
+    "net": "7910",
+    "pay_deductions": "2000",
+    "special_deductions": "2000"
+   },
+   "net": "7910.00",
+   "note": "2019年度汇算解读例题反算：1月工资1万元、三险一金2000元、预缴90元，到手7910 → 税前10000",
+   "params": {
+    "country": "CN"
+   },
+   "problems": [],
+   "source": "https://www.gov.cn/zhengce/2020-01/01/content_5465804.htm",
+   "tax": "90.00",
+   "valid": true
+  },
+  {
+   "gross": "48000.00",
+   "item": {
+    "date": "2020-01-15",
+    "income_type": "annual_bonus",
+    "net": "43410"
+   },
+   "net": "43410.00",
+   "note": "广西税务局百问百答例题反算：奖金48000元税额4590元，到手43410 → 48000",
+   "params": {
+    "country": "CN"
+   },
+   "problems": [],
+   "source": "https://guangxi.chinatax.gov.cn/xwdt/ztzl/lszt/gsgg/zlxz/202206/P020220607548637268234.pdf",
+   "tax": "4590.00",
+   "valid": true
+  },
+  {
+   "gross": "50000.00",
+   "item": {
+    "date": "2023-09-30",
+    "income_type": "annual_bonus",
+    "net": "45210"
+   },
+   "net": "45210.00",
+   "note": "惠州市税务局例题反算：奖金50000元税额4790元，到手45210 → 50000",
+   "params": {
+    "country": "CN"
+   },
+   "problems": [],
+   "source": "https://guangdong.chinatax.gov.cn/gdsw/hzsw_bqk_zyb/2023-11/01/content_39b9916965404edc975641deecf3506f.shtml",
+   "tax": "4790.00",
+   "valid": true
+  },
+  {
    "gross": "3000.00",
-   "tax": "0.00",
-   "net": "3000.00",
-   "rules": [
-    {
-     "rule": "iit.wages.monthly_deduction",
-     "region": "",
-     "valid_from": "2019-01-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "个人所得税扣缴申报管理办法（试行）（国家税务总局公告2018年第61号）",
-       "url": "https://www.gov.cn/gongbao/content/2019/content_5386991.htm"
-      }
-     ]
-    },
-    {
-     "rule": "iit.wages.withholding_scale",
-     "region": "",
-     "valid_from": "2019-01-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "个人所得税扣缴申报管理办法（试行）（国家税务总局公告2018年第61号）",
-       "url": "https://www.gov.cn/gongbao/content/2019/content_5386991.htm"
-      }
-     ]
-    }
-   ],
-   "rules_version": "2026.12.06.2"
-  },
-  {
-   "params": {
-    "country": "CN"
-   },
    "item": {
     "date": "2026-01-31",
     "income_type": "wages",
-    "net": "10000.01",
-    "months": 1
+    "months": 1,
+    "net": "3000"
    },
-   "note": "到手 10000.01：税额的舍入使到手只能是 10000.01 或更多的最小税前",
-   "valid": true,
-   "problems": [],
-   "gross": "10154.65",
-   "tax": "154.64",
-   "net": "10000.01",
-   "rules": [
-    {
-     "rule": "iit.wages.monthly_deduction",
-     "region": "",
-     "valid_from": "2019-01-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "个人所得税扣缴申报管理办法（试行）（国家税务总局公告2018年第61号）",
-       "url": "https://www.gov.cn/gongbao/content/2019/content_5386991.htm"
-      }
-     ]
-    },
-    {
-     "rule": "iit.wages.withholding_scale",
-     "region": "",
-     "valid_from": "2019-01-01",
-     "valid_until": "",
-     "sources": [
-      {
-       "title": "个人所得税扣缴申报管理办法（试行）（国家税务总局公告2018年第61号）",
-       "url": "https://www.gov.cn/gongbao/content/2019/content_5386991.htm"
-      }
-     ]
-    }
-   ],
-   "rules_version": "2026.12.06.2"
-  },
-  {
+   "net": "3000.00",
+   "note": "到手不足减除费用时不扣税：到手3000 → 3000",
    "params": {
     "country": "CN"
    },
+   "problems": [],
+   "source": "reference",
+   "tax": "0.00",
+   "valid": true
+  },
+  {
+   "gross": "10154.65",
+   "item": {
+    "date": "2026-01-31",
+    "income_type": "wages",
+    "months": 1,
+    "net": "10000.01"
+   },
+   "net": "10000.01",
+   "note": "到手10000.01：税额舍入到分，取到手不少于10000.01的最小税前",
+   "params": {
+    "country": "CN"
+   },
+   "problems": [],
+   "source": "reference",
+   "tax": "154.64",
+   "valid": true
+  },
+  {
+   "gross": "0.00",
+   "item": {
+    "date": "2026-01-31",
+    "income_type": "wages",
+    "months": 1,
+    "net": "0"
+   },
+   "net": "0.00",
+   "note": "到手0：税前0",
+   "params": {
+    "country": "CN"
+   },
+   "problems": [],
+   "source": "reference",
+   "tax": "0.00",
+   "valid": true
+  },
+  {
+   "gross": "51000.00",
+   "item": {
+    "date": "2026-03-31",
+    "income_type": "wages",
+    "months": 3,
+    "net": "49920"
+   },
+   "net": "49920.00",
+   "note": "累计应纳税所得额正好36000的到手：51000−1080=49920 → 51000",
+   "params": {
+    "country": "CN"
+   },
+   "problems": [],
+   "source": "reference",
+   "tax": "1080.00",
+   "valid": true
+  },
+  {
+   "gross": "70000.00",
+   "item": {
+    "date": "2026-07-31",
+    "full_year_deduction": true,
+    "income_type": "wages",
+    "months": 7,
+    "net": "69700"
+   },
+   "net": "69700.00",
+   "note": "公告2020年第19号：减除60000，税前70000税额300，到手69700 → 70000",
+   "params": {
+    "country": "CN"
+   },
+   "problems": [],
+   "source": "reference",
+   "tax": "300.00",
+   "valid": true
+  },
+  {
+   "gross": "",
+   "item": {
+    "date": "2020-12-31",
+    "full_year_deduction": true,
+    "income_type": "wages",
+    "months": 12,
+    "net": "69700"
+   },
+   "net": "",
+   "note": "公告2020年第19号施行前：full_year_deduction 报 range",
+   "params": {
+    "country": "CN"
+   },
+   "problems": [
+    {
+     "code": "range",
+     "field": "full_year_deduction"
+    }
+   ],
+   "source": "reference",
+   "tax": "",
+   "valid": false
+  },
+  {
+   "gross": "",
+   "item": {
+    "date": "2018-12-31",
+    "income_type": "wages",
+    "months": 12,
+    "net": "10000"
+   },
+   "net": "",
+   "note": "2019-01-01以前：range",
+   "params": {
+    "country": "CN"
+   },
+   "problems": [
+    {
+     "code": "range",
+     "field": "date"
+    }
+   ],
+   "source": "reference",
+   "tax": "",
+   "valid": false
+  },
+  {
+   "gross": "",
+   "item": {
+    "date": "2026-01-31",
+    "income_type": "wages",
+    "net": "10000"
+   },
+   "net": "",
+   "note": "工资缺 months",
+   "params": {
+    "country": "CN"
+   },
+   "problems": [
+    {
+     "code": "missing",
+     "field": "months"
+    }
+   ],
+   "source": "reference",
+   "tax": "",
+   "valid": false
+  },
+  {
+   "gross": "36000.00",
    "item": {
     "date": "2026-01-20",
     "income_type": "annual_bonus",
     "net": "34920"
    },
-   "note": "奖金 36000 到手 34920（3% 档的最高到手）",
-   "valid": true,
-   "problems": [],
-   "gross": "36000.00",
-   "tax": "1080.00",
    "net": "34920.00",
-   "rules": [
-    {
-     "rule": "iit.bonus.scale",
-     "region": "",
-     "valid_from": "2024-01-01",
-     "valid_until": "2028-01-01",
-     "sources": [
-      {
-       "title": "财政部 税务总局关于延续实施全年一次性奖金个人所得税政策的公告（财政部 税务总局公告2023年第30号）",
-       "url": "https://www.gov.cn/zhengce/zhengceku/202308/content_6900595.htm"
-      },
-      {
-       "title": "按月换算后的综合所得税率表（财税〔2018〕164号附件）",
-       "url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5202364/5202364/files/%E6%8C%89%E6%9C%88%E6%8D%A2%E7%AE%97%E5%90%8E%E7%9A%84%E7%BB%BC%E5%90%88%E6%89%80%E5%BE%97%E7%A8%8E%E7%8E%87%E8%A1%A8.docx"
-      }
-     ]
-    }
-   ],
-   "rules_version": "2026.12.06.2"
-  },
-  {
+   "note": "奖金36000到手34920（3%档的最高到手）",
    "params": {
     "country": "CN"
    },
+   "problems": [],
+   "source": "reference",
+   "tax": "1080.00",
+   "valid": true
+  },
+  {
+   "gross": "38566.68",
    "item": {
     "date": "2026-01-20",
     "income_type": "annual_bonus",
     "net": "34920.01"
    },
-   "note": "奖金到手 34920.01：3% 档到不了，10% 档里最小的是 38566.68（税额 3646.67）；36000.01 到 38566.67 之间的奖金到手反而少于 34920.01",
-   "valid": true,
-   "problems": [],
-   "gross": "38566.68",
-   "tax": "3646.67",
    "net": "34920.01",
-   "rules": [
-    {
-     "rule": "iit.bonus.scale",
-     "region": "",
-     "valid_from": "2024-01-01",
-     "valid_until": "2028-01-01",
-     "sources": [
-      {
-       "title": "财政部 税务总局关于延续实施全年一次性奖金个人所得税政策的公告（财政部 税务总局公告2023年第30号）",
-       "url": "https://www.gov.cn/zhengce/zhengceku/202308/content_6900595.htm"
-      },
-      {
-       "title": "按月换算后的综合所得税率表（财税〔2018〕164号附件）",
-       "url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5202364/5202364/files/%E6%8C%89%E6%9C%88%E6%8D%A2%E7%AE%97%E5%90%8E%E7%9A%84%E7%BB%BC%E5%90%88%E6%89%80%E5%BE%97%E7%A8%8E%E7%8E%87%E8%A1%A8.docx"
-      }
-     ]
-    }
-   ],
-   "rules_version": "2026.12.06.2"
-  },
-  {
+   "note": "奖金到手34920.01：3%档到不了，10%档里最小的是38566.68（税额3646.67）；36000.01到38566.67之间的奖金到手反而少于34920.01",
    "params": {
     "country": "CN"
    },
+   "problems": [],
+   "source": "reference",
+   "tax": "3646.67",
+   "valid": true
+  },
+  {
+   "gross": "",
    "item": {
     "date": "2026-01-20",
     "income_type": "annual_bonus",
-    "net": "1000",
-    "months": 1
+    "months": 1,
+    "net": "1000"
    },
-   "note": "奖金不读累计的字段",
-   "valid": false,
+   "net": "",
+   "note": "奖金不读累计的字段：unused",
+   "params": {
+    "country": "CN"
+   },
    "problems": [
     {
      "code": "unused",
      "field": "months"
     }
    ],
-   "gross": "",
+   "source": "reference",
    "tax": "",
-   "net": "",
-   "rules": [],
-   "rules_version": ""
+   "valid": false
   },
   {
+   "gross": "",
+   "item": {
+    "date": "2028-01-01",
+    "income_type": "annual_bonus",
+    "net": "1000"
+   },
+   "net": "",
+   "note": "2028-01-01起没有单独计税的规则：range",
    "params": {
     "country": "CN"
    },
+   "problems": [
+    {
+     "code": "range",
+     "field": "date"
+    }
+   ],
+   "source": "reference",
+   "tax": "",
+   "valid": false
+  },
+  {
+   "gross": "",
    "item": {
     "date": "2026-01-20",
     "income_type": "labour",
     "net": "1000"
    },
-   "note": "劳务报酬不反算",
-   "valid": false,
+   "net": "",
+   "note": "劳务报酬不反算：income_type",
+   "params": {
+    "country": "CN"
+   },
    "problems": [
     {
      "code": "income_type",
      "field": "income_type"
     }
    ],
-   "gross": "",
+   "source": "reference",
    "tax": "",
-   "net": "",
-   "rules": [],
-   "rules_version": ""
+   "valid": false
   }
  ]
 }

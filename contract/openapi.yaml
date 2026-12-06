@@ -37,7 +37,8 @@ paths:
         deduction of the monthly table. labour, author and royalty are one payment (每次收入): its income amount is
         income less 800 when income is at most 4000, less 20% above; author income amounts are reduced to 70%; labour
         uses 预扣率表二, author and royalty 20%.
-        Taxes are rounded to the cent; taxable_income is exact.
+        Taxes are rounded to the cent; taxable_income is exact, negative when the deductions exceed the income (the
+        tax is then 0); reliefs larger than the tax leave a tax of 0.
       requestBody:
         required: true
         content:
@@ -64,7 +65,8 @@ paths:
         CN (中华人民共和国个人所得税法 第六条, from tax year 2019): the annual reconciliation of the comprehensive
         income (综合所得汇算清缴). The income amount is wages plus 80% of labour, author and royalty income, author
         income reduced to 70% of that; taxable_income is the income amount less exempt income, the basic deduction of
-        60000 and the deduction fields, and tax is the scale applied to it less reliefs, rounded to the cent. balance
+        60000 and the deduction fields (negative when they exceed it, the tax then 0), and tax is the scale applied to
+        it less reliefs, rounded to the cent, never below 0. balance
         is tax less prepaid: positive to pay, negative to be refunded. A one-off annual bonus the person chose to tax
         apart (withholdIncomeTax annual_bonus) is not part of wages here. The rules are those in force on the last day
         of the year.
@@ -245,7 +247,10 @@ paths:
         intergeneracional, on the same base), work_injury (all the employer's), unemployment, wage_guarantee and training
         (on the base for contingencias profesionales, whose minimum is the tope mínimo of artículo 2.2), and
         solidarity (cotización adicional de solidaridad, on the part of remuneration above the maximum base, in
-        tranches; its base is that part).
+        tranches up to 10% and 50% above it, Ley General de la Seguridad Social artículo 19 bis; its base is that part;
+        for groups with daily bases the maximum is the daily maximum times days, the tranches' limits scaled with it
+        and rounded to the cent, Orden PJC/297/2026 artículo 17.2). Groups 1 to 7 are a whole month in alta: a part
+        of a month, whose maximum the Orden prorates by the days, is not calculated here.
       requestBody:
         required: true
         content:
@@ -293,7 +298,7 @@ components:
       description: An exact decimal amount, at least two decimals, more where the calculation gives them (560.0056).
     Rate:
       type: string
-      description: A percentage as a decimal string (3, 0.05).
+      description: A percentage as a decimal string (3, 0.05); in a request at most four decimals and at most 100.
     ItemProblem:
       type: object
       required: [code, field]
@@ -307,17 +312,23 @@ components:
       description: |
         A problem found in an item. The set grows as countries and operations are added: clients treat a code they do
         not know as "the item cannot be calculated for another reason".
-        amount: not an amount (a decimal string with at most two decimals), or negative where it cannot be.
+        An item is checked in two stages: first each field on its own (the form of dates and amounts, missing and
+        unused fields, unknown types, categories, regions and reliefs), every problem found listed; only an item
+        without such problems is then checked against the rules of its date (range, limit). problems are sorted by
+        field, then by code.
+        amount: not an amount (a decimal string with at most 12 integer digits and two decimals), or negative where
+        it cannot be; for calculateVat also on lines when the lines' amounts add up to more than 999999999999.99.
         date: not a date in the form YYYY-MM-DD.
-        range: no rules of the country are in force on the item's date.
+        range: no rules of the country are in force on the item's date (on reliefs[i] when the relief is not).
         income_type: not an income type of the country for this operation.
         months: not a number of months from 1 to 12.
+        days: not a number of days from 1 to 31.
         missing: the field is required for this income type.
         unused: the field does not apply to this income type; it is not ignored, so that a mistake is not hidden.
         category: not a tax category or levy of the country (in the region given).
         relief: not a relief of the country, or one that does not apply to the levy.
         limit: the amount is above the limit the rule sets for the regime the caller declared.
-      x-extensible-enum: [amount, date, range, income_type, months, missing, unused, category, relief, limit]
+      x-extensible-enum: [amount, date, range, income_type, months, days, missing, unused, category, relief, limit]
     Citation:
       type: object
       required: [title, url]
