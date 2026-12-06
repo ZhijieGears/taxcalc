@@ -357,6 +357,175 @@ func (s *Citation) SetURL(val string) {
 	s.URL = val
 }
 
+// Ref: #/components/schemas/CorporatePrepaymentItem
+type CorporatePrepaymentItem struct {
+	// The last day of the period (YYYY-MM-DD); it picks the rules.
+	Date string `json:"date"`
+	// The country's regime the enterprise qualifies for (see prepayCorporateTax).
+	Regime  string   `json:"regime"`
+	Profit  Money    `json:"profit"`
+	Prepaid OptMoney `json:"prepaid"`
+}
+
+// GetDate returns the value of Date.
+func (s *CorporatePrepaymentItem) GetDate() string {
+	return s.Date
+}
+
+// GetRegime returns the value of Regime.
+func (s *CorporatePrepaymentItem) GetRegime() string {
+	return s.Regime
+}
+
+// GetProfit returns the value of Profit.
+func (s *CorporatePrepaymentItem) GetProfit() Money {
+	return s.Profit
+}
+
+// GetPrepaid returns the value of Prepaid.
+func (s *CorporatePrepaymentItem) GetPrepaid() OptMoney {
+	return s.Prepaid
+}
+
+// SetDate sets the value of Date.
+func (s *CorporatePrepaymentItem) SetDate(val string) {
+	s.Date = val
+}
+
+// SetRegime sets the value of Regime.
+func (s *CorporatePrepaymentItem) SetRegime(val string) {
+	s.Regime = val
+}
+
+// SetProfit sets the value of Profit.
+func (s *CorporatePrepaymentItem) SetProfit(val Money) {
+	s.Profit = val
+}
+
+// SetPrepaid sets the value of Prepaid.
+func (s *CorporatePrepaymentItem) SetPrepaid(val OptMoney) {
+	s.Prepaid = val
+}
+
+// Ref: #/components/schemas/CorporatePrepaymentRequest
+type CorporatePrepaymentRequest struct {
+	// ISO 3166-1 alpha-2.
+	Country string                    `json:"country"`
+	Items   []CorporatePrepaymentItem `json:"items"`
+}
+
+// GetCountry returns the value of Country.
+func (s *CorporatePrepaymentRequest) GetCountry() string {
+	return s.Country
+}
+
+// GetItems returns the value of Items.
+func (s *CorporatePrepaymentRequest) GetItems() []CorporatePrepaymentItem {
+	return s.Items
+}
+
+// SetCountry sets the value of Country.
+func (s *CorporatePrepaymentRequest) SetCountry(val string) {
+	s.Country = val
+}
+
+// SetItems sets the value of Items.
+func (s *CorporatePrepaymentRequest) SetItems(val []CorporatePrepaymentItem) {
+	s.Items = val
+}
+
+// Ref: #/components/schemas/CorporatePrepaymentResult
+type CorporatePrepaymentResult struct {
+	Valid         bool          `json:"valid"`
+	Problems      []ItemProblem `json:"problems"`
+	Rate          Rate          `json:"rate"`
+	TaxableIncome Exact         `json:"taxable_income"`
+	CumulativeTax Money         `json:"cumulative_tax"`
+	Balance       Money         `json:"balance"`
+	Rules         []RuleUsed    `json:"rules"`
+	RulesVersion  string        `json:"rules_version"`
+}
+
+// GetValid returns the value of Valid.
+func (s *CorporatePrepaymentResult) GetValid() bool {
+	return s.Valid
+}
+
+// GetProblems returns the value of Problems.
+func (s *CorporatePrepaymentResult) GetProblems() []ItemProblem {
+	return s.Problems
+}
+
+// GetRate returns the value of Rate.
+func (s *CorporatePrepaymentResult) GetRate() Rate {
+	return s.Rate
+}
+
+// GetTaxableIncome returns the value of TaxableIncome.
+func (s *CorporatePrepaymentResult) GetTaxableIncome() Exact {
+	return s.TaxableIncome
+}
+
+// GetCumulativeTax returns the value of CumulativeTax.
+func (s *CorporatePrepaymentResult) GetCumulativeTax() Money {
+	return s.CumulativeTax
+}
+
+// GetBalance returns the value of Balance.
+func (s *CorporatePrepaymentResult) GetBalance() Money {
+	return s.Balance
+}
+
+// GetRules returns the value of Rules.
+func (s *CorporatePrepaymentResult) GetRules() []RuleUsed {
+	return s.Rules
+}
+
+// GetRulesVersion returns the value of RulesVersion.
+func (s *CorporatePrepaymentResult) GetRulesVersion() string {
+	return s.RulesVersion
+}
+
+// SetValid sets the value of Valid.
+func (s *CorporatePrepaymentResult) SetValid(val bool) {
+	s.Valid = val
+}
+
+// SetProblems sets the value of Problems.
+func (s *CorporatePrepaymentResult) SetProblems(val []ItemProblem) {
+	s.Problems = val
+}
+
+// SetRate sets the value of Rate.
+func (s *CorporatePrepaymentResult) SetRate(val Rate) {
+	s.Rate = val
+}
+
+// SetTaxableIncome sets the value of TaxableIncome.
+func (s *CorporatePrepaymentResult) SetTaxableIncome(val Exact) {
+	s.TaxableIncome = val
+}
+
+// SetCumulativeTax sets the value of CumulativeTax.
+func (s *CorporatePrepaymentResult) SetCumulativeTax(val Money) {
+	s.CumulativeTax = val
+}
+
+// SetBalance sets the value of Balance.
+func (s *CorporatePrepaymentResult) SetBalance(val Money) {
+	s.Balance = val
+}
+
+// SetRules sets the value of Rules.
+func (s *CorporatePrepaymentResult) SetRules(val []RuleUsed) {
+	s.Rules = val
+}
+
+// SetRulesVersion sets the value of RulesVersion.
+func (s *CorporatePrepaymentResult) SetRulesVersion(val string) {
+	s.RulesVersion = val
+}
+
 type Exact string
 
 // Ref: #/components/schemas/GrossFromNetItem
@@ -1045,6 +1214,20 @@ func (o OptVatRounding) Or(d VatRounding) VatRounding {
 		return v
 	}
 	return d
+}
+
+type PrepayCorporateTaxOK struct {
+	Results []CorporatePrepaymentResult `json:"results"`
+}
+
+// GetResults returns the value of Results.
+func (s *PrepayCorporateTaxOK) GetResults() []CorporatePrepaymentResult {
+	return s.Results
+}
+
+// SetResults sets the value of Results.
+func (s *PrepayCorporateTaxOK) SetResults(val []CorporatePrepaymentResult) {
+	s.Results = val
 }
 
 // Ref: #/components/schemas/Problem

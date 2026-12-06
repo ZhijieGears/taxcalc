@@ -1,0 +1,390 @@
+{
+ "operation": "prepayCorporateTax",
+ "note": "中国：企业所得税按季（月）累计预缴（中华人民共和国企业所得税法 第四条、第二十八条、第五十四条，小型微利企业按财政部 税务总局公告2023年第12号）；累计税额 = 累计利润 × 计入比例 × 税率，四舍五入到分一次，减去已预缴的。期望值由独立的 Decimal 实现算出。",
+ "cases": [
+  {
+   "params": {
+    "country": "CN"
+   },
+   "item": {
+    "date": "2025-03-31",
+    "regime": "standard",
+    "profit": "1000000.00"
+   },
+   "note": "中华人民共和国企业所得税法 第四条：税率 25%，第一季度",
+   "valid": true,
+   "problems": [],
+   "rate": "25",
+   "taxable_income": "1000000.00",
+   "cumulative_tax": "250000.00",
+   "balance": "250000.00",
+   "rules": [
+    {
+     "rule": "cit.standard",
+     "region": "",
+     "valid_from": "2008-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "中华人民共和国企业所得税法（中华人民共和国主席令第六十三号）",
+       "url": "http://www.gov.cn/gongbao/content/2007/content_609907.htm"
+      }
+     ]
+    }
+   ],
+   "rules_version": "2026.12.06"
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "item": {
+    "date": "2025-06-30",
+    "regime": "standard",
+    "profit": "2500000.00",
+    "prepaid": "250000.00"
+   },
+   "note": "中华人民共和国企业所得税法 第五十四条：按季累计预缴，减去前几季已预缴的",
+   "valid": true,
+   "problems": [],
+   "rate": "25",
+   "taxable_income": "2500000.00",
+   "cumulative_tax": "625000.00",
+   "balance": "375000.00",
+   "rules": [
+    {
+     "rule": "cit.standard",
+     "region": "",
+     "valid_from": "2008-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "中华人民共和国企业所得税法（中华人民共和国主席令第六十三号）",
+       "url": "http://www.gov.cn/gongbao/content/2007/content_609907.htm"
+      }
+     ]
+    }
+   ],
+   "rules_version": "2026.12.06"
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "item": {
+    "date": "2025-09-30",
+    "regime": "standard",
+    "profit": "800000.00",
+    "prepaid": "625000.00"
+   },
+   "note": "累计利润下降：应补为负（是否退由调用方定）",
+   "valid": true,
+   "problems": [],
+   "rate": "25",
+   "taxable_income": "800000.00",
+   "cumulative_tax": "200000.00",
+   "balance": "-425000.00",
+   "rules": [
+    {
+     "rule": "cit.standard",
+     "region": "",
+     "valid_from": "2008-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "中华人民共和国企业所得税法（中华人民共和国主席令第六十三号）",
+       "url": "http://www.gov.cn/gongbao/content/2007/content_609907.htm"
+      }
+     ]
+    }
+   ],
+   "rules_version": "2026.12.06"
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "item": {
+    "date": "2025-03-31",
+    "regime": "standard",
+    "profit": "-50000.00"
+   },
+   "note": "累计亏损不产生税",
+   "valid": true,
+   "problems": [],
+   "rate": "25",
+   "taxable_income": "0.00",
+   "cumulative_tax": "0.00",
+   "balance": "0.00",
+   "rules": [
+    {
+     "rule": "cit.standard",
+     "region": "",
+     "valid_from": "2008-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "中华人民共和国企业所得税法（中华人民共和国主席令第六十三号）",
+       "url": "http://www.gov.cn/gongbao/content/2007/content_609907.htm"
+      }
+     ]
+    }
+   ],
+   "rules_version": "2026.12.06"
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "item": {
+    "date": "2025-12-31",
+    "regime": "high_tech",
+    "profit": "1234567.89"
+   },
+   "note": "中华人民共和国企业所得税法 第二十八条：高新技术企业 15%",
+   "valid": true,
+   "problems": [],
+   "rate": "15",
+   "taxable_income": "1234567.89",
+   "cumulative_tax": "185185.18",
+   "balance": "185185.18",
+   "rules": [
+    {
+     "rule": "cit.high_tech",
+     "region": "",
+     "valid_from": "2008-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "中华人民共和国企业所得税法（中华人民共和国主席令第六十三号）",
+       "url": "http://www.gov.cn/gongbao/content/2007/content_609907.htm"
+      }
+     ]
+    }
+   ],
+   "rules_version": "2026.12.06"
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "item": {
+    "date": "2008-01-01",
+    "regime": "standard",
+    "profit": "0.03"
+   },
+   "note": "中华人民共和国企业所得税法 第五十四条 自 2008-01-01 起施行",
+   "valid": true,
+   "problems": [],
+   "rate": "25",
+   "taxable_income": "0.03",
+   "cumulative_tax": "0.01",
+   "balance": "0.01",
+   "rules": [
+    {
+     "rule": "cit.standard",
+     "region": "",
+     "valid_from": "2008-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "中华人民共和国企业所得税法（中华人民共和国主席令第六十三号）",
+       "url": "http://www.gov.cn/gongbao/content/2007/content_609907.htm"
+      }
+     ]
+    }
+   ],
+   "rules_version": "2026.12.06"
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "item": {
+    "date": "2023-03-31",
+    "regime": "small_low_profit",
+    "profit": "1000000.00"
+   },
+   "note": "财政部 税务总局公告2023年第12号 第三条：小型微利企业减按 25% 计入、按 20%（实际 5%）",
+   "valid": true,
+   "problems": [],
+   "rate": "20",
+   "taxable_income": "250000.00",
+   "cumulative_tax": "50000.00",
+   "balance": "50000.00",
+   "rules": [
+    {
+     "rule": "cit.small_low_profit",
+     "region": "",
+     "valid_from": "2023-01-01",
+     "valid_until": "2028-01-01",
+     "sources": [
+      {
+       "title": "中华人民共和国企业所得税法（中华人民共和国主席令第六十三号）",
+       "url": "http://www.gov.cn/gongbao/content/2007/content_609907.htm"
+      },
+      {
+       "title": "财政部 税务总局关于进一步支持小微企业和个体工商户发展有关税费政策的公告（财政部 税务总局公告2023年第12号）",
+       "url": "https://www.gov.cn/zhengce/zhengceku/202308/content_6896379.htm"
+      }
+     ]
+    }
+   ],
+   "rules_version": "2026.12.06"
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "item": {
+    "date": "2027-12-31",
+    "regime": "small_low_profit",
+    "profit": "3000000.00",
+    "prepaid": "100000.00"
+   },
+   "note": "公告2023年第12号 第五条：300 万元以内照用",
+   "valid": true,
+   "problems": [],
+   "rate": "20",
+   "taxable_income": "750000.00",
+   "cumulative_tax": "150000.00",
+   "balance": "50000.00",
+   "rules": [
+    {
+     "rule": "cit.small_low_profit",
+     "region": "",
+     "valid_from": "2023-01-01",
+     "valid_until": "2028-01-01",
+     "sources": [
+      {
+       "title": "中华人民共和国企业所得税法（中华人民共和国主席令第六十三号）",
+       "url": "http://www.gov.cn/gongbao/content/2007/content_609907.htm"
+      },
+      {
+       "title": "财政部 税务总局关于进一步支持小微企业和个体工商户发展有关税费政策的公告（财政部 税务总局公告2023年第12号）",
+       "url": "https://www.gov.cn/zhengce/zhengceku/202308/content_6896379.htm"
+      }
+     ]
+    }
+   ],
+   "rules_version": "2026.12.06"
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "item": {
+    "date": "2025-03-31",
+    "regime": "small_low_profit",
+    "profit": "0.01"
+   },
+   "note": "应纳税所得额 0.01 × 25% = 0.0025 精确保留，税额 0.0005 舍入为 0.00",
+   "valid": true,
+   "problems": [],
+   "rate": "20",
+   "taxable_income": "0.0025",
+   "cumulative_tax": "0.00",
+   "balance": "0.00",
+   "rules": [
+    {
+     "rule": "cit.small_low_profit",
+     "region": "",
+     "valid_from": "2023-01-01",
+     "valid_until": "2028-01-01",
+     "sources": [
+      {
+       "title": "中华人民共和国企业所得税法（中华人民共和国主席令第六十三号）",
+       "url": "http://www.gov.cn/gongbao/content/2007/content_609907.htm"
+      },
+      {
+       "title": "财政部 税务总局关于进一步支持小微企业和个体工商户发展有关税费政策的公告（财政部 税务总局公告2023年第12号）",
+       "url": "https://www.gov.cn/zhengce/zhengceku/202308/content_6896379.htm"
+      }
+     ]
+    }
+   ],
+   "rules_version": "2026.12.06"
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "item": {
+    "date": "2025-06-30",
+    "regime": "small_low_profit",
+    "profit": "3000000.01"
+   },
+   "note": "超过 300 万元不是小型微利企业（公告2023年第12号 第五条）",
+   "valid": false,
+   "problems": [
+    {
+     "code": "limit",
+     "field": "profit"
+    }
+   ],
+   "rate": "",
+   "taxable_income": "",
+   "cumulative_tax": "",
+   "balance": "",
+   "rules": [],
+   "rules_version": ""
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "item": {
+    "date": "2022-12-31",
+    "regime": "small_low_profit",
+    "profit": "100.00"
+   },
+   "note": "2023 年以前的小型微利企业规则没有转录",
+   "valid": false,
+   "problems": [
+    {
+     "code": "range",
+     "field": "date"
+    }
+   ],
+   "rate": "",
+   "taxable_income": "",
+   "cumulative_tax": "",
+   "balance": "",
+   "rules": [],
+   "rules_version": ""
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "item": {
+    "date": "2025-02-30",
+    "regime": "nonprofit",
+    "profit": "1.00",
+    "prepaid": "-1.00"
+   },
+   "note": "没有的类型、负的已预缴、写错的日期一起报出",
+   "valid": false,
+   "problems": [
+    {
+     "code": "date",
+     "field": "date"
+    },
+    {
+     "code": "amount",
+     "field": "prepaid"
+    },
+    {
+     "code": "category",
+     "field": "regime"
+    }
+   ],
+   "rate": "",
+   "taxable_income": "",
+   "cumulative_tax": "",
+   "balance": "",
+   "rules": [],
+   "rules_version": ""
+  }
+ ]
+}

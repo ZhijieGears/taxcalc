@@ -98,6 +98,25 @@ func (UnimplementedHandler) GrossFromNet(ctx context.Context, req *GrossFromNetR
 	return r, ht.ErrNotImplemented
 }
 
+// PrepayCorporateTax implements prepayCorporateTax operation.
+//
+// The cumulative method: profit is the year's actual profit up to the end of the period (date), which
+// the caller works out (a loss is negative and gives no tax); taxable_income is profit times the share
+// of the regime that counts (all of it, or less for a regime that counts a part); cumulative_tax is
+// taxable_income times the rate, rounded to the cent half away from zero; balance is cumulative_tax
+// less prepaid, what the year's earlier periods already prepaid: positive to pay, negative when more
+// was prepaid (whether it is refunded is the caller's). The regime the enterprise qualifies for is the
+// caller's; a regime with a limit on the profit gives the problem limit above it. CN
+// (中华人民共和国企业所得税法 第五十四条: monthly or quarterly prepayment): standard
+// (25%, 第四条), high_tech (15%, 第二十八条), small_low_profit (25% of the income at 20%, for
+// annual taxable income up to 3000000, 财政部 税务总局公告2023年第12号, 2023-01-01 to
+// 2027-12-31). The rules are those in force on date.
+//
+// POST /corporate-tax/prepayment
+func (UnimplementedHandler) PrepayCorporateTax(ctx context.Context, req *CorporatePrepaymentRequest) (r *PrepayCorporateTaxOK, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
 // WithholdIncomeTax implements withholdIncomeTax operation.
 //
 // CN (国家税务总局公告2018年第61号, from 2019-01-01): income_type wages uses the cumulative

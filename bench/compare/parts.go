@@ -122,6 +122,11 @@ func stamp(c map[string]any) bool {
 	return strings.HasPrefix(s, "stamp_")
 }
 
+func OwnCorporate(c map[string]any) any {
+	f, _ := ops.CorporatePrepayment(country(c))
+	return f(rules()[country(c)], *itemOf[gen.CorporatePrepaymentItem](c))
+}
+
 func OwnLevy(c map[string]any) any {
 	f, _ := ops.Levy(country(c))
 	return f(rules()[country(c)], *itemOf[gen.LevyItem](c))
@@ -157,6 +162,11 @@ var Parts = []Part{
 		Name: "中国印花税", File: "calculate-levies.json", Input: []string{"item"},
 		Select:     func(c map[string]any) bool { return country(c) == "CN" && stamp(c) },
 		Candidates: []Candidate{{Name: Own, Footprint: "own", Run: OwnLevy}},
+	},
+	{
+		Name: "中国企业所得税预缴", File: "prepay-corporate-tax.json", Input: []string{"item"},
+		Select:     func(c map[string]any) bool { return country(c) == "CN" },
+		Candidates: []Candidate{{Name: Own, Footprint: "own", Run: OwnCorporate}},
 	},
 	{
 		Name: "西班牙增值税计算", File: "calculate-vat.json", Input: []string{"item"},

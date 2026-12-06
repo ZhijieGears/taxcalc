@@ -97,11 +97,12 @@ var batch = map[string]struct {
 	field string
 	item  []string
 }{
-	"withholdIncomeTax": {"items", []string{"item"}},
-	"assessIncomeTax":   {"items", []string{"item"}},
-	"grossFromNet":      {"items", []string{"item"}},
-	"calculateVat":      {"items", []string{"item"}},
-	"calculateLevies":   {"items", []string{"item"}},
+	"withholdIncomeTax":  {"items", []string{"item"}},
+	"assessIncomeTax":    {"items", []string{"item"}},
+	"grossFromNet":       {"items", []string{"item"}},
+	"calculateVat":       {"items", []string{"item"}},
+	"calculateLevies":    {"items", []string{"item"}},
+	"prepayCorporateTax": {"items", []string{"item"}},
 }
 
 func item(c map[string]any, keys []string) any {

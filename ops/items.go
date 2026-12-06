@@ -21,9 +21,10 @@ const (
 	ProblemUnused     gen.ProblemCode = "unused"
 	ProblemCategory   gen.ProblemCode = "category"
 	ProblemRelief     gen.ProblemCode = "relief"
+	ProblemLimit      gen.ProblemCode = "limit"
 )
 
-var Problems = []gen.ProblemCode{ProblemAmount, ProblemDate, ProblemRange, ProblemIncomeType, ProblemMonths, ProblemMissing, ProblemUnused, ProblemCategory, ProblemRelief}
+var Problems = []gen.ProblemCode{ProblemAmount, ProblemDate, ProblemRange, ProblemIncomeType, ProblemMonths, ProblemMissing, ProblemUnused, ProblemCategory, ProblemRelief, ProblemLimit}
 
 type fields struct {
 	problems []gen.ItemProblem
@@ -48,6 +49,15 @@ func (f *fields) money(field string, v gen.OptMoney, need bool) Dec {
 func (f *fields) required(field string, v gen.Money) Dec {
 	d, ok := ParseMoney(string(v))
 	if !ok || d < 0 {
+		f.add(ProblemAmount, field)
+		return 0
+	}
+	return d
+}
+
+func (f *fields) signed(field string, v gen.Money) Dec {
+	d, ok := ParseMoney(string(v))
+	if !ok {
 		f.add(ProblemAmount, field)
 		return 0
 	}

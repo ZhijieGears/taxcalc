@@ -718,6 +718,175 @@ func (s *Server) handleGrossFromNetRequest(args [0]string, argsEscaped bool, w h
 	}
 }
 
+// handlePrepayCorporateTaxRequest handles prepayCorporateTax operation.
+//
+// The cumulative method: profit is the year's actual profit up to the end of the period (date), which
+// the caller works out (a loss is negative and gives no tax); taxable_income is profit times the share
+// of the regime that counts (all of it, or less for a regime that counts a part); cumulative_tax is
+// taxable_income times the rate, rounded to the cent half away from zero; balance is cumulative_tax
+// less prepaid, what the year's earlier periods already prepaid: positive to pay, negative when more
+// was prepaid (whether it is refunded is the caller's). The regime the enterprise qualifies for is the
+// caller's; a regime with a limit on the profit gives the problem limit above it. CN
+// (中华人民共和国企业所得税法 第五十四条: monthly or quarterly prepayment): standard
+// (25%, 第四条), high_tech (15%, 第二十八条), small_low_profit (25% of the income at 20%, for
+// annual taxable income up to 3000000, 财政部 税务总局公告2023年第12号, 2023-01-01 to
+// 2027-12-31). The rules are those in force on date.
+//
+// POST /corporate-tax/prepayment
+func (s *Server) handlePrepayCorporateTaxRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/corporate-tax/prepayment"
+	statusWriter := &codeRecorder{ResponseWriter: w}
+	w = statusWriter
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("prepayCorporateTax"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.HTTPRouteKey.String("/corporate-tax/prepayment"),
+	}
+	// Add attributes from config.
+	otelAttrs = append(otelAttrs, s.cfg.Attributes...)
+
+	// Start a span for this request.
+	ctx, span := s.cfg.Tracer.Start(r.Context(), PrepayCorporateTaxOperation,
+		trace.WithAttributes(otelAttrs...),
+		serverSpanKind,
+	)
+	defer span.End()
+
+	// Add Labeler to context.
+	labeler := &Labeler{attrs: otelAttrs}
+	ctx = contextWithLabeler(ctx, labeler)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		elapsedDuration := time.Since(startTime)
+
+		attrSet := labeler.AttributeSet()
+		attrs := attrSet.ToSlice()
+		code := statusWriter.status
+		if code != 0 {
+			codeAttr := semconv.HTTPResponseStatusCode(code)
+			attrs = append(attrs, codeAttr)
+			span.SetAttributes(attrs...)
+		}
+		attrOpt := metric.WithAttributes(attrs...)
+
+		// Increment request counter.
+		s.requests.Add(ctx, 1, attrOpt)
+
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		s.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), attrOpt)
+	}()
+
+	var (
+		recordError = func(stage string, err error) {
+			span.RecordError(err)
+
+			// https://opentelemetry.io/docs/specs/semconv/http/http-spans/#status
+			// Span Status MUST be left unset if HTTP status code was in the 1xx, 2xx or 3xx ranges,
+			// unless there was another error (e.g., network error receiving the response body; or 3xx codes with
+			// max redirects exceeded), in which case status MUST be set to Error.
+			code := statusWriter.status
+			if code < 100 || code >= 500 {
+				span.SetStatus(codes.Error, stage)
+			}
+
+			attrSet := labeler.AttributeSet()
+			attrs := attrSet.ToSlice()
+			if code != 0 {
+				attrs = append(attrs, semconv.HTTPResponseStatusCode(code))
+			}
+
+			s.errors.Add(ctx, 1, metric.WithAttributes(attrs...))
+		}
+		err          error
+		opErrContext = ogenerrors.OperationContext{
+			Name: PrepayCorporateTaxOperation,
+			ID:   "prepayCorporateTax",
+		}
+	)
+
+	var rawBody []byte
+	request, rawBody, close, err := s.decodePrepayCorporateTaxRequest(r)
+	if err != nil {
+		err = &ogenerrors.DecodeRequestError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		if encodeErr := encodeErrorResponse(s.h.NewError(ctx, err), w, span); encodeErr != nil {
+			defer recordError("DecodeRequest", err)
+		}
+		return
+	}
+	defer func() {
+		if err := close(); err != nil {
+			recordError("CloseRequest", err)
+		}
+	}()
+
+	var response *PrepayCorporateTaxOK
+	if m := s.cfg.Middleware; m != nil {
+		mreq := middleware.Request{
+			Context:          ctx,
+			OperationName:    PrepayCorporateTaxOperation,
+			OperationSummary: "Corporate income tax a resident enterprise prepays for a period of its tax year",
+			OperationID:      "prepayCorporateTax",
+			Body:             request,
+			RawBody:          rawBody,
+			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
+			Raw:              r,
+		}
+
+		type (
+			Request  = *CorporatePrepaymentRequest
+			Params   = struct{}
+			Response = *PrepayCorporateTaxOK
+		)
+		response, err = middleware.HookMiddleware[
+			Request,
+			Params,
+			Response,
+		](
+			m,
+			mreq,
+			nil,
+			func(ctx context.Context, request Request, params Params) (response Response, err error) {
+				response, err = s.h.PrepayCorporateTax(ctx, request)
+				return response, err
+			},
+		)
+	} else {
+		response, err = s.h.PrepayCorporateTax(ctx, request)
+	}
+	if err != nil {
+		if errRes, ok := errors.Into[*ProblemStatusCode](err); ok {
+			if err := encodeErrorResponse(errRes, w, span); err != nil {
+				defer recordError("Internal", err)
+			}
+			return
+		}
+		if errors.Is(err, ht.ErrNotImplemented) {
+			s.cfg.ErrorHandler(ctx, w, r, err)
+			return
+		}
+		if err := encodeErrorResponse(s.h.NewError(ctx, err), w, span); err != nil {
+			defer recordError("Internal", err)
+		}
+		return
+	}
+
+	if err := encodePrepayCorporateTaxResponse(response, w, span); err != nil {
+		defer recordError("EncodeResponse", err)
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+			s.cfg.ErrorHandler(ctx, w, r, err)
+		}
+		return
+	}
+}
+
 // handleWithholdIncomeTaxRequest handles withholdIncomeTax operation.
 //
 // CN (国家税务总局公告2018年第61号, from 2019-01-01): income_type wages uses the cumulative

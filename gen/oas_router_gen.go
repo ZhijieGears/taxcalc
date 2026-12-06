@@ -11,13 +11,16 @@ import (
 )
 
 var (
+	rn7AllowedHeaders = map[string]string{
+		"POST": "Content-Type",
+	}
 	rn1AllowedHeaders = map[string]string{
 		"POST": "Content-Type",
 	}
 	rn6AllowedHeaders = map[string]string{
 		"POST": "Content-Type",
 	}
-	rn7AllowedHeaders = map[string]string{
+	rn8AllowedHeaders = map[string]string{
 		"POST": "Content-Type",
 	}
 	rn3AllowedHeaders = map[string]string{
@@ -78,6 +81,31 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 				break
 			}
 			switch elem[0] {
+			case 'c': // Prefix: "corporate-tax/prepayment"
+
+				if l := len("corporate-tax/prepayment"); len(elem) >= l && elem[0:l] == "corporate-tax/prepayment" {
+					elem = elem[l:]
+				} else {
+					break
+				}
+
+				if len(elem) == 0 {
+					// Leaf node.
+					switch r.Method {
+					case "POST":
+						s.handlePrepayCorporateTaxRequest([0]string{}, elemIsEscaped, w, r)
+					default:
+						s.notAllowed(w, r, notAllowedParams{
+							allowedMethods: "POST",
+							allowedHeaders: rn7AllowedHeaders,
+							acceptPost:     "application/json",
+							acceptPatch:    "",
+						})
+					}
+
+					return
+				}
+
 			case 'i': // Prefix: "income-tax/"
 
 				if l := len("income-tax/"); len(elem) >= l && elem[0:l] == "income-tax/" {
@@ -156,7 +184,7 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 						default:
 							s.notAllowed(w, r, notAllowedParams{
 								allowedMethods: "POST",
-								allowedHeaders: rn7AllowedHeaders,
+								allowedHeaders: rn8AllowedHeaders,
 								acceptPost:     "application/json",
 								acceptPatch:    "",
 							})
@@ -317,6 +345,31 @@ func (s *Server) FindPath(method string, u *url.URL) (r Route, _ bool) {
 				break
 			}
 			switch elem[0] {
+			case 'c': // Prefix: "corporate-tax/prepayment"
+
+				if l := len("corporate-tax/prepayment"); len(elem) >= l && elem[0:l] == "corporate-tax/prepayment" {
+					elem = elem[l:]
+				} else {
+					break
+				}
+
+				if len(elem) == 0 {
+					// Leaf node.
+					switch method {
+					case "POST":
+						r.name = PrepayCorporateTaxOperation
+						r.summary = "Corporate income tax a resident enterprise prepays for a period of its tax year"
+						r.operationID = "prepayCorporateTax"
+						r.operationGroup = ""
+						r.pathPattern = "/corporate-tax/prepayment"
+						r.args = args
+						r.count = 0
+						return r, true
+					default:
+						return
+					}
+				}
+
 			case 'i': // Prefix: "income-tax/"
 
 				if l := len("income-tax/"); len(elem) >= l && elem[0:l] == "income-tax/" {

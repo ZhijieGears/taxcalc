@@ -196,6 +196,39 @@ paths:
                     type: array
                     items: {$ref: '#/components/schemas/LevyResult'}
         default: {$ref: '#/components/responses/Problem'}
+  /corporate-tax/prepayment:
+    post:
+      operationId: prepayCorporateTax
+      summary: Corporate income tax a resident enterprise prepays for a period of its tax year
+      description: |
+        The cumulative method: profit is the year's actual profit up to the end of the period (date), which the caller
+        works out (a loss is negative and gives no tax); taxable_income is profit times the share of the regime that
+        counts (all of it, or less for a regime that counts a part); cumulative_tax is taxable_income times the rate,
+        rounded to the cent half away from zero; balance is cumulative_tax less prepaid, what the year's earlier
+        periods already prepaid: positive to pay, negative when more was prepaid (whether it is refunded is the
+        caller's). The regime the enterprise qualifies for is the caller's; a regime with a limit on the profit gives
+        the problem limit above it.
+        CN (中华人民共和国企业所得税法 第五十四条: monthly or quarterly prepayment): standard (25%, 第四条), high_tech
+        (15%, 第二十八条), small_low_profit (25% of the income at 20%, for annual taxable income up to 3000000,
+        财政部 税务总局公告2023年第12号, 2023-01-01 to 2027-12-31). The rules are those in force on date.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/CorporatePrepaymentRequest'}
+      responses:
+        '200':
+          description: One result per item
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/CorporatePrepaymentResult'}
+        default: {$ref: '#/components/responses/Problem'}
 components:
   responses:
     Problem:
@@ -248,7 +281,8 @@ components:
         unused: the field does not apply to this income type; it is not ignored, so that a mistake is not hidden.
         category: not a tax category or levy of the country (in the region given).
         relief: not a relief of the country, or one that does not apply to the levy.
-      x-extensible-enum: [amount, date, range, income_type, months, missing, unused, category, relief]
+        limit: the amount is above the limit the rule sets for the regime the caller declared.
+      x-extensible-enum: [amount, date, range, income_type, months, missing, unused, category, relief, limit]
     Citation:
       type: object
       required: [title, url]
@@ -504,6 +538,39 @@ components:
           items: {$ref: '#/components/schemas/ItemProblem'}
         rate: {$ref: '#/components/schemas/Rate'}
         amount: {$ref: '#/components/schemas/Money'}
+        rules:
+          type: array
+          items: {$ref: '#/components/schemas/RuleUsed'}
+        rules_version: {type: string}
+    CorporatePrepaymentRequest:
+      type: object
+      required: [country, items]
+      properties:
+        country: {type: string, description: 'ISO 3166-1 alpha-2'}
+        items:
+          type: array
+          maxItems: 1000
+          items: {$ref: '#/components/schemas/CorporatePrepaymentItem'}
+    CorporatePrepaymentItem:
+      type: object
+      required: [date, regime, profit]
+      properties:
+        date: {type: string, description: The last day of the period (YYYY-MM-DD); it picks the rules.}
+        regime: {type: string, description: The country's regime the enterprise qualifies for (see prepayCorporateTax).}
+        profit: {$ref: '#/components/schemas/Money'}
+        prepaid: {$ref: '#/components/schemas/Money'}
+    CorporatePrepaymentResult:
+      type: object
+      required: [valid, problems, rate, taxable_income, cumulative_tax, balance, rules, rules_version]
+      properties:
+        valid: {type: boolean}
+        problems:
+          type: array
+          items: {$ref: '#/components/schemas/ItemProblem'}
+        rate: {$ref: '#/components/schemas/Rate'}
+        taxable_income: {$ref: '#/components/schemas/Exact'}
+        cumulative_tax: {$ref: '#/components/schemas/Money'}
+        balance: {$ref: '#/components/schemas/Money'}
         rules:
           type: array
           items: {$ref: '#/components/schemas/RuleUsed'}

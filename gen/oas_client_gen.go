@@ -100,6 +100,22 @@ type Invoker interface {
 	//
 	// POST /income-tax/gross-from-net
 	GrossFromNet(ctx context.Context, request *GrossFromNetRequest) (*GrossFromNetOK, error)
+	// PrepayCorporateTax invokes prepayCorporateTax operation.
+	//
+	// The cumulative method: profit is the year's actual profit up to the end of the period (date), which
+	// the caller works out (a loss is negative and gives no tax); taxable_income is profit times the share
+	// of the regime that counts (all of it, or less for a regime that counts a part); cumulative_tax is
+	// taxable_income times the rate, rounded to the cent half away from zero; balance is cumulative_tax
+	// less prepaid, what the year's earlier periods already prepaid: positive to pay, negative when more
+	// was prepaid (whether it is refunded is the caller's). The regime the enterprise qualifies for is the
+	// caller's; a regime with a limit on the profit gives the problem limit above it. CN
+	// (中华人民共和国企业所得税法 第五十四条: monthly or quarterly prepayment): standard
+	// (25%, 第四条), high_tech (15%, 第二十八条), small_low_profit (25% of the income at 20%, for
+	// annual taxable income up to 3000000, 财政部 税务总局公告2023年第12号, 2023-01-01 to
+	// 2027-12-31). The rules are those in force on date.
+	//
+	// POST /corporate-tax/prepayment
+	PrepayCorporateTax(ctx context.Context, request *CorporatePrepaymentRequest) (*PrepayCorporateTaxOK, error)
 	// WithholdIncomeTax invokes withholdIncomeTax operation.
 	//
 	// CN (国家税务总局公告2018年第61号, from 2019-01-01): income_type wages uses the cumulative
@@ -533,6 +549,99 @@ func (c *Client) sendGrossFromNet(ctx context.Context, request *GrossFromNetRequ
 
 	stage = "DecodeResponse"
 	result, err := decodeGrossFromNetResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// PrepayCorporateTax invokes prepayCorporateTax operation.
+//
+// The cumulative method: profit is the year's actual profit up to the end of the period (date), which
+// the caller works out (a loss is negative and gives no tax); taxable_income is profit times the share
+// of the regime that counts (all of it, or less for a regime that counts a part); cumulative_tax is
+// taxable_income times the rate, rounded to the cent half away from zero; balance is cumulative_tax
+// less prepaid, what the year's earlier periods already prepaid: positive to pay, negative when more
+// was prepaid (whether it is refunded is the caller's). The regime the enterprise qualifies for is the
+// caller's; a regime with a limit on the profit gives the problem limit above it. CN
+// (中华人民共和国企业所得税法 第五十四条: monthly or quarterly prepayment): standard
+// (25%, 第四条), high_tech (15%, 第二十八条), small_low_profit (25% of the income at 20%, for
+// annual taxable income up to 3000000, 财政部 税务总局公告2023年第12号, 2023-01-01 to
+// 2027-12-31). The rules are those in force on date.
+//
+// POST /corporate-tax/prepayment
+func (c *Client) PrepayCorporateTax(ctx context.Context, request *CorporatePrepaymentRequest) (*PrepayCorporateTaxOK, error) {
+	res, err := c.sendPrepayCorporateTax(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendPrepayCorporateTax(ctx context.Context, request *CorporatePrepaymentRequest) (res *PrepayCorporateTaxOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("prepayCorporateTax"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/corporate-tax/prepayment"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, PrepayCorporateTaxOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/corporate-tax/prepayment"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodePrepayCorporateTaxRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodePrepayCorporateTaxResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}

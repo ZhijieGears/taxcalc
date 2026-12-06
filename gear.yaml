@@ -9,6 +9,7 @@ operations:
   grossFromNet: {call: request}
   calculateVat: {call: request}
   calculateLevies: {call: request}
+  prepayCorporateTax: {call: request}
 config:
   type: object
   additionalProperties: false
@@ -24,8 +25,8 @@ data:
     format: 1
     version: "2026.12.06"
     release: https://github.com/ZhijieGears/taxcalc/releases/download/data/taxrules/2026.12.06/taxrules-country-CN.gpk
-    size: 15428
-    sha256: 60054f8ac3314e57d53dea62308fde40d9440e446ed5f074b793c600b3c040dd
+    size: 16467
+    sha256: 00c058dce37e122e466711842731cb780d47e05621f74ac30139c1445cd61d42
     license: public domain
     attribution: ""
   - name: taxrules-country-ES

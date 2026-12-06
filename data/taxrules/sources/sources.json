@@ -84,6 +84,12 @@
   "sha256": "9577c672a8e1d6e3a12b2dbeffb4a093bc8364bdbf6f12103fb0945760821e3e"
  },
  {
+  "file": "cn-cit-law-2007.html",
+  "url": "http://www.gov.cn/gongbao/content/2007/content_609907.htm",
+  "retrieved": "2026-12-06",
+  "sha256": "ac01b179f11ec051db124c38f511209857bd8f7f72db92622f0f89dc3408b96d"
+ },
+ {
   "file": "cn-gd-2011-10.html",
   "url": "https://guangdong.chinatax.gov.cn/gdsw/ssfggds/201104/0e7fa17199fa4b5b9a1f8d492b3802eb.shtml",
   "retrieved": "2026-12-06",

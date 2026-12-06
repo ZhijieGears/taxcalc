@@ -15,6 +15,9 @@ package data
 // are transcribed, from the day each started the 2%; the earlier 1% and the other provinces are not. Stamp duty: the
 // 印花税税目税率表 of 中华人民共和国印花税法 (from 2022-07-01; the 1988 regulations before it are not transcribed), the
 // securities rate halved by 公告2023年第39号 from 2023-08-28; 公告2023年第12号 halves the others for small businesses.
+// Corporate income tax: the rates of 中华人民共和国企业所得税法 第四条 and 第二十八条 (from 2008-01-01; the amendments of
+// 2017 and 2018 left them), and for small low-profit enterprises 25% of the income at 20% under 300万元 by
+// 公告2023年第12号 第三条 and 第五条 (2023 to 2027); the earlier small-enterprise rules are not transcribed.
 var cnRules = countryRules{
 	sources: []source{
 		{"cn-iit-law-2018.html", "https://jiangsu.chinatax.gov.cn/art/2018/8/31/art_23636_1794.html", "第六条应纳税所得额的计算", "中华人民共和国个人所得税法（2018年修正）"},
@@ -38,6 +41,7 @@ var cnRules = countryRules{
 		{"cn-gd-2011-10.html", "https://guangdong.chinatax.gov.cn/gdsw/ssfggds/201104/0e7fa17199fa4b5b9a1f8d492b3802eb.shtml", "粤府办〔2011〕10号", "广东省人民政府办公厅印发广东省地方教育附加征收使用管理暂行办法的通知（粤府办〔2011〕10号）"},
 		{"cn-stamp-law-2021.pdf", "https://fgw.sh.gov.cn/cmsres/6e/6e0ae5b039b94614b734f9247c9ea53e/3e2664f9a24fdac2bbe6085ba7a3680e.pdf", "印花税税目税率表", "中华人民共和国印花税法（中华人民共和国主席令第八十九号）"},
 		{"cn-2023-39.html", "https://www.gov.cn/zhengce/zhengceku/202308/content_6900443.htm", "公告2023年第39号", "财政部 税务总局关于减半征收证券交易印花税的公告（财政部 税务总局公告2023年第39号）"},
+		{"cn-cit-law-2007.html", "http://www.gov.cn/gongbao/content/2007/content_609907.htm", "第二十八条符合条件的小型微利企业", "中华人民共和国企业所得税法（中华人民共和国主席令第六十三号）"},
 		{"cn-2025-57.html", "https://www.gov.cn/zhengce/202502/content_7006605.htm", "国家税务总局令第57号", "个人所得税综合所得汇算清缴管理办法（国家税务总局令第57号）"},
 	},
 	rules: `
@@ -93,6 +97,9 @@ levy.stamp_ip_transfer - 2022-07-01 - cn-stamp-law-2021.pdf {"rate":"0.03"}
 levy.stamp_business_books - 2022-07-01 - cn-stamp-law-2021.pdf {"rate":"0.025"}
 levy.stamp_securities - 2022-07-01 2023-08-28 cn-stamp-law-2021.pdf {"rate":"0.1"}
 levy.stamp_securities - 2023-08-28 - cn-stamp-law-2021.pdf,cn-2023-39.html {"rate":"0.1","share":"50"}
+cit.standard - 2008-01-01 - cn-cit-law-2007.html {"rate":"25"}
+cit.high_tech - 2008-01-01 - cn-cit-law-2007.html {"rate":"15"}
+cit.small_low_profit - 2023-01-01 2028-01-01 cn-cit-law-2007.html,cn-2023-12.html {"rate":"20","share":"25","threshold":"3000000"}
 relief.small_business - 2023-01-01 2028-01-01 cn-2023-12.html {"share":"50","levies":["urban_maintenance_city","urban_maintenance_county_town","urban_maintenance_other","education","local_education","stamp_loan","stamp_financing_lease","stamp_sale","stamp_contracting","stamp_construction","stamp_transport","stamp_technology","stamp_lease","stamp_custody","stamp_warehousing","stamp_property_insurance","stamp_land_use_transfer","stamp_property_transfer","stamp_equity_transfer","stamp_ip_transfer","stamp_business_books"]}
 `,
 }

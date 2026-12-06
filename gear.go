@@ -165,3 +165,13 @@ func (g *Gear) CalculateLevies(_ context.Context, req *gen.LevyRequest) (*gen.Ca
 	}
 	return &gen.CalculateLeviesOK{Results: each(req.Items, func(it gen.LevyItem) gen.LevyResult { return calc(r, it) })}, nil
 }
+
+func (g *Gear) PrepayCorporateTax(_ context.Context, req *gen.CorporatePrepaymentRequest) (*gen.PrepayCorporateTaxOK, error) {
+	r, calc, err := country(g, req.Country, ops.CorporatePrepayment)
+	if err != nil {
+		return nil, err
+	}
+	return &gen.PrepayCorporateTaxOK{Results: each(req.Items, func(it gen.CorporatePrepaymentItem) gen.CorporatePrepaymentResult {
+		return calc(r, it)
+	})}, nil
+}
