@@ -132,8 +132,7 @@ func abs64(n int64) int64 {
 
 func (a Dec) Add(b Dec) (Dec, error) {
 	s := a + b
-	// gremlins v0.7.0 INVERT_LOGICAL (a > 0 || b > 0) equals this: the callers add amounts that are not negative.
-	if (a > 0 && b > 0 && s < 0) || (a < 0 && b < 0 && s >= 0) {
+	if s < a {
 		return 0, errRange
 	}
 	return s, nil
@@ -175,6 +174,7 @@ func pctPctCents(a, p, q Dec) (Dec, error) {
 	n.Mul(n, big.NewInt(int64(q)))
 	d := new(big.Int).Exp(big.NewInt(unit), big.NewInt(3), nil)
 	d.Mul(d, big.NewInt(100))
+	// gremlins v0.7.0 CONDITIONALS_BOUNDARY (<= 0) equals this: a product of 0 gives 0 with either sign.
 	neg := n.Sign() < 0
 	n.Abs(n)
 	c, r := new(big.Int).QuoRem(n, d, new(big.Int))
