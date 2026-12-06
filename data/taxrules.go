@@ -355,10 +355,17 @@ func stripTags(s string) string {
 	return b.String()
 }
 
+// squeeze drops the spaces and writes full-width digits and percent signs as ASCII, as 《黑龙江省人民政府关于调整地方教育附加征收标准的通知》
+// writes them (２０１１年２月１日, ２％).
 func squeeze(s string) string {
 	return strings.Map(func(r rune) rune {
-		if unicode.IsSpace(r) {
+		switch {
+		case unicode.IsSpace(r):
 			return -1
+		case r >= '０' && r <= '９':
+			return r - '０' + '0'
+		case r == '％':
+			return '%'
 		}
 		return r
 	}, s)

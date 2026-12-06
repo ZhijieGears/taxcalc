@@ -31,9 +31,11 @@ type Handler interface {
 	// relief is the caller's: the result names the rules used. CN levies: urban_maintenance_city,
 	// urban_maintenance_county_town, urban_maintenance_other (城市维护建设税 of a payer located in
 	// a city district, in a county seat or town, elsewhere, from 2021-09-01; which applies is the
-	// caller's, the province sets the places), education (教育费附加, from 2005-10-01). CN reliefs:
-	// small_business (halving for small-scale VAT taxpayers, small low-profit enterprises and individual
-	// businesses, 财政部 税务总局公告 2023年第12号, 2023-01-01 to 2027-12-31).
+	// caller's, the province sets the places), education (教育费附加, from 2005-10-01),
+	// local_education (地方教育附加, set per province: region CN-JS, CN-HL, CN-HN from 2011-02-01
+	// and CN-GD from 2011-01-01). CN reliefs: small_business (halving for small-scale VAT taxpayers, small
+	// low-profit enterprises and individual businesses, 财政部 税务总局公告 2023年第12号,
+	// 2023-01-01 to 2027-12-31).
 	//
 	// POST /levies
 	CalculateLevies(ctx context.Context, req *LevyRequest) (*CalculateLeviesOK, error)

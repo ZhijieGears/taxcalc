@@ -1,6 +1,6 @@
 {
  "operation": "calculateLevies",
- "note": "中国：城市维护建设税（中华人民共和国城市维护建设税法 第四条）与教育费附加（国务院令第448号），按调用方声明的减免（财政部 税务总局公告2023年第12号 第二条的减半）；金额 = 基数 × 税率 × 减免后保留的比例，四舍五入到分一次。期望值由独立的 Decimal 实现算出。",
+ "note": "中国：城市维护建设税（中华人民共和国城市维护建设税法 第四条）、教育费附加（国务院令第448号）与地方教育附加（江苏、黑龙江、湖南、广东各自的文件），按调用方声明的减免（财政部 税务总局公告2023年第12号 第二条的减半）；金额 = 基数 × 税率 × 减免后保留的比例，四舍五入到分一次。期望值由独立的 Decimal 实现算出。",
  "cases": [
   {
    "params": {
@@ -308,6 +308,221 @@
     "country": "CN"
    },
    "item": {
+    "date": "2011-02-01",
+    "levy": "local_education",
+    "base": "13000.00",
+    "region": "CN-JS"
+   },
+   "note": "江苏：苏政发〔2011〕3号，地方教育附加 2%（2011-02-01 起）",
+   "valid": true,
+   "problems": [],
+   "rate": "2",
+   "amount": "260.00",
+   "rules": [
+    {
+     "rule": "levy.local_education",
+     "region": "CN-JS",
+     "valid_from": "2011-02-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "江苏省人民政府关于调整地方教育附加等政府性基金有关政策的通知（苏政发〔2011〕3号）",
+       "url": "https://www.jiangsu.gov.cn/art/2011/1/19/art_46810_2680802.html"
+      }
+     ]
+    }
+   ],
+   "rules_version": "2026.12.06"
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "item": {
+    "date": "2025-06-30",
+    "levy": "local_education",
+    "base": "333.33",
+    "region": "CN-HL"
+   },
+   "note": "黑龙江：黑政发〔2011〕13号，2%（2011-02-01 起）",
+   "valid": true,
+   "problems": [],
+   "rate": "2",
+   "amount": "6.67",
+   "rules": [
+    {
+     "rule": "levy.local_education",
+     "region": "CN-HL",
+     "valid_from": "2011-02-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "黑龙江省人民政府关于调整地方教育附加征收标准的通知（黑政发〔2011〕13号）",
+       "url": "https://www.hlj.gov.cn/hlj/c108372/201403/c00_31184920.shtml"
+      }
+     ]
+    }
+   ],
+   "rules_version": "2026.12.06"
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "item": {
+    "date": "2025-06-30",
+    "levy": "local_education",
+    "base": "0.25",
+    "region": "CN-HN"
+   },
+   "note": "湖南：湘财综〔2011〕5号，2%（2011-02-01 起）",
+   "valid": true,
+   "problems": [],
+   "rate": "2",
+   "amount": "0.01",
+   "rules": [
+    {
+     "rule": "levy.local_education",
+     "region": "CN-HN",
+     "valid_from": "2011-02-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "湖南省财政厅 湖南省地方税务局关于调整地方教育附加征收标准的通知（湘财综〔2011〕5号）",
+       "url": "http://hunan.gov.cn/hnszf/xxgk/wjk/szbm_1/szfzcbm_19689/sczt_19750/gfxwj_19751/201109/t20110907_4884810.html"
+      }
+     ]
+    }
+   ],
+   "rules_version": "2026.12.06"
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "item": {
+    "date": "2011-01-01",
+    "levy": "local_education",
+    "base": "100.00",
+    "region": "CN-GD"
+   },
+   "note": "广东：粤府办〔2011〕10号，2%（2011-01-01 起）",
+   "valid": true,
+   "problems": [],
+   "rate": "2",
+   "amount": "2.00",
+   "rules": [
+    {
+     "rule": "levy.local_education",
+     "region": "CN-GD",
+     "valid_from": "2011-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "广东省人民政府办公厅印发广东省地方教育附加征收使用管理暂行办法的通知（粤府办〔2011〕10号）",
+       "url": "https://guangdong.chinatax.gov.cn/gdsw/ssfggds/201104/0e7fa17199fa4b5b9a1f8d492b3802eb.shtml"
+      }
+     ]
+    }
+   ],
+   "rules_version": "2026.12.06"
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "item": {
+    "date": "2025-06-30",
+    "levy": "local_education",
+    "base": "1234.56",
+    "region": "CN-JS",
+    "reliefs": [
+     "small_business"
+    ]
+   },
+   "note": "地方教育附加也减半（财政部 税务总局公告2023年第12号 第二条）",
+   "valid": true,
+   "problems": [],
+   "rate": "2",
+   "amount": "12.35",
+   "rules": [
+    {
+     "rule": "levy.local_education",
+     "region": "CN-JS",
+     "valid_from": "2011-02-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "江苏省人民政府关于调整地方教育附加等政府性基金有关政策的通知（苏政发〔2011〕3号）",
+       "url": "https://www.jiangsu.gov.cn/art/2011/1/19/art_46810_2680802.html"
+      }
+     ]
+    },
+    {
+     "rule": "relief.small_business",
+     "region": "",
+     "valid_from": "2023-01-01",
+     "valid_until": "2028-01-01",
+     "sources": [
+      {
+       "title": "财政部 税务总局关于进一步支持小微企业和个体工商户发展有关税费政策的公告（财政部 税务总局公告2023年第12号）",
+       "url": "https://www.gov.cn/zhengce/zhengceku/202308/content_6896379.htm"
+      }
+     ]
+    }
+   ],
+   "rules_version": "2026.12.06"
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "item": {
+    "date": "2025-06-30",
+    "levy": "local_education",
+    "base": "100.00"
+   },
+   "note": "地方教育附加按省定，没给地区",
+   "valid": false,
+   "problems": [
+    {
+     "code": "missing",
+     "field": "region"
+    }
+   ],
+   "rate": "",
+   "amount": "",
+   "rules": [],
+   "rules_version": ""
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "item": {
+    "date": "2011-01-31",
+    "levy": "local_education",
+    "base": "100.00",
+    "region": "CN-JS"
+   },
+   "note": "江苏的 2% 自 2011-02-01 起，之前的 1% 没有转录",
+   "valid": false,
+   "problems": [
+    {
+     "code": "range",
+     "field": "date"
+    }
+   ],
+   "rate": "",
+   "amount": "",
+   "rules": [],
+   "rules_version": ""
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "item": {
     "date": "2021-08-31",
     "levy": "urban_maintenance_city",
     "base": "100.00"
@@ -358,14 +573,14 @@
     "date": "2025-06-30",
     "levy": "local_education",
     "base": "100.00",
-    "region": "CN-JS"
+    "region": "CN-BJ"
    },
-   "note": "地方教育附加按省定，还没有转录",
+   "note": "北京的地方教育附加还没有转录",
    "valid": false,
    "problems": [
     {
      "code": "category",
-     "field": "levy"
+     "field": "region"
     }
    ],
    "rate": "",

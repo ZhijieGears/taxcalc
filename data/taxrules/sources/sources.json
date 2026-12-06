@@ -78,10 +78,34 @@
   "sha256": "9577c672a8e1d6e3a12b2dbeffb4a093bc8364bdbf6f12103fb0945760821e3e"
  },
  {
+  "file": "cn-gd-2011-10.html",
+  "url": "https://guangdong.chinatax.gov.cn/gdsw/ssfggds/201104/0e7fa17199fa4b5b9a1f8d492b3802eb.shtml",
+  "retrieved": "2026-12-06",
+  "sha256": "2fd3a6c3038281b0379c39fbb01992733fe1f6cdaa7805cd5c216f3332c95f51"
+ },
+ {
+  "file": "cn-hl-2011-13.html",
+  "url": "https://www.hlj.gov.cn/hlj/c108372/201403/c00_31184920.shtml",
+  "retrieved": "2026-12-06",
+  "sha256": "c77de318576f605378a15197e401c412ea0c6dd8382cf79f4ba7eef7dcdec203"
+ },
+ {
+  "file": "cn-hn-2011-5.html",
+  "url": "http://hunan.gov.cn/hnszf/xxgk/wjk/szbm_1/szfzcbm_19689/sczt_19750/gfxwj_19751/201109/t20110907_4884810.html",
+  "retrieved": "2026-12-06",
+  "sha256": "e99bce1b67484760f947bfd4922cde5d3bc05e80ff35d3138b529737c77b81d4"
+ },
+ {
   "file": "cn-iit-law-2018.html",
   "url": "https://jiangsu.chinatax.gov.cn/art/2018/8/31/art_23636_1794.html",
   "retrieved": "2026-12-05",
   "sha256": "e7eaa98544bbc04bacba6ca7d7002c73da756c23368d5a1ceece7bbc23d9bc2a"
+ },
+ {
+  "file": "cn-js-2011-3.html",
+  "url": "https://www.jiangsu.gov.cn/art/2011/1/19/art_46810_2680802.html",
+  "retrieved": "2026-12-06",
+  "sha256": "cadb6147abe0646fe6707875909ed614db33837295d82a38845d93cf97856c98"
  },
  {
   "file": "cn-urban-maintenance-law-2020.html",

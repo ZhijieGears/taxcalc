@@ -27,7 +27,7 @@ func TestSpellings(t *testing.T) {
 }
 
 func TestSqueezeDropsEveryKindOfSpace(t *testing.T) {
-	if got := squeeze("第四条\u2002城市\u00a0维护\u3000建设 税\n"); got != "第四条城市维护建设税" {
+	if got := squeeze("第四条\u2002城市\u00a0维护\u3000建设 税\n２０１１年２％"); got != "第四条城市维护建设税2011年2%" {
 		t.Errorf("squeeze = %q", got)
 	}
 }

@@ -29,6 +29,10 @@ func levy(rules *Rules, it gen.LevyItem) gen.LevyResult {
 		f.add(ProblemCategory, "levy")
 	case it.Region.Set && rules.KnownIn(name, it.Region.Value):
 		region = it.Region.Value
+	case !rules.Known(name) && !it.Region.Set && rules.Regional(name):
+		f.add(ProblemMissing, "region")
+	case !rules.Known(name) && it.Region.Set && rules.Regional(name):
+		f.add(ProblemCategory, "region")
 	case !rules.Known(name):
 		f.add(ProblemCategory, "levy")
 	}

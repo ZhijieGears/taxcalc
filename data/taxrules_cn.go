@@ -10,7 +10,9 @@ package data
 // Levies on the value added and consumption tax paid: 城市维护建设税 by 中华人民共和国城市维护建设税法 第四条 (from
 // 2021-09-01; the 1985 regulations before it are not transcribed), 教育费附加 by 国务院令第448号 (from 2005-10-01),
 // and their halving for small-scale taxpayers, small low-profit enterprises and individual businesses by 公告2023年第12号
-// 第二条. 地方教育附加 is set by each province and not transcribed.
+// 第二条. 地方教育附加 is set by each province (财综〔2010〕98号 unified it at 2%, each province from its own date):
+// Jiangsu (苏政发〔2011〕3号), Heilongjiang (黑政发〔2011〕13号), Hunan (湘财综〔2011〕5号) and Guangdong (粤府办〔2011〕10号)
+// are transcribed, from the day each started the 2%; the earlier 1% and the other provinces are not.
 var cnRules = countryRules{
 	sources: []source{
 		{"cn-iit-law-2018.html", "https://jiangsu.chinatax.gov.cn/art/2018/8/31/art_23636_1794.html", "第六条应纳税所得额的计算", "中华人民共和国个人所得税法（2018年修正）"},
@@ -28,6 +30,10 @@ var cnRules = countryRules{
 		{"cn-urban-maintenance-law-2020.html", "https://fgk.chinatax.gov.cn/zcfgk/c100009/c5193055/content.html", "第四条城市维护建设税税率如下", "中华人民共和国城市维护建设税法"},
 		{"cn-2005-448.html", "https://www.gov.cn/gongbao/content/2005/content_91662.htm", "国务院令第448号", "国务院关于修改《征收教育费附加的暂行规定》的决定（国务院令第448号）"},
 		{"cn-2023-12.html", "https://www.gov.cn/zhengce/zhengceku/202308/content_6896379.htm", "公告2023年第12号", "财政部 税务总局关于进一步支持小微企业和个体工商户发展有关税费政策的公告（财政部 税务总局公告2023年第12号）"},
+		{"cn-js-2011-3.html", "https://www.jiangsu.gov.cn/art/2011/1/19/art_46810_2680802.html", "苏政发〔2011〕3号", "江苏省人民政府关于调整地方教育附加等政府性基金有关政策的通知（苏政发〔2011〕3号）"},
+		{"cn-hl-2011-13.html", "https://www.hlj.gov.cn/hlj/c108372/201403/c00_31184920.shtml", "黑政发〔2011〕13号", "黑龙江省人民政府关于调整地方教育附加征收标准的通知（黑政发〔2011〕13号）"},
+		{"cn-hn-2011-5.html", "http://hunan.gov.cn/hnszf/xxgk/wjk/szbm_1/szfzcbm_19689/sczt_19750/gfxwj_19751/201109/t20110907_4884810.html", "湘财综〔2011〕5号", "湖南省财政厅 湖南省地方税务局关于调整地方教育附加征收标准的通知（湘财综〔2011〕5号）"},
+		{"cn-gd-2011-10.html", "https://guangdong.chinatax.gov.cn/gdsw/ssfggds/201104/0e7fa17199fa4b5b9a1f8d492b3802eb.shtml", "粤府办〔2011〕10号", "广东省人民政府办公厅印发广东省地方教育附加征收使用管理暂行办法的通知（粤府办〔2011〕10号）"},
 		{"cn-2025-57.html", "https://www.gov.cn/zhengce/202502/content_7006605.htm", "国家税务总局令第57号", "个人所得税综合所得汇算清缴管理办法（国家税务总局令第57号）"},
 	},
 	rules: `
@@ -61,6 +67,10 @@ levy.urban_maintenance_city - 2021-09-01 - cn-urban-maintenance-law-2020.html {"
 levy.urban_maintenance_county_town - 2021-09-01 - cn-urban-maintenance-law-2020.html {"rate":"5"}
 levy.urban_maintenance_other - 2021-09-01 - cn-urban-maintenance-law-2020.html {"rate":"1"}
 levy.education - 2005-10-01 - cn-2005-448.html {"rate":"3"}
+levy.local_education CN-JS 2011-02-01 - cn-js-2011-3.html {"rate":"2"}
+levy.local_education CN-HL 2011-02-01 - cn-hl-2011-13.html {"rate":"2"}
+levy.local_education CN-HN 2011-02-01 - cn-hn-2011-5.html {"rate":"2"}
+levy.local_education CN-GD 2011-01-01 - cn-gd-2011-10.html {"rate":"2"}
 relief.small_business - 2023-01-01 2028-01-01 cn-2023-12.html {"share":"50","levies":["urban_maintenance_city","urban_maintenance_county_town","urban_maintenance_other","education","local_education"]}
 `,
 }

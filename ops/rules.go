@@ -106,6 +106,15 @@ func (r *Rules) Known(name string) bool { return len(r.byKey[name]) > 0 }
 
 func (r *Rules) KnownIn(name, region string) bool { return len(r.byKey[name+"@"+region]) > 0 }
 
+func (r *Rules) Regional(name string) bool {
+	for key := range r.byKey {
+		if strings.HasPrefix(key, name+"@") {
+			return true
+		}
+	}
+	return false
+}
+
 type Using struct {
 	rules   *Rules
 	day     int64
