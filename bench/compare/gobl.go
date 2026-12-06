@@ -18,16 +18,17 @@ import (
 	"github.com/ZhijieGears/taxcalc/gen"
 )
 
-// goblRates maps the contract's Spanish VAT categories to gobl's rate keys (gobl regimes/es tax_categories.go).
+// goblRates maps the contract's Spanish VAT categories to gobl's rate keys (gobl v0.513.0 regimes/es/tax_categories.go).
 var goblRates = map[string]cbc.Key{"general": tax.RateGeneral, "reduced": tax.RateReduced, "super_reduced": tax.RateSuperReduced}
 
-// goblRounding maps the contract's rounding to gobl's rounding rules (gobl tax/rounding_rules.go): "precise" keeps
-// four decimals and rounds each rate's tax once; "currency" rounds each line's amount to the cent before the sums,
-// but still computes each rate's tax once on the summed base, so gobl has no rounding of each line's tax.
+// goblRounding maps the contract's rounding to gobl's rounding rules (gobl v0.513.0 tax/rounding_rules.go and
+// tax/totals_calculator_currency.go): "precise" keeps four decimals and rounds each rate's tax once; "currency"
+// rounds each line's amount to the cent before the sums but still computes each rate's tax once on the summed base,
+// so gobl has no rounding of each line's tax.
 var goblRounding = map[gen.VatRounding]cbc.Key{gen.VatRoundingDocument: tax.RoundingRulePrecise, gen.VatRoundingLine: tax.RoundingRuleCurrency}
 
-// GoblVat computes the case's invoice with invopop/gobl's Spanish regime and returns it in the contract's shape;
-// gobl carries no sources of its rates, so rules stay empty (VatAnswer leaves them out of the comparison).
+// GoblVat computes the case's invoice with the Spanish regime of invopop/gobl v0.513.0 and returns it in the
+// contract's shape; gobl carries no sources of its rates, so rules stay empty (VatAnswer leaves them out).
 func GoblVat(c map[string]any) any {
 	it := itemOf[gen.VatItem](c)
 	p, _ := c["params"].(map[string]any)
@@ -57,21 +58,27 @@ func GoblVat(c map[string]any) any {
 		if !ok {
 			rate = cbc.Key(l.Category)
 		}
-		inv.Lines = append(inv.Lines, &bill.Line{Quantity: num.MakeAmount(1, 0), Item: &org.Item{Name: "x", Price: &price},
-			Taxes: tax.Set{{Category: tax.CategoryVAT, Rate: rate}}})
+		inv.Lines = append(inv.Lines, &bill.Line{
+			Quantity: num.MakeAmount(1, 0), Item: &org.Item{Name: "x", Price: &price},
+			Taxes: tax.Set{{Category: tax.CategoryVAT, Rate: rate}},
+		})
 	}
 	if err := inv.Calculate(); err != nil {
 		return invalid
 	}
-	out := gen.VatResult{Valid: true, Problems: []gen.ItemProblem{}, Rounding: gen.VatRounding(mode),
-		Net: gen.Money(inv.Totals.Total.String()), Tax: gen.Money(inv.Totals.Tax.String()), Gross: gen.Money(inv.Totals.TotalWithTax.String())}
+	out := gen.VatResult{
+		Valid: true, Problems: []gen.ItemProblem{}, Rounding: gen.VatRounding(mode),
+		Net: gen.Money(inv.Totals.Total.String()), Tax: gen.Money(inv.Totals.Tax.String()), Gross: gen.Money(inv.Totals.TotalWithTax.String()),
+	}
 	for _, l := range inv.Lines {
 		out.Lines = append(out.Lines, gen.VatLineResult{Rate: goblRate(l.Taxes[0].Percent)})
 	}
 	if ct := inv.Totals.Taxes.Category(tax.CategoryVAT); ct != nil {
 		for _, rt := range ct.Rates {
-			out.ByRate = append(out.ByRate, gen.VatRateTotal{Rate: goblRate(rt.Percent), Net: gen.Money(rt.Base.String()),
-				Tax: gen.Money(rt.Amount.String()), Gross: gen.Money(rt.Base.Add(rt.Amount).String())})
+			out.ByRate = append(out.ByRate, gen.VatRateTotal{
+				Rate: goblRate(rt.Percent), Net: gen.Money(rt.Base.String()),
+				Tax: gen.Money(rt.Amount.String()), Gross: gen.Money(rt.Base.Add(rt.Amount).String()),
+			})
 		}
 	}
 	return out
@@ -89,7 +96,7 @@ func goblRate(p *num.Percentage) gen.Rate {
 	return gen.Rate(s)
 }
 
-// VatAnswer compares what every candidate computes: validity, each line's rate and amounts, the totals by rate and of
+// VatAnswer is the part's Check (devkit v0.12.7 README, bench conventions) and compares what every candidate computes: validity, each line's rate and amounts, the totals by rate and of
 // the document. The rules with their sources and the rules version are the Gear's own record and left out, as are
 // the problems' codes (each candidate reports errors its own way).
 func VatAnswer(got any, k map[string]any) bool {
