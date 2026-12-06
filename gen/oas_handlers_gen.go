@@ -199,6 +199,177 @@ func (s *Server) handleAssessIncomeTaxRequest(args [0]string, argsEscaped bool, 
 	}
 }
 
+// handleCalculateContributionsRequest handles calculateContributions operation.
+//
+// Remuneration is the month's remuneration that counts for the contributions, which the caller works
+// out. The base of each contribution is remuneration kept between the minimum and the maximum the
+// rules set (for a group with daily bases, the daily bases times days); each line is a base times the
+// employer's and the employee's rates, each rounded to the cent half away from zero; employer and
+// employee are the sums of the lines. The group, the contract and the work injury rate (from the
+// tariff of premiums, by activity) are the caller's. ES Régimen General (scheme general, the Orden de
+// cotización of the year: 2025 and 2026): group 1 to 11 (days required for groups 8 to 11), contract
+// indefinite or temporary, work_injury_rate required. Lines: common (contingencias comunes, on the
+// group's base), intergenerational_equity (mecanismo de equidad intergeneracional, on the same base),
+// work_injury (all the employer's), unemployment, wage_guarantee and training (on the base for
+// contingencias profesionales, whose minimum is the tope mínimo of artículo 2.2), and solidarity
+// (cotización adicional de solidaridad, on the part of remuneration above the maximum base, in
+// tranches; its base is that part).
+//
+// POST /contributions
+func (s *Server) handleCalculateContributionsRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/contributions"
+	statusWriter := &codeRecorder{ResponseWriter: w}
+	w = statusWriter
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("calculateContributions"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.HTTPRouteKey.String("/contributions"),
+	}
+	// Add attributes from config.
+	otelAttrs = append(otelAttrs, s.cfg.Attributes...)
+
+	// Start a span for this request.
+	ctx, span := s.cfg.Tracer.Start(r.Context(), CalculateContributionsOperation,
+		trace.WithAttributes(otelAttrs...),
+		serverSpanKind,
+	)
+	defer span.End()
+
+	// Add Labeler to context.
+	labeler := &Labeler{attrs: otelAttrs}
+	ctx = contextWithLabeler(ctx, labeler)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		elapsedDuration := time.Since(startTime)
+
+		attrSet := labeler.AttributeSet()
+		attrs := attrSet.ToSlice()
+		code := statusWriter.status
+		if code != 0 {
+			codeAttr := semconv.HTTPResponseStatusCode(code)
+			attrs = append(attrs, codeAttr)
+			span.SetAttributes(attrs...)
+		}
+		attrOpt := metric.WithAttributes(attrs...)
+
+		// Increment request counter.
+		s.requests.Add(ctx, 1, attrOpt)
+
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		s.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), attrOpt)
+	}()
+
+	var (
+		recordError = func(stage string, err error) {
+			span.RecordError(err)
+
+			// https://opentelemetry.io/docs/specs/semconv/http/http-spans/#status
+			// Span Status MUST be left unset if HTTP status code was in the 1xx, 2xx or 3xx ranges,
+			// unless there was another error (e.g., network error receiving the response body; or 3xx codes with
+			// max redirects exceeded), in which case status MUST be set to Error.
+			code := statusWriter.status
+			if code < 100 || code >= 500 {
+				span.SetStatus(codes.Error, stage)
+			}
+
+			attrSet := labeler.AttributeSet()
+			attrs := attrSet.ToSlice()
+			if code != 0 {
+				attrs = append(attrs, semconv.HTTPResponseStatusCode(code))
+			}
+
+			s.errors.Add(ctx, 1, metric.WithAttributes(attrs...))
+		}
+		err          error
+		opErrContext = ogenerrors.OperationContext{
+			Name: CalculateContributionsOperation,
+			ID:   "calculateContributions",
+		}
+	)
+
+	var rawBody []byte
+	request, rawBody, close, err := s.decodeCalculateContributionsRequest(r)
+	if err != nil {
+		err = &ogenerrors.DecodeRequestError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		if encodeErr := encodeErrorResponse(s.h.NewError(ctx, err), w, span); encodeErr != nil {
+			defer recordError("DecodeRequest", err)
+		}
+		return
+	}
+	defer func() {
+		if err := close(); err != nil {
+			recordError("CloseRequest", err)
+		}
+	}()
+
+	var response *CalculateContributionsOK
+	if m := s.cfg.Middleware; m != nil {
+		mreq := middleware.Request{
+			Context:          ctx,
+			OperationName:    CalculateContributionsOperation,
+			OperationSummary: "An employee's social contributions for a month, the employer's and the employee's shares",
+			OperationID:      "calculateContributions",
+			Body:             request,
+			RawBody:          rawBody,
+			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
+			Raw:              r,
+		}
+
+		type (
+			Request  = *ContributionRequest
+			Params   = struct{}
+			Response = *CalculateContributionsOK
+		)
+		response, err = middleware.HookMiddleware[
+			Request,
+			Params,
+			Response,
+		](
+			m,
+			mreq,
+			nil,
+			func(ctx context.Context, request Request, params Params) (response Response, err error) {
+				response, err = s.h.CalculateContributions(ctx, request)
+				return response, err
+			},
+		)
+	} else {
+		response, err = s.h.CalculateContributions(ctx, request)
+	}
+	if err != nil {
+		if errRes, ok := errors.Into[*ProblemStatusCode](err); ok {
+			if err := encodeErrorResponse(errRes, w, span); err != nil {
+				defer recordError("Internal", err)
+			}
+			return
+		}
+		if errors.Is(err, ht.ErrNotImplemented) {
+			s.cfg.ErrorHandler(ctx, w, r, err)
+			return
+		}
+		if err := encodeErrorResponse(s.h.NewError(ctx, err), w, span); err != nil {
+			defer recordError("Internal", err)
+		}
+		return
+	}
+
+	if err := encodeCalculateContributionsResponse(response, w, span); err != nil {
+		defer recordError("EncodeResponse", err)
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+			s.cfg.ErrorHandler(ctx, w, r, err)
+		}
+		return
+	}
+}
+
 // handleCalculateLeviesRequest handles calculateLevies operation.
 //
 // Amount is base times the rate of levy in force on date, in region when the country sets the levy per

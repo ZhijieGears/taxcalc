@@ -229,6 +229,41 @@ paths:
                     type: array
                     items: {$ref: '#/components/schemas/CorporatePrepaymentResult'}
         default: {$ref: '#/components/responses/Problem'}
+  /contributions:
+    post:
+      operationId: calculateContributions
+      summary: An employee's social contributions for a month, the employer's and the employee's shares
+      description: |
+        remuneration is the month's remuneration that counts for the contributions, which the caller works out. The
+        base of each contribution is remuneration kept between the minimum and the maximum the rules set (for a group
+        with daily bases, the daily bases times days); each line is a base times the employer's and the employee's
+        rates, each rounded to the cent half away from zero; employer and employee are the sums of the lines. The
+        group, the contract and the work injury rate (from the tariff of premiums, by activity) are the caller's.
+        ES Régimen General (scheme general, the Orden de cotización of the year: 2025 and 2026): group 1 to 11 (days
+        required for groups 8 to 11), contract indefinite or temporary, work_injury_rate required. Lines: common
+        (contingencias comunes, on the group's base), intergenerational_equity (mecanismo de equidad
+        intergeneracional, on the same base), work_injury (all the employer's), unemployment, wage_guarantee and training
+        (on the base for contingencias profesionales, whose minimum is the tope mínimo of artículo 2.2), and
+        solidarity (cotización adicional de solidaridad, on the part of remuneration above the maximum base, in
+        tranches; its base is that part).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/ContributionRequest'}
+      responses:
+        '200':
+          description: One result per item
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/ContributionResult'}
+        default: {$ref: '#/components/responses/Problem'}
 components:
   responses:
     Problem:
@@ -575,3 +610,50 @@ components:
           type: array
           items: {$ref: '#/components/schemas/RuleUsed'}
         rules_version: {type: string}
+    ContributionRequest:
+      type: object
+      required: [country, items]
+      properties:
+        country: {type: string, description: 'ISO 3166-1 alpha-2'}
+        items:
+          type: array
+          maxItems: 1000
+          items: {$ref: '#/components/schemas/ContributionItem'}
+    ContributionItem:
+      type: object
+      required: [date, scheme, remuneration]
+      properties:
+        date: {type: string, description: A day of the month the contributions are for (YYYY-MM-DD); it picks the rules.}
+        scheme: {type: string, description: 'The country''s scheme (see calculateContributions).'}
+        group: {type: integer, description: The contribution group of the employee's category.}
+        days: {type: integer, description: Days of the month counted, for a group with daily bases.}
+        contract: {type: string, description: 'The kind of contract (see calculateContributions).'}
+        remuneration: {$ref: '#/components/schemas/Money'}
+        work_injury_rate: {$ref: '#/components/schemas/Rate'}
+    ContributionResult:
+      type: object
+      required: [valid, problems, lines, employer, employee, rules, rules_version]
+      properties:
+        valid: {type: boolean}
+        problems:
+          type: array
+          items: {$ref: '#/components/schemas/ItemProblem'}
+        lines:
+          type: array
+          items: {$ref: '#/components/schemas/ContributionLine'}
+        employer: {$ref: '#/components/schemas/Money'}
+        employee: {$ref: '#/components/schemas/Money'}
+        rules:
+          type: array
+          items: {$ref: '#/components/schemas/RuleUsed'}
+        rules_version: {type: string}
+    ContributionLine:
+      type: object
+      required: [concept, base, employer_rate, employee_rate, employer, employee]
+      properties:
+        concept: {type: string}
+        base: {$ref: '#/components/schemas/Money'}
+        employer_rate: {$ref: '#/components/schemas/Rate'}
+        employee_rate: {$ref: '#/components/schemas/Rate'}
+        employer: {$ref: '#/components/schemas/Money'}
+        employee: {$ref: '#/components/schemas/Money'}

@@ -175,3 +175,13 @@ func (g *Gear) PrepayCorporateTax(_ context.Context, req *gen.CorporatePrepaymen
 		return calc(r, it)
 	})}, nil
 }
+
+func (g *Gear) CalculateContributions(_ context.Context, req *gen.ContributionRequest) (*gen.CalculateContributionsOK, error) {
+	r, calc, err := country(g, req.Country, ops.Contributions)
+	if err != nil {
+		return nil, err
+	}
+	return &gen.CalculateContributionsOK{Results: each(req.Items, func(it gen.ContributionItem) gen.ContributionResult {
+		return calc(r, it)
+	})}, nil
+}

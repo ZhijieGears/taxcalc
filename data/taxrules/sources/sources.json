@@ -138,6 +138,18 @@
   "sha256": "00fdaceadd7048fa9e53caf8be3f1cbab1efab7ee3fd7658b8941503a62855b5"
  },
  {
+  "file": "es-orden-2025.html",
+  "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-3780",
+  "retrieved": "2026-12-06",
+  "sha256": "8f654aa2a5c01e9fa070f3c9b8d9da95a86fd6576c0c07f4081f9ca42a21f8a5"
+ },
+ {
+  "file": "es-orden-2026.html",
+  "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296",
+  "retrieved": "2026-12-06",
+  "sha256": "d979080ff5bdbb20730099d63c231b0ef16df0131b672a18b3a590834b5aee17"
+ },
+ {
   "file": "es-rdl-20-2012.html",
   "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2012-9364",
   "retrieved": "2026-12-05",

@@ -127,6 +127,11 @@ func OwnCorporate(c map[string]any) any {
 	return f(rules()[country(c)], *itemOf[gen.CorporatePrepaymentItem](c))
 }
 
+func OwnContributions(c map[string]any) any {
+	f, _ := ops.Contributions(country(c))
+	return f(rules()[country(c)], *itemOf[gen.ContributionItem](c))
+}
+
 func OwnLevy(c map[string]any) any {
 	f, _ := ops.Levy(country(c))
 	return f(rules()[country(c)], *itemOf[gen.LevyItem](c))
@@ -167,6 +172,11 @@ var Parts = []Part{
 		Name: "中国企业所得税预缴", File: "prepay-corporate-tax.json", Input: []string{"item"},
 		Select:     func(c map[string]any) bool { return country(c) == "CN" },
 		Candidates: []Candidate{{Name: Own, Footprint: "own", Run: OwnCorporate}},
+	},
+	{
+		Name: "西班牙社会保险缴费", File: "calculate-contributions.json", Input: []string{"item"},
+		Select:     func(c map[string]any) bool { return country(c) == "ES" },
+		Candidates: []Candidate{{Name: Own, Footprint: "own", Run: OwnContributions}},
 	},
 	{
 		Name: "西班牙增值税计算", File: "calculate-vat.json", Input: []string{"item"},

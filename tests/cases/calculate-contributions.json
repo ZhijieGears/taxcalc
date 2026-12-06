@@ -1,0 +1,1899 @@
+{
+ "operation": "calculateContributions",
+ "note": "España, Régimen General: la Orden de cotización de cada año (Orden PJC/178/2025, Orden PJC/297/2026)；bases entre el mínimo del grupo y el máximo, base de contingencias profesionales con el tope mínimo del artículo 2.2, cotización adicional de solidaridad por tramos sobre el exceso；cada línea redondeada al céntimo. Los valores esperados los calcula una implementación independiente con Decimal.",
+ "cases": [
+  {
+   "params": {
+    "country": "ES"
+   },
+   "item": {
+    "date": "2026-01-31",
+    "scheme": "general",
+    "group": 7,
+    "remuneration": "2000.00",
+    "contract": "indefinite",
+    "work_injury_rate": "1.5"
+   },
+   "note": "Orden PJC/297/2026 artículos 3, 4 y 33：grupo 7，contrato indefinido，entre la base mínima y la máxima",
+   "valid": true,
+   "problems": [],
+   "lines": [
+    {
+     "concept": "common",
+     "base": "2000.00",
+     "employer_rate": "23.6",
+     "employee_rate": "4.7",
+     "employer": "472.00",
+     "employee": "94.00"
+    },
+    {
+     "concept": "intergenerational_equity",
+     "base": "2000.00",
+     "employer_rate": "0.75",
+     "employee_rate": "0.15",
+     "employer": "15.00",
+     "employee": "3.00"
+    },
+    {
+     "concept": "work_injury",
+     "base": "2000.00",
+     "employer_rate": "1.5",
+     "employee_rate": "0",
+     "employer": "30.00",
+     "employee": "0.00"
+    },
+    {
+     "concept": "unemployment",
+     "base": "2000.00",
+     "employer_rate": "5.5",
+     "employee_rate": "1.55",
+     "employer": "110.00",
+     "employee": "31.00"
+    },
+    {
+     "concept": "wage_guarantee",
+     "base": "2000.00",
+     "employer_rate": "0.2",
+     "employee_rate": "0",
+     "employer": "4.00",
+     "employee": "0.00"
+    },
+    {
+     "concept": "training",
+     "base": "2000.00",
+     "employer_rate": "0.6",
+     "employee_rate": "0.1",
+     "employer": "12.00",
+     "employee": "2.00"
+    }
+   ],
+   "employer": "643.00",
+   "employee": "130.00",
+   "rules": [
+    {
+     "rule": "ss.general.base_group_7",
+     "region": "",
+     "valid_from": "2026-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
+      }
+     ]
+    },
+    {
+     "rule": "ss.general.professional_base",
+     "region": "",
+     "valid_from": "2026-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
+      }
+     ]
+    },
+    {
+     "rule": "ss.general.common",
+     "region": "",
+     "valid_from": "2026-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
+      }
+     ]
+    },
+    {
+     "rule": "ss.general.intergenerational_equity",
+     "region": "",
+     "valid_from": "2026-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
+      }
+     ]
+    },
+    {
+     "rule": "ss.general.unemployment_indefinite",
+     "region": "",
+     "valid_from": "2026-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
+      }
+     ]
+    },
+    {
+     "rule": "ss.general.wage_guarantee",
+     "region": "",
+     "valid_from": "2026-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
+      }
+     ]
+    },
+    {
+     "rule": "ss.general.training",
+     "region": "",
+     "valid_from": "2026-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
+      }
+     ]
+    },
+    {
+     "rule": "ss.general.solidarity",
+     "region": "",
+     "valid_from": "2026-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
+      }
+     ]
+    }
+   ],
+   "rules_version": "2026.12.06"
+  },
+  {
+   "params": {
+    "country": "ES"
+   },
+   "item": {
+    "date": "2026-03-31",
+    "scheme": "general",
+    "group": 1,
+    "remuneration": "1500.00",
+    "contract": "indefinite",
+    "work_injury_rate": "1.5"
+   },
+   "note": "Orden PJC/297/2026：remuneración por debajo de la base mínima del grupo 1；la base de contingencias profesionales usa el tope mínimo del artículo 2.2",
+   "valid": true,
+   "problems": [],
+   "lines": [
+    {
+     "concept": "common",
+     "base": "1989.30",
+     "employer_rate": "23.6",
+     "employee_rate": "4.7",
+     "employer": "469.47",
+     "employee": "93.50"
+    },
+    {
+     "concept": "intergenerational_equity",
+     "base": "1989.30",
+     "employer_rate": "0.75",
+     "employee_rate": "0.15",
+     "employer": "14.92",
+     "employee": "2.98"
+    },
+    {
+     "concept": "work_injury",
+     "base": "1500.00",
+     "employer_rate": "1.5",
+     "employee_rate": "0",
+     "employer": "22.50",
+     "employee": "0.00"
+    },
+    {
+     "concept": "unemployment",
+     "base": "1500.00",
+     "employer_rate": "5.5",
+     "employee_rate": "1.55",
+     "employer": "82.50",
+     "employee": "23.25"
+    },
+    {
+     "concept": "wage_guarantee",
+     "base": "1500.00",
+     "employer_rate": "0.2",
+     "employee_rate": "0",
+     "employer": "3.00",
+     "employee": "0.00"
+    },
+    {
+     "concept": "training",
+     "base": "1500.00",
+     "employer_rate": "0.6",
+     "employee_rate": "0.1",
+     "employer": "9.00",
+     "employee": "1.50"
+    }
+   ],
+   "employer": "601.39",
+   "employee": "121.23",
+   "rules": [
+    {
+     "rule": "ss.general.base_group_1",
+     "region": "",
+     "valid_from": "2026-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
+      }
+     ]
+    },
+    {
+     "rule": "ss.general.professional_base",
+     "region": "",
+     "valid_from": "2026-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
+      }
+     ]
+    },
+    {
+     "rule": "ss.general.common",
+     "region": "",
+     "valid_from": "2026-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
+      }
+     ]
+    },
+    {
+     "rule": "ss.general.intergenerational_equity",
+     "region": "",
+     "valid_from": "2026-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
+      }
+     ]
+    },
+    {
+     "rule": "ss.general.unemployment_indefinite",
+     "region": "",
+     "valid_from": "2026-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
+      }
+     ]
+    },
+    {
+     "rule": "ss.general.wage_guarantee",
+     "region": "",
+     "valid_from": "2026-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
+      }
+     ]
+    },
+    {
+     "rule": "ss.general.training",
+     "region": "",
+     "valid_from": "2026-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
+      }
+     ]
+    },
+    {
+     "rule": "ss.general.solidarity",
+     "region": "",
+     "valid_from": "2026-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
+      }
+     ]
+    }
+   ],
+   "rules_version": "2026.12.06"
+  },
+  {
+   "params": {
+    "country": "ES"
+   },
+   "item": {
+    "date": "2026-06-30",
+    "scheme": "general",
+    "group": 3,
+    "remuneration": "1800.55",
+    "contract": "temporary",
+    "work_injury_rate": "3.7"
+   },
+   "note": "Orden PJC/297/2026：contrato de duración determinada, desempleo 6,70 + 1,60",
+   "valid": true,
+   "problems": [],
+   "lines": [
+    {
+     "concept": "common",
+     "base": "1800.55",
+     "employer_rate": "23.6",
+     "employee_rate": "4.7",
+     "employer": "424.93",
+     "employee": "84.63"
+    },
+    {
+     "concept": "intergenerational_equity",
+     "base": "1800.55",
+     "employer_rate": "0.75",
+     "employee_rate": "0.15",
+     "employer": "13.50",
+     "employee": "2.70"
+    },
+    {
+     "concept": "work_injury",
+     "base": "1800.55",
+     "employer_rate": "3.7",
+     "employee_rate": "0",
+     "employer": "66.62",
+     "employee": "0.00"
+    },
+    {
+     "concept": "unemployment",
+     "base": "1800.55",
+     "employer_rate": "6.7",
+     "employee_rate": "1.6",
+     "employer": "120.64",
+     "employee": "28.81"
+    },
+    {
+     "concept": "wage_guarantee",
+     "base": "1800.55",
+     "employer_rate": "0.2",
+     "employee_rate": "0",
+     "employer": "3.60",
+     "employee": "0.00"
+    },
+    {
+     "concept": "training",
+     "base": "1800.55",
+     "employer_rate": "0.6",
+     "employee_rate": "0.1",
+     "employer": "10.80",
+     "employee": "1.80"
+    }
+   ],
+   "employer": "640.09",
+   "employee": "117.94",
+   "rules": [
+    {
+     "rule": "ss.general.base_group_3",
+     "region": "",
+     "valid_from": "2026-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
+      }
+     ]
+    },
+    {
+     "rule": "ss.general.professional_base",
+     "region": "",
+     "valid_from": "2026-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
+      }
+     ]
+    },
+    {
+     "rule": "ss.general.common",
+     "region": "",
+     "valid_from": "2026-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
+      }
+     ]
+    },
+    {
+     "rule": "ss.general.intergenerational_equity",
+     "region": "",
+     "valid_from": "2026-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
+      }
+     ]
+    },
+    {
+     "rule": "ss.general.unemployment_temporary",
+     "region": "",
+     "valid_from": "2026-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
+      }
+     ]
+    },
+    {
+     "rule": "ss.general.wage_guarantee",
+     "region": "",
+     "valid_from": "2026-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
+      }
+     ]
+    },
+    {
+     "rule": "ss.general.training",
+     "region": "",
+     "valid_from": "2026-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
+      }
+     ]
+    },
+    {
+     "rule": "ss.general.solidarity",
+     "region": "",
+     "valid_from": "2026-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
+      }
+     ]
+    }
+   ],
+   "rules_version": "2026.12.06"
+  },
+  {
+   "params": {
+    "country": "ES"
+   },
+   "item": {
+    "date": "2026-12-31",
+    "scheme": "general",
+    "group": 1,
+    "remuneration": "9000.00",
+    "contract": "indefinite",
+    "work_injury_rate": "1.5"
+   },
+   "note": "Orden PJC/297/2026：por encima de la base máxima, cotización adicional de solidaridad en los tres tramos",
+   "valid": true,
+   "problems": [],
+   "lines": [
+    {
+     "concept": "common",
+     "base": "5101.20",
+     "employer_rate": "23.6",
+     "employee_rate": "4.7",
+     "employer": "1203.88",
+     "employee": "239.76"
+    },
+    {
+     "concept": "intergenerational_equity",
+     "base": "5101.20",
+     "employer_rate": "0.75",
+     "employee_rate": "0.15",
+     "employer": "38.26",
+     "employee": "7.65"
+    },
+    {
+     "concept": "work_injury",
+     "base": "5101.20",
+     "employer_rate": "1.5",
+     "employee_rate": "0",
+     "employer": "76.52",
+     "employee": "0.00"
+    },
+    {
+     "concept": "unemployment",
+     "base": "5101.20",
+     "employer_rate": "5.5",
+     "employee_rate": "1.55",
+     "employer": "280.57",
+     "employee": "79.07"
+    },
+    {
+     "concept": "wage_guarantee",
+     "base": "5101.20",
+     "employer_rate": "0.2",
+     "employee_rate": "0",
+     "employer": "10.20",
+     "employee": "0.00"
+    },
+    {
+     "concept": "training",
+     "base": "5101.20",
+     "employer_rate": "0.6",
+     "employee_rate": "0.1",
+     "employer": "30.61",
+     "employee": "5.10"
+    },
+    {
+     "concept": "solidarity",
+     "base": "510.12",
+     "employer_rate": "0.96",
+     "employee_rate": "0.19",
+     "employer": "4.90",
+     "employee": "0.97"
+    },
+    {
+     "concept": "solidarity",
+     "base": "2040.48",
+     "employer_rate": "1.04",
+     "employee_rate": "0.21",
+     "employer": "21.22",
+     "employee": "4.29"
+    },
+    {
+     "concept": "solidarity",
+     "base": "1348.20",
+     "employer_rate": "1.22",
+     "employee_rate": "0.24",
+     "employer": "16.45",
+     "employee": "3.24"
+    }
+   ],
+   "employer": "1682.61",
+   "employee": "340.08",
+   "rules": [
+    {
+     "rule": "ss.general.base_group_1",
+     "region": "",
+     "valid_from": "2026-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
+      }
+     ]
+    },
+    {
+     "rule": "ss.general.professional_base",
+     "region": "",
+     "valid_from": "2026-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
+      }
+     ]
+    },
+    {
+     "rule": "ss.general.common",
+     "region": "",
+     "valid_from": "2026-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
+      }
+     ]
+    },
+    {
+     "rule": "ss.general.intergenerational_equity",
+     "region": "",
+     "valid_from": "2026-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
+      }
+     ]
+    },
+    {
+     "rule": "ss.general.unemployment_indefinite",
+     "region": "",
+     "valid_from": "2026-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
+      }
+     ]
+    },
+    {
+     "rule": "ss.general.wage_guarantee",
+     "region": "",
+     "valid_from": "2026-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
+      }
+     ]
+    },
+    {
+     "rule": "ss.general.training",
+     "region": "",
+     "valid_from": "2026-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
+      }
+     ]
+    },
+    {
+     "rule": "ss.general.solidarity",
+     "region": "",
+     "valid_from": "2026-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
+      }
+     ]
+    }
+   ],
+   "rules_version": "2026.12.06"
+  },
+  {
+   "params": {
+    "country": "ES"
+   },
+   "item": {
+    "date": "2026-12-31",
+    "scheme": "general",
+    "group": 1,
+    "remuneration": "5500.00",
+    "contract": "indefinite",
+    "work_injury_rate": "1.5"
+   },
+   "note": "Orden PJC/297/2026：solo el primer tramo de solidaridad",
+   "valid": true,
+   "problems": [],
+   "lines": [
+    {
+     "concept": "common",
+     "base": "5101.20",
+     "employer_rate": "23.6",
+     "employee_rate": "4.7",
+     "employer": "1203.88",
+     "employee": "239.76"
+    },
+    {
+     "concept": "intergenerational_equity",
+     "base": "5101.20",
+     "employer_rate": "0.75",
+     "employee_rate": "0.15",
+     "employer": "38.26",
+     "employee": "7.65"
+    },
+    {
+     "concept": "work_injury",
+     "base": "5101.20",
+     "employer_rate": "1.5",
+     "employee_rate": "0",
+     "employer": "76.52",
+     "employee": "0.00"
+    },
+    {
+     "concept": "unemployment",
+     "base": "5101.20",
+     "employer_rate": "5.5",
+     "employee_rate": "1.55",
+     "employer": "280.57",
+     "employee": "79.07"
+    },
+    {
+     "concept": "wage_guarantee",
+     "base": "5101.20",
+     "employer_rate": "0.2",
+     "employee_rate": "0",
+     "employer": "10.20",
+     "employee": "0.00"
+    },
+    {
+     "concept": "training",
+     "base": "5101.20",
+     "employer_rate": "0.6",
+     "employee_rate": "0.1",
+     "employer": "30.61",
+     "employee": "5.10"
+    },
+    {
+     "concept": "solidarity",
+     "base": "398.80",
+     "employer_rate": "0.96",
+     "employee_rate": "0.19",
+     "employer": "3.83",
+     "employee": "0.76"
+    }
+   ],
+   "employer": "1643.87",
+   "employee": "332.34",
+   "rules": [
+    {
+     "rule": "ss.general.base_group_1",
+     "region": "",
+     "valid_from": "2026-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
+      }
+     ]
+    },
+    {
+     "rule": "ss.general.professional_base",
+     "region": "",
+     "valid_from": "2026-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
+      }
+     ]
+    },
+    {
+     "rule": "ss.general.common",
+     "region": "",
+     "valid_from": "2026-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
+      }
+     ]
+    },
+    {
+     "rule": "ss.general.intergenerational_equity",
+     "region": "",
+     "valid_from": "2026-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
+      }
+     ]
+    },
+    {
+     "rule": "ss.general.unemployment_indefinite",
+     "region": "",
+     "valid_from": "2026-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
+      }
+     ]
+    },
+    {
+     "rule": "ss.general.wage_guarantee",
+     "region": "",
+     "valid_from": "2026-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
+      }
+     ]
+    },
+    {
+     "rule": "ss.general.training",
+     "region": "",
+     "valid_from": "2026-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
+      }
+     ]
+    },
+    {
+     "rule": "ss.general.solidarity",
+     "region": "",
+     "valid_from": "2026-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
+      }
+     ]
+    }
+   ],
+   "rules_version": "2026.12.06"
+  },
+  {
+   "params": {
+    "country": "ES"
+   },
+   "item": {
+    "date": "2026-04-30",
+    "scheme": "general",
+    "group": 9,
+    "remuneration": "1600.00",
+    "contract": "indefinite",
+    "work_injury_rate": "6.7",
+    "days": 30
+   },
+   "note": "Orden PJC/297/2026：grupo 9 con bases diarias, 30 días",
+   "valid": true,
+   "problems": [],
+   "lines": [
+    {
+     "concept": "common",
+     "base": "1600.00",
+     "employer_rate": "23.6",
+     "employee_rate": "4.7",
+     "employer": "377.60",
+     "employee": "75.20"
+    },
+    {
+     "concept": "intergenerational_equity",
+     "base": "1600.00",
+     "employer_rate": "0.75",
+     "employee_rate": "0.15",
+     "employer": "12.00",
+     "employee": "2.40"
+    },
+    {
+     "concept": "work_injury",
+     "base": "1600.00",
+     "employer_rate": "6.7",
+     "employee_rate": "0",
+     "employer": "107.20",
+     "employee": "0.00"
+    },
+    {
+     "concept": "unemployment",
+     "base": "1600.00",
+     "employer_rate": "5.5",
+     "employee_rate": "1.55",
+     "employer": "88.00",
+     "employee": "24.80"
+    },
+    {
+     "concept": "wage_guarantee",
+     "base": "1600.00",
+     "employer_rate": "0.2",
+     "employee_rate": "0",
+     "employer": "3.20",
+     "employee": "0.00"
+    },
+    {
+     "concept": "training",
+     "base": "1600.00",
+     "employer_rate": "0.6",
+     "employee_rate": "0.1",
+     "employer": "9.60",
+     "employee": "1.60"
+    }
+   ],
+   "employer": "597.60",
+   "employee": "104.00",
+   "rules": [
+    {
+     "rule": "ss.general.base_group_9",
+     "region": "",
+     "valid_from": "2026-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
+      }
+     ]
+    },
+    {
+     "rule": "ss.general.professional_base",
+     "region": "",
+     "valid_from": "2026-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
+      }
+     ]
+    },
+    {
+     "rule": "ss.general.common",
+     "region": "",
+     "valid_from": "2026-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
+      }
+     ]
+    },
+    {
+     "rule": "ss.general.intergenerational_equity",
+     "region": "",
+     "valid_from": "2026-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
+      }
+     ]
+    },
+    {
+     "rule": "ss.general.unemployment_indefinite",
+     "region": "",
+     "valid_from": "2026-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
+      }
+     ]
+    },
+    {
+     "rule": "ss.general.wage_guarantee",
+     "region": "",
+     "valid_from": "2026-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
+      }
+     ]
+    },
+    {
+     "rule": "ss.general.training",
+     "region": "",
+     "valid_from": "2026-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
+      }
+     ]
+    },
+    {
+     "rule": "ss.general.solidarity",
+     "region": "",
+     "valid_from": "2026-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
+      }
+     ]
+    }
+   ],
+   "rules_version": "2026.12.06"
+  },
+  {
+   "params": {
+    "country": "ES"
+   },
+   "item": {
+    "date": "2026-05-31",
+    "scheme": "general",
+    "group": 11,
+    "remuneration": "500.00",
+    "contract": "temporary",
+    "work_injury_rate": "1.5",
+    "days": 15
+   },
+   "note": "Orden PJC/297/2026：grupo 11 con bases diarias, 15 días, por debajo del mínimo",
+   "valid": true,
+   "problems": [],
+   "lines": [
+    {
+     "concept": "common",
+     "base": "712.20",
+     "employer_rate": "23.6",
+     "employee_rate": "4.7",
+     "employer": "168.08",
+     "employee": "33.47"
+    },
+    {
+     "concept": "intergenerational_equity",
+     "base": "712.20",
+     "employer_rate": "0.75",
+     "employee_rate": "0.15",
+     "employer": "5.34",
+     "employee": "1.07"
+    },
+    {
+     "concept": "work_injury",
+     "base": "712.20",
+     "employer_rate": "1.5",
+     "employee_rate": "0",
+     "employer": "10.68",
+     "employee": "0.00"
+    },
+    {
+     "concept": "unemployment",
+     "base": "712.20",
+     "employer_rate": "6.7",
+     "employee_rate": "1.6",
+     "employer": "47.72",
+     "employee": "11.40"
+    },
+    {
+     "concept": "wage_guarantee",
+     "base": "712.20",
+     "employer_rate": "0.2",
+     "employee_rate": "0",
+     "employer": "1.42",
+     "employee": "0.00"
+    },
+    {
+     "concept": "training",
+     "base": "712.20",
+     "employer_rate": "0.6",
+     "employee_rate": "0.1",
+     "employer": "4.27",
+     "employee": "0.71"
+    }
+   ],
+   "employer": "237.51",
+   "employee": "46.65",
+   "rules": [
+    {
+     "rule": "ss.general.base_group_11",
+     "region": "",
+     "valid_from": "2026-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
+      }
+     ]
+    },
+    {
+     "rule": "ss.general.professional_base",
+     "region": "",
+     "valid_from": "2026-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
+      }
+     ]
+    },
+    {
+     "rule": "ss.general.common",
+     "region": "",
+     "valid_from": "2026-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
+      }
+     ]
+    },
+    {
+     "rule": "ss.general.intergenerational_equity",
+     "region": "",
+     "valid_from": "2026-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
+      }
+     ]
+    },
+    {
+     "rule": "ss.general.unemployment_temporary",
+     "region": "",
+     "valid_from": "2026-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
+      }
+     ]
+    },
+    {
+     "rule": "ss.general.wage_guarantee",
+     "region": "",
+     "valid_from": "2026-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
+      }
+     ]
+    },
+    {
+     "rule": "ss.general.training",
+     "region": "",
+     "valid_from": "2026-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
+      }
+     ]
+    },
+    {
+     "rule": "ss.general.solidarity",
+     "region": "",
+     "valid_from": "2026-01-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
+      }
+     ]
+    }
+   ],
+   "rules_version": "2026.12.06"
+  },
+  {
+   "params": {
+    "country": "ES"
+   },
+   "item": {
+    "date": "2025-01-01",
+    "scheme": "general",
+    "group": 2,
+    "remuneration": "2500.00",
+    "contract": "indefinite",
+    "work_injury_rate": "1.5"
+   },
+   "note": "Orden PJC/178/2025：2025, grupo 2",
+   "valid": true,
+   "problems": [],
+   "lines": [
+    {
+     "concept": "common",
+     "base": "2500.00",
+     "employer_rate": "23.6",
+     "employee_rate": "4.7",
+     "employer": "590.00",
+     "employee": "117.50"
+    },
+    {
+     "concept": "intergenerational_equity",
+     "base": "2500.00",
+     "employer_rate": "0.67",
+     "employee_rate": "0.13",
+     "employer": "16.75",
+     "employee": "3.25"
+    },
+    {
+     "concept": "work_injury",
+     "base": "2500.00",
+     "employer_rate": "1.5",
+     "employee_rate": "0",
+     "employer": "37.50",
+     "employee": "0.00"
+    },
+    {
+     "concept": "unemployment",
+     "base": "2500.00",
+     "employer_rate": "5.5",
+     "employee_rate": "1.55",
+     "employer": "137.50",
+     "employee": "38.75"
+    },
+    {
+     "concept": "wage_guarantee",
+     "base": "2500.00",
+     "employer_rate": "0.2",
+     "employee_rate": "0",
+     "employer": "5.00",
+     "employee": "0.00"
+    },
+    {
+     "concept": "training",
+     "base": "2500.00",
+     "employer_rate": "0.6",
+     "employee_rate": "0.1",
+     "employer": "15.00",
+     "employee": "2.50"
+    }
+   ],
+   "employer": "801.75",
+   "employee": "162.00",
+   "rules": [
+    {
+     "rule": "ss.general.base_group_2",
+     "region": "",
+     "valid_from": "2025-01-01",
+     "valid_until": "2026-01-01",
+     "sources": [
+      {
+       "title": "Orden PJC/178/2025, de 25 de febrero, normas legales de cotización a la Seguridad Social para 2025 (BOE-A-2025-3780)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-3780"
+      }
+     ]
+    },
+    {
+     "rule": "ss.general.professional_base",
+     "region": "",
+     "valid_from": "2025-01-01",
+     "valid_until": "2026-01-01",
+     "sources": [
+      {
+       "title": "Orden PJC/178/2025, de 25 de febrero, normas legales de cotización a la Seguridad Social para 2025 (BOE-A-2025-3780)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-3780"
+      }
+     ]
+    },
+    {
+     "rule": "ss.general.common",
+     "region": "",
+     "valid_from": "2025-01-01",
+     "valid_until": "2026-01-01",
+     "sources": [
+      {
+       "title": "Orden PJC/178/2025, de 25 de febrero, normas legales de cotización a la Seguridad Social para 2025 (BOE-A-2025-3780)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-3780"
+      }
+     ]
+    },
+    {
+     "rule": "ss.general.intergenerational_equity",
+     "region": "",
+     "valid_from": "2025-01-01",
+     "valid_until": "2026-01-01",
+     "sources": [
+      {
+       "title": "Orden PJC/178/2025, de 25 de febrero, normas legales de cotización a la Seguridad Social para 2025 (BOE-A-2025-3780)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-3780"
+      }
+     ]
+    },
+    {
+     "rule": "ss.general.unemployment_indefinite",
+     "region": "",
+     "valid_from": "2025-01-01",
+     "valid_until": "2026-01-01",
+     "sources": [
+      {
+       "title": "Orden PJC/178/2025, de 25 de febrero, normas legales de cotización a la Seguridad Social para 2025 (BOE-A-2025-3780)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-3780"
+      }
+     ]
+    },
+    {
+     "rule": "ss.general.wage_guarantee",
+     "region": "",
+     "valid_from": "2025-01-01",
+     "valid_until": "2026-01-01",
+     "sources": [
+      {
+       "title": "Orden PJC/178/2025, de 25 de febrero, normas legales de cotización a la Seguridad Social para 2025 (BOE-A-2025-3780)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-3780"
+      }
+     ]
+    },
+    {
+     "rule": "ss.general.training",
+     "region": "",
+     "valid_from": "2025-01-01",
+     "valid_until": "2026-01-01",
+     "sources": [
+      {
+       "title": "Orden PJC/178/2025, de 25 de febrero, normas legales de cotización a la Seguridad Social para 2025 (BOE-A-2025-3780)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-3780"
+      }
+     ]
+    },
+    {
+     "rule": "ss.general.solidarity",
+     "region": "",
+     "valid_from": "2025-01-01",
+     "valid_until": "2026-01-01",
+     "sources": [
+      {
+       "title": "Orden PJC/178/2025, de 25 de febrero, normas legales de cotización a la Seguridad Social para 2025 (BOE-A-2025-3780)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-3780"
+      }
+     ]
+    }
+   ],
+   "rules_version": "2026.12.06"
+  },
+  {
+   "params": {
+    "country": "ES"
+   },
+   "item": {
+    "date": "2025-12-31",
+    "scheme": "general",
+    "group": 1,
+    "remuneration": "8000.00",
+    "contract": "indefinite",
+    "work_injury_rate": "1.5"
+   },
+   "note": "Orden PJC/178/2025：2025, mecanismo de equidad intergeneracional 0,67 + 0,13 y solidaridad 0,92 / 1 / 1,17",
+   "valid": true,
+   "problems": [],
+   "lines": [
+    {
+     "concept": "common",
+     "base": "4909.50",
+     "employer_rate": "23.6",
+     "employee_rate": "4.7",
+     "employer": "1158.64",
+     "employee": "230.75"
+    },
+    {
+     "concept": "intergenerational_equity",
+     "base": "4909.50",
+     "employer_rate": "0.67",
+     "employee_rate": "0.13",
+     "employer": "32.89",
+     "employee": "6.38"
+    },
+    {
+     "concept": "work_injury",
+     "base": "4909.50",
+     "employer_rate": "1.5",
+     "employee_rate": "0",
+     "employer": "73.64",
+     "employee": "0.00"
+    },
+    {
+     "concept": "unemployment",
+     "base": "4909.50",
+     "employer_rate": "5.5",
+     "employee_rate": "1.55",
+     "employer": "270.02",
+     "employee": "76.10"
+    },
+    {
+     "concept": "wage_guarantee",
+     "base": "4909.50",
+     "employer_rate": "0.2",
+     "employee_rate": "0",
+     "employer": "9.82",
+     "employee": "0.00"
+    },
+    {
+     "concept": "training",
+     "base": "4909.50",
+     "employer_rate": "0.6",
+     "employee_rate": "0.1",
+     "employer": "29.46",
+     "employee": "4.91"
+    },
+    {
+     "concept": "solidarity",
+     "base": "490.95",
+     "employer_rate": "0.77",
+     "employee_rate": "0.15",
+     "employer": "3.78",
+     "employee": "0.74"
+    },
+    {
+     "concept": "solidarity",
+     "base": "1963.80",
+     "employer_rate": "0.83",
+     "employee_rate": "0.17",
+     "employer": "16.30",
+     "employee": "3.34"
+    },
+    {
+     "concept": "solidarity",
+     "base": "635.75",
+     "employer_rate": "0.98",
+     "employee_rate": "0.19",
+     "employer": "6.23",
+     "employee": "1.21"
+    }
+   ],
+   "employer": "1600.78",
+   "employee": "323.43",
+   "rules": [
+    {
+     "rule": "ss.general.base_group_1",
+     "region": "",
+     "valid_from": "2025-01-01",
+     "valid_until": "2026-01-01",
+     "sources": [
+      {
+       "title": "Orden PJC/178/2025, de 25 de febrero, normas legales de cotización a la Seguridad Social para 2025 (BOE-A-2025-3780)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-3780"
+      }
+     ]
+    },
+    {
+     "rule": "ss.general.professional_base",
+     "region": "",
+     "valid_from": "2025-01-01",
+     "valid_until": "2026-01-01",
+     "sources": [
+      {
+       "title": "Orden PJC/178/2025, de 25 de febrero, normas legales de cotización a la Seguridad Social para 2025 (BOE-A-2025-3780)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-3780"
+      }
+     ]
+    },
+    {
+     "rule": "ss.general.common",
+     "region": "",
+     "valid_from": "2025-01-01",
+     "valid_until": "2026-01-01",
+     "sources": [
+      {
+       "title": "Orden PJC/178/2025, de 25 de febrero, normas legales de cotización a la Seguridad Social para 2025 (BOE-A-2025-3780)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-3780"
+      }
+     ]
+    },
+    {
+     "rule": "ss.general.intergenerational_equity",
+     "region": "",
+     "valid_from": "2025-01-01",
+     "valid_until": "2026-01-01",
+     "sources": [
+      {
+       "title": "Orden PJC/178/2025, de 25 de febrero, normas legales de cotización a la Seguridad Social para 2025 (BOE-A-2025-3780)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-3780"
+      }
+     ]
+    },
+    {
+     "rule": "ss.general.unemployment_indefinite",
+     "region": "",
+     "valid_from": "2025-01-01",
+     "valid_until": "2026-01-01",
+     "sources": [
+      {
+       "title": "Orden PJC/178/2025, de 25 de febrero, normas legales de cotización a la Seguridad Social para 2025 (BOE-A-2025-3780)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-3780"
+      }
+     ]
+    },
+    {
+     "rule": "ss.general.wage_guarantee",
+     "region": "",
+     "valid_from": "2025-01-01",
+     "valid_until": "2026-01-01",
+     "sources": [
+      {
+       "title": "Orden PJC/178/2025, de 25 de febrero, normas legales de cotización a la Seguridad Social para 2025 (BOE-A-2025-3780)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-3780"
+      }
+     ]
+    },
+    {
+     "rule": "ss.general.training",
+     "region": "",
+     "valid_from": "2025-01-01",
+     "valid_until": "2026-01-01",
+     "sources": [
+      {
+       "title": "Orden PJC/178/2025, de 25 de febrero, normas legales de cotización a la Seguridad Social para 2025 (BOE-A-2025-3780)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-3780"
+      }
+     ]
+    },
+    {
+     "rule": "ss.general.solidarity",
+     "region": "",
+     "valid_from": "2025-01-01",
+     "valid_until": "2026-01-01",
+     "sources": [
+      {
+       "title": "Orden PJC/178/2025, de 25 de febrero, normas legales de cotización a la Seguridad Social para 2025 (BOE-A-2025-3780)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-3780"
+      }
+     ]
+    }
+   ],
+   "rules_version": "2026.12.06"
+  },
+  {
+   "params": {
+    "country": "ES"
+   },
+   "item": {
+    "date": "2025-07-31",
+    "scheme": "general",
+    "group": 10,
+    "remuneration": "6000.00",
+    "contract": "temporary",
+    "work_injury_rate": "3.6",
+    "days": 31
+   },
+   "note": "Orden PJC/178/2025：grupo 10 con bases diarias, 31 días, por encima del máximo",
+   "valid": true,
+   "problems": [],
+   "lines": [
+    {
+     "concept": "common",
+     "base": "5073.15",
+     "employer_rate": "23.6",
+     "employee_rate": "4.7",
+     "employer": "1197.26",
+     "employee": "238.44"
+    },
+    {
+     "concept": "intergenerational_equity",
+     "base": "5073.15",
+     "employer_rate": "0.67",
+     "employee_rate": "0.13",
+     "employer": "33.99",
+     "employee": "6.60"
+    },
+    {
+     "concept": "work_injury",
+     "base": "5073.15",
+     "employer_rate": "3.6",
+     "employee_rate": "0",
+     "employer": "182.63",
+     "employee": "0.00"
+    },
+    {
+     "concept": "unemployment",
+     "base": "5073.15",
+     "employer_rate": "6.7",
+     "employee_rate": "1.6",
+     "employer": "339.90",
+     "employee": "81.17"
+    },
+    {
+     "concept": "wage_guarantee",
+     "base": "5073.15",
+     "employer_rate": "0.2",
+     "employee_rate": "0",
+     "employer": "10.15",
+     "employee": "0.00"
+    },
+    {
+     "concept": "training",
+     "base": "5073.15",
+     "employer_rate": "0.6",
+     "employee_rate": "0.1",
+     "employer": "30.44",
+     "employee": "5.07"
+    },
+    {
+     "concept": "solidarity",
+     "base": "490.95",
+     "employer_rate": "0.77",
+     "employee_rate": "0.15",
+     "employer": "3.78",
+     "employee": "0.74"
+    },
+    {
+     "concept": "solidarity",
+     "base": "599.55",
+     "employer_rate": "0.83",
+     "employee_rate": "0.17",
+     "employer": "4.98",
+     "employee": "1.02"
+    }
+   ],
+   "employer": "1803.13",
+   "employee": "333.04",
+   "rules": [
+    {
+     "rule": "ss.general.base_group_10",
+     "region": "",
+     "valid_from": "2025-01-01",
+     "valid_until": "2026-01-01",
+     "sources": [
+      {
+       "title": "Orden PJC/178/2025, de 25 de febrero, normas legales de cotización a la Seguridad Social para 2025 (BOE-A-2025-3780)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-3780"
+      }
+     ]
+    },
+    {
+     "rule": "ss.general.professional_base",
+     "region": "",
+     "valid_from": "2025-01-01",
+     "valid_until": "2026-01-01",
+     "sources": [
+      {
+       "title": "Orden PJC/178/2025, de 25 de febrero, normas legales de cotización a la Seguridad Social para 2025 (BOE-A-2025-3780)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-3780"
+      }
+     ]
+    },
+    {
+     "rule": "ss.general.common",
+     "region": "",
+     "valid_from": "2025-01-01",
+     "valid_until": "2026-01-01",
+     "sources": [
+      {
+       "title": "Orden PJC/178/2025, de 25 de febrero, normas legales de cotización a la Seguridad Social para 2025 (BOE-A-2025-3780)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-3780"
+      }
+     ]
+    },
+    {
+     "rule": "ss.general.intergenerational_equity",
+     "region": "",
+     "valid_from": "2025-01-01",
+     "valid_until": "2026-01-01",
+     "sources": [
+      {
+       "title": "Orden PJC/178/2025, de 25 de febrero, normas legales de cotización a la Seguridad Social para 2025 (BOE-A-2025-3780)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-3780"
+      }
+     ]
+    },
+    {
+     "rule": "ss.general.unemployment_temporary",
+     "region": "",
+     "valid_from": "2025-01-01",
+     "valid_until": "2026-01-01",
+     "sources": [
+      {
+       "title": "Orden PJC/178/2025, de 25 de febrero, normas legales de cotización a la Seguridad Social para 2025 (BOE-A-2025-3780)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-3780"
+      }
+     ]
+    },
+    {
+     "rule": "ss.general.wage_guarantee",
+     "region": "",
+     "valid_from": "2025-01-01",
+     "valid_until": "2026-01-01",
+     "sources": [
+      {
+       "title": "Orden PJC/178/2025, de 25 de febrero, normas legales de cotización a la Seguridad Social para 2025 (BOE-A-2025-3780)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-3780"
+      }
+     ]
+    },
+    {
+     "rule": "ss.general.training",
+     "region": "",
+     "valid_from": "2025-01-01",
+     "valid_until": "2026-01-01",
+     "sources": [
+      {
+       "title": "Orden PJC/178/2025, de 25 de febrero, normas legales de cotización a la Seguridad Social para 2025 (BOE-A-2025-3780)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-3780"
+      }
+     ]
+    },
+    {
+     "rule": "ss.general.solidarity",
+     "region": "",
+     "valid_from": "2025-01-01",
+     "valid_until": "2026-01-01",
+     "sources": [
+      {
+       "title": "Orden PJC/178/2025, de 25 de febrero, normas legales de cotización a la Seguridad Social para 2025 (BOE-A-2025-3780)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-3780"
+      }
+     ]
+    }
+   ],
+   "rules_version": "2026.12.06"
+  },
+  {
+   "params": {
+    "country": "ES"
+   },
+   "item": {
+    "date": "2024-12-31",
+    "scheme": "general",
+    "group": 1,
+    "remuneration": "2000.00",
+    "contract": "indefinite",
+    "work_injury_rate": "1.5"
+   },
+   "note": "Antes de 2025 no está transcrito",
+   "valid": false,
+   "problems": [
+    {
+     "code": "range",
+     "field": "date"
+    }
+   ],
+   "lines": [],
+   "employer": "",
+   "employee": "",
+   "rules": [],
+   "rules_version": ""
+  },
+  {
+   "params": {
+    "country": "ES"
+   },
+   "item": {
+    "date": "2026-01-31",
+    "scheme": "general",
+    "remuneration": "2000.00"
+   },
+   "note": "Faltan el grupo, el contrato y el tipo de accidentes de trabajo",
+   "valid": false,
+   "problems": [
+    {
+     "code": "missing",
+     "field": "group"
+    },
+    {
+     "code": "missing",
+     "field": "contract"
+    },
+    {
+     "code": "missing",
+     "field": "work_injury_rate"
+    }
+   ],
+   "lines": [],
+   "employer": "",
+   "employee": "",
+   "rules": [],
+   "rules_version": ""
+  },
+  {
+   "params": {
+    "country": "ES"
+   },
+   "item": {
+    "date": "2026-01-31",
+    "scheme": "general",
+    "group": 8,
+    "remuneration": "2000.00",
+    "contract": "indefinite",
+    "work_injury_rate": "1.5"
+   },
+   "note": "Grupo con bases diarias sin días",
+   "valid": false,
+   "problems": [
+    {
+     "code": "missing",
+     "field": "days"
+    }
+   ],
+   "lines": [],
+   "employer": "",
+   "employee": "",
+   "rules": [],
+   "rules_version": ""
+  },
+  {
+   "params": {
+    "country": "ES"
+   },
+   "item": {
+    "date": "2026-01-31",
+    "scheme": "general",
+    "group": 2,
+    "days": 30,
+    "remuneration": "2000.00",
+    "contract": "indefinite",
+    "work_injury_rate": "1.5"
+   },
+   "note": "Días en un grupo con bases mensuales no se ignoran",
+   "valid": false,
+   "problems": [
+    {
+     "code": "unused",
+     "field": "days"
+    }
+   ],
+   "lines": [],
+   "employer": "",
+   "employee": "",
+   "rules": [],
+   "rules_version": ""
+  },
+  {
+   "params": {
+    "country": "ES"
+   },
+   "item": {
+    "date": "2026-01-31",
+    "scheme": "autonomos",
+    "group": 12,
+    "remuneration": "2000.00",
+    "contract": "seasonal",
+    "work_injury_rate": "101"
+   },
+   "note": "Régimen, grupo y contrato que no existen",
+   "valid": false,
+   "problems": [
+    {
+     "code": "category",
+     "field": "scheme"
+    },
+    {
+     "code": "category",
+     "field": "group"
+    },
+    {
+     "code": "category",
+     "field": "contract"
+    },
+    {
+     "code": "amount",
+     "field": "work_injury_rate"
+    }
+   ],
+   "lines": [],
+   "employer": "",
+   "employee": "",
+   "rules": [],
+   "rules_version": ""
+  }
+ ]
+}

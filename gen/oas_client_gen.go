@@ -40,6 +40,24 @@ type Invoker interface {
 	//
 	// POST /income-tax/annual
 	AssessIncomeTax(ctx context.Context, request *AnnualRequest) (*AssessIncomeTaxOK, error)
+	// CalculateContributions invokes calculateContributions operation.
+	//
+	// Remuneration is the month's remuneration that counts for the contributions, which the caller works
+	// out. The base of each contribution is remuneration kept between the minimum and the maximum the
+	// rules set (for a group with daily bases, the daily bases times days); each line is a base times the
+	// employer's and the employee's rates, each rounded to the cent half away from zero; employer and
+	// employee are the sums of the lines. The group, the contract and the work injury rate (from the
+	// tariff of premiums, by activity) are the caller's. ES Régimen General (scheme general, the Orden de
+	// cotización of the year: 2025 and 2026): group 1 to 11 (days required for groups 8 to 11), contract
+	// indefinite or temporary, work_injury_rate required. Lines: common (contingencias comunes, on the
+	// group's base), intergenerational_equity (mecanismo de equidad intergeneracional, on the same base),
+	// work_injury (all the employer's), unemployment, wage_guarantee and training (on the base for
+	// contingencias profesionales, whose minimum is the tope mínimo of artículo 2.2), and solidarity
+	// (cotización adicional de solidaridad, on the part of remuneration above the maximum base, in
+	// tranches; its base is that part).
+	//
+	// POST /contributions
+	CalculateContributions(ctx context.Context, request *ContributionRequest) (*CalculateContributionsOK, error)
 	// CalculateLevies invokes calculateLevies operation.
 	//
 	// Amount is base times the rate of levy in force on date, in region when the country sets the levy per
@@ -258,6 +276,101 @@ func (c *Client) sendAssessIncomeTax(ctx context.Context, request *AnnualRequest
 
 	stage = "DecodeResponse"
 	result, err := decodeAssessIncomeTaxResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// CalculateContributions invokes calculateContributions operation.
+//
+// Remuneration is the month's remuneration that counts for the contributions, which the caller works
+// out. The base of each contribution is remuneration kept between the minimum and the maximum the
+// rules set (for a group with daily bases, the daily bases times days); each line is a base times the
+// employer's and the employee's rates, each rounded to the cent half away from zero; employer and
+// employee are the sums of the lines. The group, the contract and the work injury rate (from the
+// tariff of premiums, by activity) are the caller's. ES Régimen General (scheme general, the Orden de
+// cotización of the year: 2025 and 2026): group 1 to 11 (days required for groups 8 to 11), contract
+// indefinite or temporary, work_injury_rate required. Lines: common (contingencias comunes, on the
+// group's base), intergenerational_equity (mecanismo de equidad intergeneracional, on the same base),
+// work_injury (all the employer's), unemployment, wage_guarantee and training (on the base for
+// contingencias profesionales, whose minimum is the tope mínimo of artículo 2.2), and solidarity
+// (cotización adicional de solidaridad, on the part of remuneration above the maximum base, in
+// tranches; its base is that part).
+//
+// POST /contributions
+func (c *Client) CalculateContributions(ctx context.Context, request *ContributionRequest) (*CalculateContributionsOK, error) {
+	res, err := c.sendCalculateContributions(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendCalculateContributions(ctx context.Context, request *ContributionRequest) (res *CalculateContributionsOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("calculateContributions"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/contributions"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, CalculateContributionsOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/contributions"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeCalculateContributionsRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeCalculateContributionsResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}

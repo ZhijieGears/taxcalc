@@ -29,6 +29,27 @@ func (UnimplementedHandler) AssessIncomeTax(ctx context.Context, req *AnnualRequ
 	return r, ht.ErrNotImplemented
 }
 
+// CalculateContributions implements calculateContributions operation.
+//
+// Remuneration is the month's remuneration that counts for the contributions, which the caller works
+// out. The base of each contribution is remuneration kept between the minimum and the maximum the
+// rules set (for a group with daily bases, the daily bases times days); each line is a base times the
+// employer's and the employee's rates, each rounded to the cent half away from zero; employer and
+// employee are the sums of the lines. The group, the contract and the work injury rate (from the
+// tariff of premiums, by activity) are the caller's. ES Régimen General (scheme general, the Orden de
+// cotización of the year: 2025 and 2026): group 1 to 11 (days required for groups 8 to 11), contract
+// indefinite or temporary, work_injury_rate required. Lines: common (contingencias comunes, on the
+// group's base), intergenerational_equity (mecanismo de equidad intergeneracional, on the same base),
+// work_injury (all the employer's), unemployment, wage_guarantee and training (on the base for
+// contingencias profesionales, whose minimum is the tope mínimo of artículo 2.2), and solidarity
+// (cotización adicional de solidaridad, on the part of remuneration above the maximum base, in
+// tranches; its base is that part).
+//
+// POST /contributions
+func (UnimplementedHandler) CalculateContributions(ctx context.Context, req *ContributionRequest) (r *CalculateContributionsOK, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
 // CalculateLevies implements calculateLevies operation.
 //
 // Amount is base times the rate of levy in force on date, in region when the country sets the levy per

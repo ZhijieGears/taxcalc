@@ -10,6 +10,7 @@ operations:
   calculateVat: {call: request}
   calculateLevies: {call: request}
   prepayCorporateTax: {call: request}
+  calculateContributions: {call: request}
 config:
   type: object
   additionalProperties: false
@@ -33,8 +34,8 @@ data:
     format: 1
     version: "2026.12.06"
     release: https://github.com/ZhijieGears/taxcalc/releases/download/data/taxrules/2026.12.06/taxrules-country-ES.gpk
-    size: 775
-    sha256: 1f4d79a9265d76a85b407060546272e262c92f867b177d04dce237122a0f8c76
+    size: 4483
+    sha256: 0df2cf9486af210e8eeb5ddb9390d78ca9966ca98c7dbad3ce15100c3d7ae6f3
     attribution: ""
     license: public domain
 provided: []

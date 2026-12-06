@@ -303,6 +303,20 @@ func (s *AssessIncomeTaxOK) SetResults(val []AnnualResult) {
 	s.Results = val
 }
 
+type CalculateContributionsOK struct {
+	Results []ContributionResult `json:"results"`
+}
+
+// GetResults returns the value of Results.
+func (s *CalculateContributionsOK) GetResults() []ContributionResult {
+	return s.Results
+}
+
+// SetResults sets the value of Results.
+func (s *CalculateContributionsOK) SetResults(val []ContributionResult) {
+	s.Results = val
+}
+
 type CalculateLeviesOK struct {
 	Results []LevyResult `json:"results"`
 }
@@ -355,6 +369,270 @@ func (s *Citation) SetTitle(val string) {
 // SetURL sets the value of URL.
 func (s *Citation) SetURL(val string) {
 	s.URL = val
+}
+
+// Ref: #/components/schemas/ContributionItem
+type ContributionItem struct {
+	// A day of the month the contributions are for (YYYY-MM-DD); it picks the rules.
+	Date string `json:"date"`
+	// The country's scheme (see calculateContributions).
+	Scheme string `json:"scheme"`
+	// The contribution group of the employee's category.
+	Group OptInt `json:"group"`
+	// Days of the month counted.
+	Days OptInt `json:"days"`
+	// The kind of contract (see calculateContributions).
+	Contract       OptString `json:"contract"`
+	Remuneration   Money     `json:"remuneration"`
+	WorkInjuryRate OptRate   `json:"work_injury_rate"`
+}
+
+// GetDate returns the value of Date.
+func (s *ContributionItem) GetDate() string {
+	return s.Date
+}
+
+// GetScheme returns the value of Scheme.
+func (s *ContributionItem) GetScheme() string {
+	return s.Scheme
+}
+
+// GetGroup returns the value of Group.
+func (s *ContributionItem) GetGroup() OptInt {
+	return s.Group
+}
+
+// GetDays returns the value of Days.
+func (s *ContributionItem) GetDays() OptInt {
+	return s.Days
+}
+
+// GetContract returns the value of Contract.
+func (s *ContributionItem) GetContract() OptString {
+	return s.Contract
+}
+
+// GetRemuneration returns the value of Remuneration.
+func (s *ContributionItem) GetRemuneration() Money {
+	return s.Remuneration
+}
+
+// GetWorkInjuryRate returns the value of WorkInjuryRate.
+func (s *ContributionItem) GetWorkInjuryRate() OptRate {
+	return s.WorkInjuryRate
+}
+
+// SetDate sets the value of Date.
+func (s *ContributionItem) SetDate(val string) {
+	s.Date = val
+}
+
+// SetScheme sets the value of Scheme.
+func (s *ContributionItem) SetScheme(val string) {
+	s.Scheme = val
+}
+
+// SetGroup sets the value of Group.
+func (s *ContributionItem) SetGroup(val OptInt) {
+	s.Group = val
+}
+
+// SetDays sets the value of Days.
+func (s *ContributionItem) SetDays(val OptInt) {
+	s.Days = val
+}
+
+// SetContract sets the value of Contract.
+func (s *ContributionItem) SetContract(val OptString) {
+	s.Contract = val
+}
+
+// SetRemuneration sets the value of Remuneration.
+func (s *ContributionItem) SetRemuneration(val Money) {
+	s.Remuneration = val
+}
+
+// SetWorkInjuryRate sets the value of WorkInjuryRate.
+func (s *ContributionItem) SetWorkInjuryRate(val OptRate) {
+	s.WorkInjuryRate = val
+}
+
+// Ref: #/components/schemas/ContributionLine
+type ContributionLine struct {
+	Concept      string `json:"concept"`
+	Base         Money  `json:"base"`
+	EmployerRate Rate   `json:"employer_rate"`
+	EmployeeRate Rate   `json:"employee_rate"`
+	Employer     Money  `json:"employer"`
+	Employee     Money  `json:"employee"`
+}
+
+// GetConcept returns the value of Concept.
+func (s *ContributionLine) GetConcept() string {
+	return s.Concept
+}
+
+// GetBase returns the value of Base.
+func (s *ContributionLine) GetBase() Money {
+	return s.Base
+}
+
+// GetEmployerRate returns the value of EmployerRate.
+func (s *ContributionLine) GetEmployerRate() Rate {
+	return s.EmployerRate
+}
+
+// GetEmployeeRate returns the value of EmployeeRate.
+func (s *ContributionLine) GetEmployeeRate() Rate {
+	return s.EmployeeRate
+}
+
+// GetEmployer returns the value of Employer.
+func (s *ContributionLine) GetEmployer() Money {
+	return s.Employer
+}
+
+// GetEmployee returns the value of Employee.
+func (s *ContributionLine) GetEmployee() Money {
+	return s.Employee
+}
+
+// SetConcept sets the value of Concept.
+func (s *ContributionLine) SetConcept(val string) {
+	s.Concept = val
+}
+
+// SetBase sets the value of Base.
+func (s *ContributionLine) SetBase(val Money) {
+	s.Base = val
+}
+
+// SetEmployerRate sets the value of EmployerRate.
+func (s *ContributionLine) SetEmployerRate(val Rate) {
+	s.EmployerRate = val
+}
+
+// SetEmployeeRate sets the value of EmployeeRate.
+func (s *ContributionLine) SetEmployeeRate(val Rate) {
+	s.EmployeeRate = val
+}
+
+// SetEmployer sets the value of Employer.
+func (s *ContributionLine) SetEmployer(val Money) {
+	s.Employer = val
+}
+
+// SetEmployee sets the value of Employee.
+func (s *ContributionLine) SetEmployee(val Money) {
+	s.Employee = val
+}
+
+// Ref: #/components/schemas/ContributionRequest
+type ContributionRequest struct {
+	// ISO 3166-1 alpha-2.
+	Country string             `json:"country"`
+	Items   []ContributionItem `json:"items"`
+}
+
+// GetCountry returns the value of Country.
+func (s *ContributionRequest) GetCountry() string {
+	return s.Country
+}
+
+// GetItems returns the value of Items.
+func (s *ContributionRequest) GetItems() []ContributionItem {
+	return s.Items
+}
+
+// SetCountry sets the value of Country.
+func (s *ContributionRequest) SetCountry(val string) {
+	s.Country = val
+}
+
+// SetItems sets the value of Items.
+func (s *ContributionRequest) SetItems(val []ContributionItem) {
+	s.Items = val
+}
+
+// Ref: #/components/schemas/ContributionResult
+type ContributionResult struct {
+	Valid        bool               `json:"valid"`
+	Problems     []ItemProblem      `json:"problems"`
+	Lines        []ContributionLine `json:"lines"`
+	Employer     Money              `json:"employer"`
+	Employee     Money              `json:"employee"`
+	Rules        []RuleUsed         `json:"rules"`
+	RulesVersion string             `json:"rules_version"`
+}
+
+// GetValid returns the value of Valid.
+func (s *ContributionResult) GetValid() bool {
+	return s.Valid
+}
+
+// GetProblems returns the value of Problems.
+func (s *ContributionResult) GetProblems() []ItemProblem {
+	return s.Problems
+}
+
+// GetLines returns the value of Lines.
+func (s *ContributionResult) GetLines() []ContributionLine {
+	return s.Lines
+}
+
+// GetEmployer returns the value of Employer.
+func (s *ContributionResult) GetEmployer() Money {
+	return s.Employer
+}
+
+// GetEmployee returns the value of Employee.
+func (s *ContributionResult) GetEmployee() Money {
+	return s.Employee
+}
+
+// GetRules returns the value of Rules.
+func (s *ContributionResult) GetRules() []RuleUsed {
+	return s.Rules
+}
+
+// GetRulesVersion returns the value of RulesVersion.
+func (s *ContributionResult) GetRulesVersion() string {
+	return s.RulesVersion
+}
+
+// SetValid sets the value of Valid.
+func (s *ContributionResult) SetValid(val bool) {
+	s.Valid = val
+}
+
+// SetProblems sets the value of Problems.
+func (s *ContributionResult) SetProblems(val []ItemProblem) {
+	s.Problems = val
+}
+
+// SetLines sets the value of Lines.
+func (s *ContributionResult) SetLines(val []ContributionLine) {
+	s.Lines = val
+}
+
+// SetEmployer sets the value of Employer.
+func (s *ContributionResult) SetEmployer(val Money) {
+	s.Employer = val
+}
+
+// SetEmployee sets the value of Employee.
+func (s *ContributionResult) SetEmployee(val Money) {
+	s.Employee = val
+}
+
+// SetRules sets the value of Rules.
+func (s *ContributionResult) SetRules(val []RuleUsed) {
+	s.Rules = val
+}
+
+// SetRulesVersion sets the value of RulesVersion.
+func (s *ContributionResult) SetRulesVersion(val string) {
+	s.RulesVersion = val
 }
 
 // Ref: #/components/schemas/CorporatePrepaymentItem
@@ -1118,6 +1396,52 @@ func (o OptMoney) Get() (v Money, ok bool) {
 
 // Or returns value if set, or given parameter if does not.
 func (o OptMoney) Or(d Money) Money {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptRate returns new OptRate with value set to v.
+func NewOptRate(v Rate) OptRate {
+	return OptRate{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptRate is optional Rate.
+type OptRate struct {
+	Value Rate
+	Set   bool
+}
+
+// IsSet returns true if OptRate was set.
+func (o OptRate) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptRate) Reset() {
+	var v Rate
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptRate) SetTo(v Rate) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptRate) Get() (v Rate, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptRate) Or(d Rate) Rate {
 	if v, ok := o.Get(); ok {
 		return v
 	}

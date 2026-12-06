@@ -34,6 +34,21 @@ type Value struct {
 	ExpenseShare Dec       `json:"expense_share"`
 	AuthorShare  Dec       `json:"author_share"`
 	Levies       []string  `json:"levies"`
+	Min          Dec       `json:"min"`
+	Max          Dec       `json:"max"`
+	MinDaily     Dec       `json:"min_daily"`
+	MaxDaily     Dec       `json:"max_daily"`
+	Employer     Dec       `json:"employer"`
+	Employee     Dec       `json:"employee"`
+	Tranches     []Tranche `json:"tranches"`
+}
+
+// Tranche is a band of the cotización adicional de solidaridad (Orden PJC/297/2026 artículo 4): its rates apply to
+// the part of the remuneration above Over, up to the next band.
+type Tranche struct {
+	Over     Dec `json:"over"`
+	Employer Dec `json:"employer"`
+	Employee Dec `json:"employee"`
 }
 
 // Bracket is a band of a progressive scale (国家税务总局公告2018年第61号 预扣率表一): the rate applies to the part above Over; Quick is the quick deduction

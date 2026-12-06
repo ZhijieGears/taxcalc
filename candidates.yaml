@@ -92,7 +92,27 @@ functions:
         - {name: yan-tu/pitax_calculator, project: https://github.com/yan-tu/pitax_calculator, lang: java, license: none, fit: {extras: 成都的社保, coverage: 中国成都, released: none, commits: 0, license_use: none, deploy: Java 程序, vulns: none}, why: 没有许可证；2019 年以后没有提交}
         - {name: openfisca-core, project: https://github.com/openfisca/openfisca-core, version: 46.1.1, lang: python, license: AGPL-3.0-or-later, fit: {extras: 规则引擎与按日期的参数, coverage: 没有中国的国家包（有法国、突尼斯、塞内加尔等）, released: "2026-11-30", commits: 100, license_use: none, deploy: Python 包, vulns: none}, why: 只是规则引擎，没有中国的规则；AGPL 不能放进项目}
         - {name: policyengine-core, project: https://github.com/PolicyEngine/policyengine-core, version: 3.43.0, lang: python, license: AGPL-3.0, fit: {extras: OpenFisca 的分支, coverage: 美国、英国、加拿大等，没有中国, released: "2026-12-04", commits: 100, license_use: none, deploy: Python 包, vulns: none}, why: 没有中国的规则；AGPL}
-  "社会保险与住房公积金类缴费：按国家与地区的基数与比例": []
+  "社会保险与住房公积金类缴费：按国家与地区的基数与比例":
+    - part: 西班牙社会保险缴费
+      status: 进行中
+      country: ES
+      data: [taxrules]
+      note: Régimen General 一个月的缴费，雇主与雇员各自的部分：基数为计入的报酬（调用方算出）夹在缴费组的最低与最高基数之间（第 8–11 组按日基数乘天数），各项（contingencias comunes、mecanismo de equidad intergeneracional、accidentes de trabajo 按调用方给的费率、desempleo 按合同、FOGASA、formación profesional）为基数 × 费率、各自舍入到分；超过最高基数的部分按三档缴 cotización adicional de solidaridad。依据每年的 Orden de cotización（2025：Orden PJC/178/2025；2026：Orden PJC/297/2026）。比的是基数与费率是否按日期取对、各项与舍入是否对、是否带出处
+      refs: [{title: Orden PJC/297/2026, url: https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296}, {title: Orden PJC/178/2025, url: https://www.boe.es/buscar/doc.php?id=BOE-A-2025-3780}]
+      search:
+        standard: [Sistema RED]
+        complete: none
+        used: none
+        best: {go: [robertobouses/blue-salary], rust: none, c_cpp: none, python: [jongonzlz/Calculadora-de-Salarios-y-Progresividad-en-Fr-o], java: none, javascript: none}
+        new: [jongonzlz/Calculadora-de-Salarios-y-Progresividad-en-Fr-o]
+        sources: [pkg.go.dev, crates.io, PyPI, Maven Central, npm, GitHub, seg-social.es, boe.es, kb知识库]
+      data_sources: [{for: ES, title: Orden de cotización de cada año（BOE，存档在 data/taxrules/sources）, url: https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296}]
+      no_reference: 没有能当参照的实现：官方的计算在 Sistema RED（企业的申报系统，不能调用）；找到的两个项目一个是生成 Excel 的年薪分析脚本、一个没有许可证。用例的期望值由独立的 Decimal 实现核对
+      candidates:
+        - {own: true, lang: go, cases: 15/15}
+        - {name: Sistema RED, project: https://www.seg-social.es/, lang: none, license: proprietary, fit: {extras: 缴费申报与清算, coverage: 西班牙, released: none, commits: 0, license_use: none, deploy: Tesorería General de la Seguridad Social 给企业的申报系统，没有可调用的计算, vulns: none}, why: 官方的计算只在申报系统里，不能调用}
+        - {name: jongonzlz/Calculadora-de-Salarios-y-Progresividad-en-Fr-o, project: https://github.com/jongonzlz/Calculadora-de-Salarios-y-Progresividad-en-Fr-o, lang: python, license: MIT, fit: {extras: 2012–2026 年的个人所得税与通胀分析, coverage: 西班牙, released: none, commits: 4, license_use: project, deploy: 生成 Excel 的脚本（pandas），不是可调用的库, vulns: none}, why: 明显落后：按年薪算、没有缴费组的最低基数与按日基数，也没有按合同的 desempleo 与 accidentes de trabajo 费率；用 pandas 的浮点；是生成报表的脚本，不能按项调用}
+        - {name: robertobouses/blue-salary, project: https://github.com/robertobouses/blue-salary, lang: go, license: none, fit: {extras: 员工与工资单管理, coverage: 西班牙, released: none, commits: 0, license_use: none, deploy: Go 的后端服务, vulns: none}, why: 没有许可证，不能放进项目也不能当蓝本；2025 年 8 月以后没有提交}
   "各种法定规费（按国家与地区）":
     - part: 中国城市维护建设税与教育费附加
       status: 进行中

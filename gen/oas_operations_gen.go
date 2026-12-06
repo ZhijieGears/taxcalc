@@ -6,10 +6,11 @@ package gen
 type OperationName = string
 
 const (
-	AssessIncomeTaxOperation    OperationName = "AssessIncomeTax"
-	CalculateLeviesOperation    OperationName = "CalculateLevies"
-	CalculateVatOperation       OperationName = "CalculateVat"
-	GrossFromNetOperation       OperationName = "GrossFromNet"
-	PrepayCorporateTaxOperation OperationName = "PrepayCorporateTax"
-	WithholdIncomeTaxOperation  OperationName = "WithholdIncomeTax"
+	AssessIncomeTaxOperation        OperationName = "AssessIncomeTax"
+	CalculateContributionsOperation OperationName = "CalculateContributions"
+	CalculateLeviesOperation        OperationName = "CalculateLevies"
+	CalculateVatOperation           OperationName = "CalculateVat"
+	GrossFromNetOperation           OperationName = "GrossFromNet"
+	PrepayCorporateTaxOperation     OperationName = "PrepayCorporateTax"
+	WithholdIncomeTaxOperation      OperationName = "WithholdIncomeTax"
 )
