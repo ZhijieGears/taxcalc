@@ -2,7 +2,6 @@ package ops
 
 import (
 	"fmt"
-	"strings"
 
 	"github.com/ZhijieGears/taxcalc/gen"
 )
@@ -28,8 +27,7 @@ func vat(rules *Rules, mode gen.VatRounding, it gen.VatItem) gen.VatResult {
 	for i, l := range it.Lines {
 		amounts[i] = f.required(fmt.Sprintf("lines[%d].amount", i), l.Amount)
 		names[i] = "vat." + l.Category
-		if l.Category == "" || strings.ContainsFunc(l.Category, func(r rune) bool { return (r < 'a' || r > 'z') && r != '_' }) ||
-			!rules.Known(names[i]) {
+		if !rules.Known(names[i]) {
 			f.add(ProblemCategory, fmt.Sprintf("lines[%d].category", i))
 		}
 	}

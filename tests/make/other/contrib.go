@@ -294,6 +294,18 @@ var contributionSpecs = []spec{
 		note: "一个月最多 31 天：days 不是 1–31 的天数：days",
 	},
 	{
+		params: es, item: `{"date":"2026-01-31","scheme":"general","group":8,"days":0,"remuneration":"2000.00","contract":"indefinite","work_injury_rate":"1.5"}`,
+		note: "grupo 8 是第一个按日 base 的组：days 0 不是 1–31 的天数：days",
+	},
+	{
+		params: es, item: `{"date":"2026-01-31","scheme":"general","group":7,"remuneration":"2000.00","contract":"indefinite","work_injury_rate":"0"}`,
+		note: "work_injury_rate 0 是允许的最小值：AT y EP 为 0",
+	},
+	{
+		params: es, item: `{"date":"2026-01-31","scheme":"general","group":7,"remuneration":"2000.00","contract":"indefinite","work_injury_rate":"100"}`,
+		note: "work_injury_rate 100 是允许的最大值：AT y EP 等于 base",
+	},
+	{
 		params: es, item: `{"date":"2026-13-31","scheme":"general","group":1,"remuneration":"2000.00","contract":"indefinite","work_injury_rate":"1.5"}`,
 		note: "写错的日期",
 	},

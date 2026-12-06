@@ -411,6 +411,49 @@
    "valid": false
   },
   {
+   "amount": "",
+   "item": {
+    "base": "1.00",
+    "date": "2025-06-30",
+    "levy": "local_education@CN-JS"
+   },
+   "note": "地区不能写进类别：local_education@CN-JS 不是类别",
+   "params": {
+    "country": "CN"
+   },
+   "problems": [
+    {
+     "code": "category",
+     "field": "levy"
+    }
+   ],
+   "rate": "",
+   "source": "reference",
+   "valid": false
+  },
+  {
+   "amount": "",
+   "item": {
+    "base": "1.00",
+    "date": "2025-06-30",
+    "levy": "tonnage",
+    "region": "CN-JS"
+   },
+   "note": "没有的类别给了地区：报类别不对，不报地区",
+   "params": {
+    "country": "CN"
+   },
+   "problems": [
+    {
+     "code": "category",
+     "field": "levy"
+    }
+   ],
+   "rate": "",
+   "source": "reference",
+   "valid": false
+  },
+  {
    "amount": "300.00",
    "item": {
     "base": "1000000.00",

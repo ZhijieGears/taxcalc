@@ -248,6 +248,14 @@ var levySpecs = []spec{
 		note: "类别只能是小写字母与下划线",
 	},
 	{
+		params: cn, item: `{"date":"2025-06-30","levy":"local_education@CN-JS","base":"1.00"}`,
+		note: "地区不能写进类别：local_education@CN-JS 不是类别",
+	},
+	{
+		params: cn, item: `{"date":"2025-06-30","levy":"tonnage","region":"CN-JS","base":"1.00"}`,
+		note: "没有的类别给了地区：报类别不对，不报地区",
+	},
+	{
 		params: cn, item: `{"date":"2022-07-01","levy":"stamp_sale","base":"1000000.00"}`,
 		note: "中华人民共和国印花税法 印花税税目税率表：买卖合同 价款的万分之三",
 	},

@@ -87,6 +87,8 @@ func bonusSegments(brackets []Bracket) []segment {
 	for _, b := range brackets[min(1, len(brackets)):] {
 		top := b.Over * 12
 		out = append(out, segment{lo, top})
+		// gremlins v0.7.0 ARITHMETIC_BASE (top - cent) equals this: smallestGross searches this segment only when
+		// net(top) < target, and net does not decrease up to top.
 		lo = top + cent
 	}
 	return append(out, segment{lo, 0})

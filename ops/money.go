@@ -70,6 +70,7 @@ func (a Dec) Pct(p Dec) (Dec, error) {
 func (a Dec) Div(n int64) Dec {
 	q, r := int64(a)/n, int64(a)%n
 	if 2*abs64(r) >= n {
+		// gremlins v0.7.0 CONDITIONALS_BOUNDARY (a <= 0) equals this: a is not 0 here, its remainder would be 0.
 		if a < 0 {
 			q--
 		} else {
@@ -84,6 +85,8 @@ func (a Dec) toCents(b Dec, d uint64) (Dec, error) {
 	if err != nil {
 		return 0, err
 	}
+	// gremlins v0.7.0 CONDITIONALS_BOUNDARY, INVERT_LOGICAL and ARITHMETIC_BASE equal this: the callers pass amounts of
+	// at most 12 integer digits, not negative, times at most 100%, far inside both limits.
 	if c > math.MaxInt64/(unit/100) || c < math.MinInt64/(unit/100) {
 		return 0, errRange
 	}
@@ -91,8 +94,11 @@ func (a Dec) toCents(b Dec, d uint64) (Dec, error) {
 }
 
 func (a Dec) mulDiv(b Dec, d uint64) (Dec, error) {
+	// gremlins v0.7.0 CONDITIONALS_BOUNDARY (a <= 0, b <= 0) equals this: a zero operand gives 0 either sign.
 	neg := (a < 0) != (b < 0)
 	hi, lo := bits.Mul64(magnitude(a), magnitude(b))
+	// gremlins v0.7.0 CONDITIONALS_BOUNDARY (hi > d, q >= math.MaxInt64) equals these: the boundaries need products
+	// near 2^64·d, far beyond 12 integer digits × 100%.
 	if hi >= d {
 		return 0, errRange
 	}
@@ -109,6 +115,7 @@ func (a Dec) mulDiv(b Dec, d uint64) (Dec, error) {
 	return Dec(q), nil
 }
 
+// gremlins v0.7.0 CONDITIONALS_BOUNDARY (<= 0) equals magnitude and abs64: 0 gives 0 on either branch.
 func magnitude(d Dec) uint64 {
 	if d < 0 {
 		return uint64(-(d + 1)) + 1 //nolint:gosec // -(d+1) is not negative for d < 0, even for math.MinInt64
@@ -125,6 +132,7 @@ func abs64(n int64) int64 {
 
 func (a Dec) Add(b Dec) (Dec, error) {
 	s := a + b
+	// gremlins v0.7.0 INVERT_LOGICAL (a > 0 || b > 0) equals this: the callers add amounts that are not negative.
 	if (a > 0 && b > 0 && s < 0) || (a < 0 && b < 0 && s >= 0) {
 		return 0, errRange
 	}

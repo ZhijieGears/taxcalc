@@ -16,7 +16,7 @@ func corporatePrepayment(rules *Rules, it gen.CorporatePrepaymentItem) gen.Corpo
 	profit := f.signed("profit", it.Profit)
 	prepaid := f.money("prepaid", it.Prepaid, false)
 	name := "cit." + it.Regime
-	if !identifier(it.Regime) || !rules.Known(name) {
+	if !rules.Known(name) {
 		f.add(ProblemCategory, "regime")
 	}
 	if !f.ok() {

@@ -1775,6 +1775,170 @@
    "employer": "",
    "item": {
     "contract": "indefinite",
+    "date": "2026-01-31",
+    "days": 0,
+    "group": 8,
+    "remuneration": "2000.00",
+    "scheme": "general",
+    "work_injury_rate": "1.5"
+   },
+   "lines": [],
+   "note": "grupo 8 是第一个按日 base 的组：days 0 不是 1–31 的天数：days",
+   "params": {
+    "country": "ES"
+   },
+   "problems": [
+    {
+     "code": "days",
+     "field": "days"
+    }
+   ],
+   "source": "reference",
+   "valid": false
+  },
+  {
+   "employee": "130.00",
+   "employer": "613.00",
+   "item": {
+    "contract": "indefinite",
+    "date": "2026-01-31",
+    "group": 7,
+    "remuneration": "2000.00",
+    "scheme": "general",
+    "work_injury_rate": "0"
+   },
+   "lines": [
+    {
+     "base": "2000.00",
+     "concept": "common",
+     "employee": "94.00",
+     "employee_rate": "4.7",
+     "employer": "472.00",
+     "employer_rate": "23.6"
+    },
+    {
+     "base": "2000.00",
+     "concept": "intergenerational_equity",
+     "employee": "3.00",
+     "employee_rate": "0.15",
+     "employer": "15.00",
+     "employer_rate": "0.75"
+    },
+    {
+     "base": "2000.00",
+     "concept": "work_injury",
+     "employee": "0.00",
+     "employee_rate": "0",
+     "employer": "0.00",
+     "employer_rate": "0"
+    },
+    {
+     "base": "2000.00",
+     "concept": "unemployment",
+     "employee": "31.00",
+     "employee_rate": "1.55",
+     "employer": "110.00",
+     "employer_rate": "5.5"
+    },
+    {
+     "base": "2000.00",
+     "concept": "wage_guarantee",
+     "employee": "0.00",
+     "employee_rate": "0",
+     "employer": "4.00",
+     "employer_rate": "0.2"
+    },
+    {
+     "base": "2000.00",
+     "concept": "training",
+     "employee": "2.00",
+     "employee_rate": "0.1",
+     "employer": "12.00",
+     "employer_rate": "0.6"
+    }
+   ],
+   "note": "work_injury_rate 0 是允许的最小值：AT y EP 为 0",
+   "params": {
+    "country": "ES"
+   },
+   "problems": [],
+   "source": "reference",
+   "valid": true
+  },
+  {
+   "employee": "130.00",
+   "employer": "2613.00",
+   "item": {
+    "contract": "indefinite",
+    "date": "2026-01-31",
+    "group": 7,
+    "remuneration": "2000.00",
+    "scheme": "general",
+    "work_injury_rate": "100"
+   },
+   "lines": [
+    {
+     "base": "2000.00",
+     "concept": "common",
+     "employee": "94.00",
+     "employee_rate": "4.7",
+     "employer": "472.00",
+     "employer_rate": "23.6"
+    },
+    {
+     "base": "2000.00",
+     "concept": "intergenerational_equity",
+     "employee": "3.00",
+     "employee_rate": "0.15",
+     "employer": "15.00",
+     "employer_rate": "0.75"
+    },
+    {
+     "base": "2000.00",
+     "concept": "work_injury",
+     "employee": "0.00",
+     "employee_rate": "0",
+     "employer": "2000.00",
+     "employer_rate": "100"
+    },
+    {
+     "base": "2000.00",
+     "concept": "unemployment",
+     "employee": "31.00",
+     "employee_rate": "1.55",
+     "employer": "110.00",
+     "employer_rate": "5.5"
+    },
+    {
+     "base": "2000.00",
+     "concept": "wage_guarantee",
+     "employee": "0.00",
+     "employee_rate": "0",
+     "employer": "4.00",
+     "employer_rate": "0.2"
+    },
+    {
+     "base": "2000.00",
+     "concept": "training",
+     "employee": "2.00",
+     "employee_rate": "0.1",
+     "employer": "12.00",
+     "employer_rate": "0.6"
+    }
+   ],
+   "note": "work_injury_rate 100 是允许的最大值：AT y EP 等于 base",
+   "params": {
+    "country": "ES"
+   },
+   "problems": [],
+   "source": "reference",
+   "valid": true
+  },
+  {
+   "employee": "",
+   "employer": "",
+   "item": {
+    "contract": "indefinite",
     "date": "2026-13-31",
     "group": 1,
     "remuneration": "2000.00",

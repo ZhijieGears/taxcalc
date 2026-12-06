@@ -14,10 +14,6 @@ func levyInvalid(f *fields) gen.LevyResult {
 	return gen.LevyResult{Problems: f.sorted(), Rules: []gen.RuleUsed{}}
 }
 
-func identifier(s string) bool {
-	return s != "" && !strings.ContainsFunc(s, func(r rune) bool { return (r < 'a' || r > 'z') && r != '_' })
-}
-
 func levy(rules *Rules, it gen.LevyItem) gen.LevyResult {
 	f := &fields{}
 	d, _ := f.date("date", it.Date)
@@ -25,19 +21,19 @@ func levy(rules *Rules, it gen.LevyItem) gen.LevyResult {
 	name := "levy." + it.Levy
 	region := ""
 	switch {
-	case !identifier(it.Levy):
+	case strings.Contains(it.Levy, "@"):
 		f.add(ProblemCategory, "levy")
 	case it.Region.Set && rules.KnownIn(name, it.Region.Value):
 		region = it.Region.Value
 	case !rules.Known(name) && !it.Region.Set && rules.Regional(name):
 		f.add(ProblemMissing, "region")
-	case !rules.Known(name) && it.Region.Set && rules.Regional(name):
+	case !rules.Known(name) && rules.Regional(name):
 		f.add(ProblemCategory, "region")
 	case !rules.Known(name):
 		f.add(ProblemCategory, "levy")
 	}
 	for i, r := range it.Reliefs {
-		if !identifier(r) || !rules.Known("relief."+r) || slices.Index(it.Reliefs, r) < i {
+		if !rules.Known("relief."+r) || slices.Index(it.Reliefs, r) < i {
 			f.add(ProblemRelief, fmt.Sprintf("reliefs[%d]", i))
 		}
 	}

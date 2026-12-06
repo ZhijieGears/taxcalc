@@ -154,9 +154,6 @@ func contributionLines(lines []contribution) (gen.ContributionResult, error) {
 // then scaled from the monthly maximum's like the tranches of Ley General de la Seguridad Social artículo 19 bis (up
 // to 10% and 50% above the maximum base), each rounded to the cent.
 func solidarityTranches(tranches []Tranche, top Dec) ([]Tranche, error) {
-	if len(tranches) == 0 || tranches[0].Over == top {
-		return tranches, nil
-	}
 	out := make([]Tranche, len(tranches))
 	for i, t := range tranches {
 		over, err := t.Over.toCents(top, magnitude(tranches[0].Over))
