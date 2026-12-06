@@ -1,7 +1,6 @@
-// Package casefile is the shape of a case file in tests/cases.
 package casefile
 
-// File is one case file: Name is its file name in tests/cases, Echo the result fields that are not compared.
+// File is one case file of launchpad docs/platform/gears.md section 2.4: Echo lists the fields not compared.
 type File struct {
 	Name      string           `json:"-"`
 	Operation string           `json:"operation"`

@@ -26,7 +26,6 @@ func ParseMoney(s string) (Dec, bool) {
 	return parseDec(s, 2)
 }
 
-// ParseRate reads a percentage with up to four decimals, the precision Dec keeps exact (see Dec).
 func ParseRate(s string) (Dec, bool) {
 	return parseDec(s, 4)
 }

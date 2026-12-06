@@ -1,4 +1,5 @@
-// Command make writes the case files of tests/cases into the directory it is given, under cases/<name>.
+// Command make writes the case files of tests/cases into the directory it is given, under cases/<name>
+// (launchpad docs/platform/gears.md section 2.4).
 package main
 
 import (
@@ -19,7 +20,8 @@ func main() {
 		os.Exit(2)
 	}
 	files := append(iit.Files(), other.Files()...)
-	if err := os.MkdirAll(filepath.Join(os.Args[1], "cases"), 0o755); err != nil {
+	//nolint:gosec // G703: the directory is the one the developer or TestGeneratedCasesAreCurrent gives
+	if err := os.MkdirAll(filepath.Join(os.Args[1], "cases"), 0o750); err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}
@@ -39,5 +41,5 @@ func write(path string, f casefile.File) error {
 	if err := e.Encode(f); err != nil {
 		return err
 	}
-	return os.WriteFile(path, b.Bytes(), 0o644)
+	return os.WriteFile(path, b.Bytes(), 0o600) //nolint:gosec // G703: a file under the directory main was given
 }

@@ -43,7 +43,7 @@ func findRate(rules []rateRule, date string) (string, bool) {
 var vatLimit = rat("999999999999.99")
 
 func calcVat(params, item map[string]any) map[string]any {
-	country := params["country"].(string)
+	country, _ := params["country"].(string)
 	rounding := "document"
 	if r, ok := params["rounding"].(string); ok {
 		rounding = r
@@ -54,14 +54,14 @@ func calcVat(params, item map[string]any) map[string]any {
 	if !validDate(date) {
 		ps = append(ps, problem{"date", "date"})
 	}
-	includes := item["includes_tax"].(bool)
-	rawLines := item["lines"].([]any)
+	includes, _ := item["includes_tax"].(bool)
+	rawLines, _ := item["lines"].([]any)
 	type line struct{ cat, amount string }
 	var lines []line
 	sum := new(big.Rat)
 	sumOK := true
 	for i, rl := range rawLines {
-		m := rl.(map[string]any)
+		m, _ := rl.(map[string]any)
 		cat, _ := str(m, "category")
 		amt, _ := str(m, "amount")
 		if !nameRe.MatchString(cat) || cats[cat] == nil {
@@ -79,8 +79,10 @@ func calcVat(params, item map[string]any) map[string]any {
 		ps = append(ps, problem{"lines", "amount"})
 	}
 	invalid := func() map[string]any {
-		return map[string]any{"valid": false, "problems": problemList(ps), "rounding": rounding, "lines": []any{},
-			"by_rate": []any{}, "net": "", "tax": "", "gross": ""}
+		return map[string]any{
+			"valid": false, "problems": problemList(ps), "rounding": rounding, "lines": []any{},
+			"by_rate": []any{}, "net": "", "tax": "", "gross": "",
+		}
 	}
 	if len(ps) > 0 {
 		return invalid()
@@ -151,6 +153,8 @@ func calcVat(params, item map[string]any) map[string]any {
 		gross.Add(gross, t.gross)
 		outRates = append(outRates, map[string]any{"rate": rateText(rat(r)), "net": money(t.net), "tax": money(t.tax), "gross": money(t.gross)})
 	}
-	return map[string]any{"valid": true, "problems": []any{}, "rounding": rounding, "lines": outLines, "by_rate": outRates,
-		"net": money(net), "tax": money(tax), "gross": money(gross)}
+	return map[string]any{
+		"valid": true, "problems": []any{}, "rounding": rounding, "lines": outLines, "by_rate": outRates,
+		"net": money(net), "tax": money(tax), "gross": money(gross),
+	}
 }

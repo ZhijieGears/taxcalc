@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"math/big"
 	"regexp"
+	"slices"
 	"sort"
 	"strings"
 	"time"
@@ -40,7 +41,7 @@ func maxZero(a *big.Rat) *big.Rat {
 	return a
 }
 
-// round2 rounds to the cent, half away from zero (openapi.yaml, info.description).
+// round2 rounds to the cent, half away from zero (contract/openapi.yaml v0.1.0, info.description).
 func round2(a *big.Rat) *big.Rat {
 	x := mul(a, dec("100"))
 	neg := x.Sign() < 0
@@ -345,17 +346,21 @@ func withhold(item map[string]any) map[string]any {
 		probs = rangeProblems(w)
 	}
 	if len(probs) > 0 {
-		return map[string]any{"valid": false, "problems": problemList(probs), "tax": "", "taxable_income": "",
-			"rate": "", "quick_deduction": "", "cumulative_tax": ""}
+		return map[string]any{
+			"valid": false, "problems": problemList(probs), "tax": "", "taxable_income": "",
+			"rate": "", "quick_deduction": "", "cumulative_tax": "",
+		}
 	}
 	t := computeWithholding(w)
 	cumulative := ""
 	if t.cumulative != nil {
 		cumulative = money(t.cumulative)
 	}
-	return map[string]any{"valid": true, "problems": []map[string]any{}, "tax": money(t.tax),
+	return map[string]any{
+		"valid": true, "problems": []map[string]any{}, "tax": money(t.tax),
 		"taxable_income": exact(t.taxable), "rate": rate(t.rate), "quick_deduction": money(t.quick),
-		"cumulative_tax": cumulative}
+		"cumulative_tax": cumulative,
+	}
 }
 
 func assess(item map[string]any) map[string]any {
@@ -369,15 +374,17 @@ func assess(item map[string]any) map[string]any {
 	exempt, special, additional, other := f("exempt_income"), f("special_deductions"), f("special_additional_deductions"), f("other_deductions")
 	donations, reliefs, prepaid := f("donations"), f("reliefs"), f("prepaid")
 	probs := c.sorted()
-	// 中华人民共和国个人所得税法（2018年修正） applies to tax years from 2019: the rules of the year's last day.
+	// 《中华人民共和国个人所得税法》（2018年修正） applies to tax years from 2019: the rules of the year's last day.
 	if len(probs) == 0 && isInt && fmt.Sprintf("%04d-12-31", year) < newLawFrom {
 		probs = []problem{{"year", "range"}}
 	}
 	if len(probs) > 0 {
-		return map[string]any{"valid": false, "problems": problemList(probs), "income_amount": "",
-			"taxable_income": "", "rate": "", "quick_deduction": "", "tax": "", "balance": ""}
+		return map[string]any{
+			"valid": false, "problems": problemList(probs), "income_amount": "",
+			"taxable_income": "", "rate": "", "quick_deduction": "", "tax": "", "balance": "",
+		}
 	}
-	// 中华人民共和国个人所得税法 第六条: 劳务报酬所得、稿酬所得、特许权使用费所得以收入减除百分之二十的费用后的余额为收入额。
+	// 《中华人民共和国个人所得税法》 第六条: 劳务报酬所得、稿酬所得、特许权使用费所得以收入减除百分之二十的费用后的余额为收入额。
 	// 稿酬所得的收入额减按百分之七十计算.
 	incomeAmount := add(add(wages, mul(add(labour, royalty), dec("0.8"))), mul(author, dec("0.56")))
 	// 国家税务总局令第57号 第三条: (综合所得收入额－60000元－专项扣除－专项附加扣除－依法确定的其他扣除－符合条件的公益慈善事业捐赠).
@@ -387,9 +394,11 @@ func assess(item map[string]any) map[string]any {
 	}
 	b := comprehensive.find(maxZero(taxable))
 	tax := maxZero(sub(round2(sub(pct(maxZero(taxable), b.rate), b.quick)), reliefs))
-	return map[string]any{"valid": true, "problems": []map[string]any{}, "income_amount": exact(incomeAmount),
+	return map[string]any{
+		"valid": true, "problems": []map[string]any{}, "income_amount": exact(incomeAmount),
 		"taxable_income": exact(taxable), "rate": rate(b.rate), "quick_deduction": money(b.quick),
-		"tax": money(tax), "balance": money(sub(tax, prepaid))}
+		"tax": money(tax), "balance": money(sub(tax, prepaid)),
+	}
 }
 
 var maxGross = dec("999999999999.99")
@@ -475,8 +484,10 @@ func grossFromNet(item map[string]any) map[string]any {
 		}
 	}
 	n, tax := netOf(best)
-	return map[string]any{"valid": true, "problems": []map[string]any{}, "gross": money(best), "tax": money(tax),
-		"net": money(n)}
+	return map[string]any{
+		"valid": true, "problems": []map[string]any{}, "gross": money(best), "tax": money(tax),
+		"net": money(n),
+	}
 }
 
 func cents(a *big.Rat) int64 {
@@ -491,8 +502,12 @@ func fromCents(n int64) *big.Rat { return new(big.Rat).SetFrac(big.NewInt(n), bi
 
 func item(kv ...any) map[string]any {
 	m := map[string]any{}
-	for i := 0; i < len(kv); i += 2 {
-		m[kv[i].(string)] = kv[i+1]
+	for pair := range slices.Chunk(kv, 2) {
+		k, ok := pair[0].(string)
+		if !ok || len(pair) != 2 {
+			panic(fmt.Sprintf("iit: item %v", kv))
+		}
+		m[k] = pair[1]
 	}
 	return m
 }
