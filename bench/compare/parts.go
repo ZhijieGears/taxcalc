@@ -150,7 +150,8 @@ var Parts = []Part{
 	{
 		Name: "西班牙增值税计算", File: "calculate-vat.json", Input: []string{"item"},
 		Select:     func(c map[string]any) bool { return country(c) == "ES" },
-		Candidates: []Candidate{{Name: Own, Footprint: "own", Run: OwnVat}},
+		Candidates: []Candidate{{Name: Own, Footprint: "own", Run: OwnVat}, {Name: "invopop/gobl", Footprint: "gobl", Run: GoblVat, Same: true}},
+		Check:      VatAnswer,
 	},
 }
 
