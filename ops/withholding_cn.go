@@ -161,6 +161,7 @@ func bandOf(brackets []Bracket, amount Dec, divisor int64) (rate, quick, tax Dec
 func remunerationCN(u *Using, kind string, income Dec) (gen.WithholdingResult, error) {
 	e := u.Get("iit.remuneration.withholding_expense")
 	amount := income - e.Fixed
+	// gremlins v0.7.0 CONDITIONALS_BOUNDARY (>=) equals this: at 4000 both deductions of 第八条 leave 3200.
 	if income > e.Threshold {
 		expense, err := income.Pct(e.Share)
 		if err != nil {

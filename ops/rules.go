@@ -167,6 +167,8 @@ func containsRule(list []gen.RuleUsed, r gen.RuleUsed) bool {
 }
 
 func Scale(brackets []Bracket, amount Dec) (rate, quick, tax Dec, err error) {
+	// gremlins v0.7.0 CONDITIONALS_BOUNDARY (amount < 0) equals this: an amount of 0 falls in the first bracket, at a
+	// tax of 0 with its quick deduction of 0.
 	if amount <= 0 || len(brackets) == 0 {
 		return brackets0(brackets), 0, 0, nil
 	}
