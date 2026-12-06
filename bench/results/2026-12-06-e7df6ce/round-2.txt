@@ -1,0 +1,41 @@
+# power profile: performance (was performance)
+# go version go1.27.4 linux/amd64; 12th Gen Intel(R) Core(TM) i5-12450H; 7.0.0-42-generic
+# commit e7df6ce; 2026-12-06T00:19:19Z
+# parts: 中国个人所得税预扣预缴, 中国综合所得年度汇算, 中国由税后反算税前, 中国增值税计算, 西班牙增值税计算, 中国城市维护建设税与教育费附加; load: false; round 2 of 2
+goos: linux
+goarch: amd64
+pkg: github.com/ZhijieGears/taxcalc/bench/compare
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkParts/中国个人所得税预扣预缴/c0-12                            	   27972	       771.6 B/value	        17.61 allocs/value	      1564 cpu-ns/value	      1331 ns/value
+BenchmarkParts/中国个人所得税预扣预缴/c0-12                            	   27164	       771.6 B/value	        17.61 allocs/value	      1587 cpu-ns/value	      1348 ns/value
+BenchmarkParts/中国个人所得税预扣预缴/c0-12                            	   27441	       771.6 B/value	        17.61 allocs/value	      1564 cpu-ns/value	      1328 ns/value
+BenchmarkParts/中国个人所得税预扣预缴/c0-12                            	   27476	       771.6 B/value	        17.61 allocs/value	      1555 cpu-ns/value	      1317 ns/value
+BenchmarkParts/中国个人所得税预扣预缴/c0-12                            	   27496	       771.6 B/value	        17.61 allocs/value	      1610 cpu-ns/value	      1369 ns/value
+BenchmarkParts/中国综合所得年度汇算/c0-12                             	   91680	      1292 B/value	        21.89 allocs/value	      1764 cpu-ns/value	      1388 ns/value
+BenchmarkParts/中国综合所得年度汇算/c0-12                             	   93978	      1292 B/value	        21.89 allocs/value	      1760 cpu-ns/value	      1394 ns/value
+BenchmarkParts/中国综合所得年度汇算/c0-12                             	   90472	      1292 B/value	        21.89 allocs/value	      1750 cpu-ns/value	      1373 ns/value
+BenchmarkParts/中国综合所得年度汇算/c0-12                             	   94418	      1292 B/value	        21.89 allocs/value	      1762 cpu-ns/value	      1394 ns/value
+BenchmarkParts/中国综合所得年度汇算/c0-12                             	  103292	      1292 B/value	        21.89 allocs/value	      1764 cpu-ns/value	      1384 ns/value
+BenchmarkParts/中国由税后反算税前/c0-12                              	    4062	     17678 B/value	       485.0 allocs/value	     36499 cpu-ns/value	     31539 ns/value
+BenchmarkParts/中国由税后反算税前/c0-12                              	    4684	     17678 B/value	       485.0 allocs/value	     35974 cpu-ns/value	     30969 ns/value
+BenchmarkParts/中国由税后反算税前/c0-12                              	    4272	     17678 B/value	       485.0 allocs/value	     36551 cpu-ns/value	     31472 ns/value
+BenchmarkParts/中国由税后反算税前/c0-12                              	    4989	     17678 B/value	       485.0 allocs/value	     36268 cpu-ns/value	     31258 ns/value
+BenchmarkParts/中国由税后反算税前/c0-12                              	    4636	     17678 B/value	       485.0 allocs/value	     36111 cpu-ns/value	     30982 ns/value
+BenchmarkParts/中国增值税计算/c0-12                                	   23157	      1059 B/value	        36.48 allocs/value	      2389 cpu-ns/value	      2018 ns/value
+BenchmarkParts/中国增值税计算/c0-12                                	   25032	      1059 B/value	        36.48 allocs/value	      2294 cpu-ns/value	      1935 ns/value
+BenchmarkParts/中国增值税计算/c0-12                                	   23432	      1059 B/value	        36.48 allocs/value	      2445 cpu-ns/value	      2070 ns/value
+BenchmarkParts/中国增值税计算/c0-12                                	   23564	      1059 B/value	        36.48 allocs/value	      2418 cpu-ns/value	      2047 ns/value
+BenchmarkParts/中国增值税计算/c0-12                                	   24589	      1059 B/value	        36.48 allocs/value	      2344 cpu-ns/value	      1977 ns/value
+BenchmarkParts/西班牙增值税计算/c0-12                               	  108717	       974.0 B/value	        32.50 allocs/value	      2015 cpu-ns/value	      1713 ns/value
+BenchmarkParts/西班牙增值税计算/c0-12                               	  123848	       974.1 B/value	        32.50 allocs/value	      2004 cpu-ns/value	      1710 ns/value
+BenchmarkParts/西班牙增值税计算/c0-12                               	  118126	       974.1 B/value	        32.50 allocs/value	      2000 cpu-ns/value	      1700 ns/value
+BenchmarkParts/西班牙增值税计算/c0-12                               	  117824	       974.1 B/value	        32.50 allocs/value	      2042 cpu-ns/value	      1732 ns/value
+BenchmarkParts/西班牙增值税计算/c0-12                               	  111464	       974.0 B/value	        32.50 allocs/value	      1993 cpu-ns/value	      1697 ns/value
+BenchmarkParts/中国城市维护建设税与教育费附加/c0-12                                    	   56580	       500.9 B/value	        11.52 allocs/value	      1120 cpu-ns/value	       961.0 ns/value
+BenchmarkParts/中国城市维护建设税与教育费附加/c0-12                                    	   62044	       500.9 B/value	        11.52 allocs/value	      1115 cpu-ns/value	       956.3 ns/value
+BenchmarkParts/中国城市维护建设税与教育费附加/c0-12                                    	   61756	       500.9 B/value	        11.52 allocs/value	      1097 cpu-ns/value	       941.6 ns/value
+BenchmarkParts/中国城市维护建设税与教育费附加/c0-12                                    	   58083	       500.9 B/value	        11.52 allocs/value	      1152 cpu-ns/value	       991.5 ns/value
+BenchmarkParts/中国城市维护建设税与教育费附加/c0-12                                    	   55669	       500.9 B/value	        11.52 allocs/value	      1135 cpu-ns/value	       975.4 ns/value
+PASS
+ok  	github.com/ZhijieGears/taxcalc/bench/compare	35.637s
+# other programs used 1.72 cores during the round
