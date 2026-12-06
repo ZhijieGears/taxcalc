@@ -113,9 +113,9 @@ functions:
       no_reference: 没有能当参照的实现：官方的计算在 Sistema RED（企业的申报系统，不能调用）；找到的两个项目一个是生成 Excel 的年薪分析脚本、一个没有许可证。用例的期望值由独立的 Decimal 实现核对
       candidates:
         - {own: true, lang: go, cases: 15/15}
-        - {name: Sistema RED, project: https://www.seg-social.es/, lang: none, license: proprietary, fit: {extras: 缴费申报与清算, coverage: 西班牙, released: none, commits: 0, license_use: none, deploy: Tesorería General de la Seguridad Social 给企业的申报系统，没有可调用的计算, vulns: none}, why: 官方的计算只在申报系统里，不能调用}
-        - {name: jongonzlz/Calculadora-de-Salarios-y-Progresividad-en-Fr-o, project: https://github.com/jongonzlz/Calculadora-de-Salarios-y-Progresividad-en-Fr-o, lang: python, license: MIT, fit: {extras: 2012–2026 年的个人所得税与通胀分析, coverage: 西班牙, released: none, commits: 4, license_use: project, deploy: 生成 Excel 的脚本（pandas），不是可调用的库, vulns: none}, why: 明显落后：按年薪算、没有缴费组的最低基数与按日基数，也没有按合同的 desempleo 与 accidentes de trabajo 费率；用 pandas 的浮点；是生成报表的脚本，不能按项调用}
-        - {name: robertobouses/blue-salary, project: https://github.com/robertobouses/blue-salary, lang: go, license: none, fit: {extras: 员工与工资单管理, coverage: 西班牙, released: none, commits: 0, license_use: none, deploy: Go 的后端服务, vulns: none}, why: 没有许可证，不能放进项目也不能当蓝本；2025 年 8 月以后没有提交}
+        - {name: Sistema RED, project: https://www.seg-social.es/, version: none, lang: none, license: proprietary, fit: {extras: 缴费申报与清算, coverage: 西班牙, released: none, commits: 0, license_use: none, deploy: Tesorería General de la Seguridad Social 给企业的申报系统，没有可调用的计算, vulns: none}, why: 官方的计算只在申报系统里，不能调用}
+        - {name: jongonzlz/Calculadora-de-Salarios-y-Progresividad-en-Fr-o, project: https://github.com/jongonzlz/Calculadora-de-Salarios-y-Progresividad-en-Fr-o, version: none, lang: python, license: MIT, fit: {extras: 2012–2026 年的个人所得税与通胀分析, coverage: 西班牙, released: none, commits: 4, license_use: project, deploy: 生成 Excel 的脚本（pandas），不是可调用的库, vulns: none}, why: 明显落后：按年薪算、没有缴费组的最低基数与按日基数，也没有按合同的 desempleo 与 accidentes de trabajo 费率；用 pandas 的浮点；是生成报表的脚本，不能按项调用}
+        - {name: robertobouses/blue-salary, project: https://github.com/robertobouses/blue-salary, version: none, lang: go, license: none, fit: {extras: 员工与工资单管理, coverage: 西班牙, released: none, commits: 0, license_use: none, deploy: Go 的后端服务, vulns: none}, why: 没有许可证，不能放进项目也不能当蓝本；2025 年 8 月以后没有提交}
   "各种法定规费（按国家与地区）":
     - part: 中国城市维护建设税与教育费附加
       status: 已发布
@@ -197,7 +197,7 @@ functions:
       no_reference: 没有可调用的实现：官方的计算只在电子税务局的申报里；GitHub 与各包索引上搜“印花税”“stamp duty china”没有计算中国印花税的项目。用例的期望值由独立的 Decimal 实现核对
       candidates:
         - {own: true, lang: go, cases: 22/22}
-        - {name: 电子税务局, project: https://etax.chinatax.gov.cn/, lang: none, license: proprietary, fit: {extras: 印花税的申报, coverage: 中国, released: none, commits: 0, license_use: none, deploy: 国家税务总局的网站，没有可调用的接口与可下载的实现, vulns: none}, why: 官方的计算只在申报的网站里，不能调用}
+        - {name: 电子税务局, project: https://etax.chinatax.gov.cn/, version: none, lang: none, license: proprietary, fit: {extras: 印花税的申报, coverage: 中国, released: none, commits: 0, license_use: none, deploy: 国家税务总局的网站，没有可调用的接口与可下载的实现, vulns: none}, why: 官方的计算只在申报的网站里，不能调用}
     - part: 中国企业所得税预缴
       status: 进行中
       country: CN
@@ -215,4 +215,4 @@ functions:
       no_reference: 没有可调用的实现：官方的计算只在电子税务局的预缴申报表里；GitHub 与各包索引上搜“企业所得税 预缴”只有表格模板与文章。用例的期望值由独立的 Decimal 实现核对
       candidates:
         - {own: true, lang: go, cases: 12/12}
-        - {name: 电子税务局, project: https://etax.chinatax.gov.cn/, lang: none, license: proprietary, fit: {extras: 预缴申报表, coverage: 中国, released: none, commits: 0, license_use: none, deploy: 国家税务总局的网站，没有可调用的接口与可下载的实现, vulns: none}, why: 官方的计算只在申报的网站里，不能调用}
+        - {name: 电子税务局, project: https://etax.chinatax.gov.cn/, version: none, lang: none, license: proprietary, fit: {extras: 预缴申报表, coverage: 中国, released: none, commits: 0, license_use: none, deploy: 国家税务总局的网站，没有可调用的接口与可下载的实现, vulns: none}, why: 官方的计算只在申报的网站里，不能调用}
