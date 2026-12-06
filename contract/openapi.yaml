@@ -318,7 +318,7 @@ components:
         field, then by code.
         amount: not an amount (a decimal string with at most 12 integer digits and two decimals), or negative where
         it cannot be; for calculateVat also on lines when the lines' amounts add up to more than 999999999999.99.
-        date: not a date in the form YYYY-MM-DD.
+        date: not a date in the form YYYY-MM-DD; for assessIncomeTax a year outside 1 to 9999.
         range: no rules of the country are in force on the item's date (on reliefs[i] when the relief is not).
         income_type: not an income type of the country for this operation.
         months: not a number of months from 1 to 12.
@@ -410,7 +410,7 @@ components:
       type: object
       required: [year]
       properties:
-        year: {type: integer}
+        year: {type: integer, description: 'The tax year, 1 to 9999 (outside it: date).'}
         wages: {$ref: '#/components/schemas/Money'}
         labour: {$ref: '#/components/schemas/Money'}
         author: {$ref: '#/components/schemas/Money'}

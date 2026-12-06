@@ -447,6 +447,97 @@
    "balance": "",
    "income_amount": "",
    "item": {
+    "wages": "100000",
+    "year": 1
+   },
+   "note": "最小的年份1：没有这套规则，range",
+   "params": {
+    "country": "CN"
+   },
+   "problems": [
+    {
+     "code": "range",
+     "field": "year"
+    }
+   ],
+   "quick_deduction": "",
+   "rate": "",
+   "source": "reference",
+   "tax": "",
+   "taxable_income": "",
+   "valid": false
+  },
+  {
+   "balance": "",
+   "income_amount": "",
+   "item": {
+    "wages": "100000",
+    "year": 0
+   },
+   "note": "年份0不是年份：date",
+   "params": {
+    "country": "CN"
+   },
+   "problems": [
+    {
+     "code": "date",
+     "field": "year"
+    }
+   ],
+   "quick_deduction": "",
+   "rate": "",
+   "source": "reference",
+   "tax": "",
+   "taxable_income": "",
+   "valid": false
+  },
+  {
+   "balance": "1480.00",
+   "income_amount": "100000.00",
+   "item": {
+    "wages": "100000",
+    "year": 9999
+   },
+   "note": "最大的年份9999：仍用现行的规则",
+   "params": {
+    "country": "CN"
+   },
+   "problems": [],
+   "quick_deduction": "2520.00",
+   "rate": "10",
+   "source": "reference",
+   "tax": "1480.00",
+   "taxable_income": "40000.00",
+   "valid": true
+  },
+  {
+   "balance": "",
+   "income_amount": "",
+   "item": {
+    "wages": "100000",
+    "year": 10000
+   },
+   "note": "年份10000超出1–9999：date",
+   "params": {
+    "country": "CN"
+   },
+   "problems": [
+    {
+     "code": "date",
+     "field": "year"
+    }
+   ],
+   "quick_deduction": "",
+   "rate": "",
+   "source": "reference",
+   "tax": "",
+   "taxable_income": "",
+   "valid": false
+  },
+  {
+   "balance": "",
+   "income_amount": "",
+   "item": {
     "wages": "abc",
     "year": 2025
    },

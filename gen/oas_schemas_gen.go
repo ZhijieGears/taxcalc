@@ -14,6 +14,7 @@ func (s *ProblemStatusCode) Error() string {
 
 // Ref: #/components/schemas/AnnualItem
 type AnnualItem struct {
+	// The tax year, 1 to 9999 (outside it: date).
 	Year                        int      `json:"year"`
 	Wages                       OptMoney `json:"wages"`
 	Labour                      OptMoney `json:"labour"`

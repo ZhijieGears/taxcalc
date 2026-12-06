@@ -368,6 +368,8 @@ func assess(item map[string]any) map[string]any {
 	year, isInt := item["year"].(int)
 	if _, ok := item["year"]; !ok {
 		c.add("year", "missing")
+	} else if isInt && (year < 1 || year > 9999) {
+		c.add("year", "date")
 	}
 	f := func(name string) *big.Rat { return c.amount(name, true, false) }
 	wages, labour, author, royalty := f("wages"), f("labour"), f("author"), f("royalty")
