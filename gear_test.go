@@ -18,6 +18,7 @@ import (
 	"testing"
 
 	gearkit "github.com/ZhijieGears/gearkit/go"
+	"github.com/ZhijieGears/gearkit/go/datapack"
 	"github.com/ZhijieGears/gearkit/go/datapack/build"
 	"go.yaml.in/yaml/v4"
 
@@ -45,7 +46,7 @@ func TestMain(m *testing.M) {
 		}
 		defer func() { _ = os.RemoveAll(builtData) }()
 		for name, src := range packageSources {
-			if err := build.Run(Manifest, data.Recipes(), []string{"build", name, src, builtData}, io.Discard); err != nil {
+			if err := build.Run(Manifest, data.Recipes(), []string{"build", name, src, builtData, listedVersion(name)}, io.Discard); err != nil {
 				panic(err)
 			}
 		}
@@ -54,6 +55,21 @@ func TestMain(m *testing.M) {
 }
 
 func dataDir(*testing.T) string { return builtData }
+
+// listedVersion is the version the manifest lists for the table's packages: a same-day rebuild is released as
+// <date>.<n>, which the sources alone do not give (launchpad docs/platform/gears.md section 3.3).
+func listedVersion(table string) string {
+	m, err := datapack.ParseManifest(Manifest)
+	if err != nil {
+		panic(err)
+	}
+	for _, d := range m.Data {
+		if strings.HasPrefix(d.Name, table+"-") {
+			return d.Version
+		}
+	}
+	panic("the manifest lists no package of " + table)
+}
 
 func TestPackagesAreTheReleasedOnes(t *testing.T) {
 	for name := range packageSources {

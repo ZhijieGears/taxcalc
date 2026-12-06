@@ -24,20 +24,20 @@ models: []
 data:
   - name: taxrules-country-CN
     format: 1
-    version: "2026.12.06"
-    release: https://github.com/ZhijieGears/taxcalc/releases/download/data/taxrules/2026.12.06/taxrules-country-CN.gpk
-    size: 16469
-    sha256: 5a74d6d527dfcc7ebf3b74ee546b6d4b08d89e5306fe2ef88647e1f4233d8adf
+    version: "2026.12.06.2"
+    release: https://github.com/ZhijieGears/taxcalc/releases/download/data/taxrules/2026.12.06.2/taxrules-country-CN.gpk
+    size: 16473
+    sha256: 5a1fe1c977dceab7b4defb7a6c39dbd95ed78b2441429c6ff4aebf60af7251c3
     license: public domain
     attribution: ""
   - name: taxrules-country-ES
     format: 1
-    version: "2026.12.06"
-    release: https://github.com/ZhijieGears/taxcalc/releases/download/data/taxrules/2026.12.06/taxrules-country-ES.gpk
-    size: 4483
-    sha256: 0df2cf9486af210e8eeb5ddb9390d78ca9966ca98c7dbad3ce15100c3d7ae6f3
-    attribution: ""
+    version: "2026.12.06.2"
+    release: https://github.com/ZhijieGears/taxcalc/releases/download/data/taxrules/2026.12.06.2/taxrules-country-ES.gpk
+    size: 4487
+    sha256: f7a2f61ab28d7c0017210a8cb0c7dce03ab8fc7237e330451bc61db7c1b2e306
     license: public domain
+    attribution: ""
 provided: []
 services: []
 needs: []
