@@ -1,10 +1,8 @@
 package compare
 
 import (
-	"encoding/json"
 	"fmt"
 	"slices"
-	"strings"
 
 	"github.com/ZhijieGears/devkit/go/bench"
 
@@ -75,28 +73,28 @@ func (p Part) OwnIndex() int {
 	return slices.IndexFunc(p.Candidates, func(c Candidate) bool { return c.Name == Own })
 }
 
-func (p Part) Cases(root string) ([]map[string]any, error) {
+func (p Part) Cases(root string) ([]map[string]any, []string, error) {
 	src, err := cases.Of(p.Name)
 	if err != nil {
-		return nil, err
+		return nil, nil, err
 	}
 	return src.Read(p.Name, root)
 }
 
-func (p Part) BenchCandidates(cs []map[string]any) []bench.Candidate {
+func (p Part) BenchCandidates(cs []map[string]any, echo []string) []bench.Candidate {
 	out := make([]bench.Candidate, len(p.Candidates))
 	for i, c := range p.Candidates {
 		out[i] = bench.Candidate{Calls: make([]func(), len(cs)), Pass: make([]bool, len(cs)), Same: c.Same}
 		for j, k := range cs {
 			in := c.Input(k)
 			out[i].Calls[j] = func() { c.Run(in) }
-			out[i].Pass[j] = p.Passes(c, in, k)
+			out[i].Pass[j] = p.Passes(c, in, k, echo)
 		}
 	}
 	return out
 }
 
-func (p Part) Passes(c Candidate, in any, k map[string]any) (pass bool) {
+func (p Part) Passes(c Candidate, in any, k map[string]any, echo []string) (pass bool) {
 	defer func() {
 		if recover() != nil {
 			pass = false
@@ -105,32 +103,5 @@ func (p Part) Passes(c Candidate, in any, k map[string]any) (pass bool) {
 	if p.Check != nil {
 		return p.Check(c.Run(in), k)
 	}
-	want := map[string]any{}
-	for f, v := range k {
-		if !slices.Contains(notCompared, f) && !slices.ContainsFunc(p.Input, func(in string) bool { return strings.Split(in, ":")[0] == f }) {
-			want[f] = v
-		}
-	}
-	got := c.Run(in)
-	echo, _ := k["echo"].([]any)
-	if len(echo) == 0 {
-		return casejson.Equal(got, want)
-	}
-	b, err := json.Marshal(got)
-	if err != nil {
-		return false
-	}
-	var m map[string]any
-	if err := casejson.Decode(b, &m); err != nil {
-		return false
-	}
-	for _, f := range echo {
-		name, _ := f.(string)
-		delete(m, name)
-	}
-	return casejson.Equal(m, want)
+	return casejson.Matches(c.Run(in), k, p.Input, echo)
 }
-
-// notCompared are the case's fields that are not results: the echo fields a case file lists (cases.Source.Read puts
-// them on each case) are left out of the result as gear_test.go does (launchpad docs/platform/gears.md section 2.4).
-var notCompared = []string{"params", "note", "source", "echo"}

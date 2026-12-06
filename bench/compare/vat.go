@@ -25,5 +25,5 @@ func VatAnswer(got any, k map[string]any) bool {
 		}
 		return map[string]any{"valid": true, "lines": m["lines"], "by_rate": m["by_rate"], "net": m["net"], "tax": m["tax"], "gross": m["gross"]}
 	}
-	return casejson.Equal(project(g), project(k))
+	return casejson.Same(project(g), project(k))
 }
