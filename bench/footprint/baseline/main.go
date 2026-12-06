@@ -1,9 +1,5 @@
 package main
 
-import (
-	"github.com/ZhijieGears/devkit/go/bench"
+import "github.com/ZhijieGears/taxcalc/bench/footprint/measure"
 
-	_ "github.com/ZhijieGears/taxcalc/gen"
-)
-
-func main() { bench.Footprint(func() []struct{} { return nil }, func(struct{}) {}) }
+func main() { measure.Run("", nil, nil) }

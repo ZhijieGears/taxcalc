@@ -14,8 +14,27 @@ import (
 	"github.com/ZhijieGears/taxcalc/ops"
 )
 
+// Root is the Gear's root, the nearest directory up with its go.mod: the compare tests run in bench/compare, the
+// footprint programs in bench (devkit v0.12.8 gearbench).
+func Root() string {
+	dir, err := os.Getwd()
+	if err != nil {
+		panic(err)
+	}
+	for {
+		if b, err := os.ReadFile(filepath.Join(dir, "go.mod")); err == nil && strings.HasPrefix(string(b), "module github.com/ZhijieGears/taxcalc\n") {
+			return dir
+		}
+		up := filepath.Dir(dir)
+		if up == dir {
+			panic("no go.mod of the Gear above " + dir)
+		}
+		dir = up
+	}
+}
+
 // Rules builds the taxrules-country-<CC> packages from the sources archived in data/taxrules/sources as the tests
-// do (gearkit v0.4.2 datapack/build), maps them as the Gear does and reads each country's rules.
+// do (gearkit v0.4.4 datapack/build), maps them as the Gear does and reads each country's rules.
 func Rules(root string) map[string]*ops.Rules {
 	dir, err := os.MkdirTemp("", "packs")
 	if err != nil {
