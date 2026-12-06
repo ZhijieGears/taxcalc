@@ -313,8 +313,8 @@ func chinese(n int) string {
 	return s
 }
 
-// chineseDecimal writes a positive decimal below 10^8 with at most six decimals in Chinese numerals, the decimals
-// digit by digit after 点 (零点五, 二点五).
+// chineseDecimal writes a positive decimal in Chinese numerals, the decimals digit by digit after 点, as the
+// 印花税税目税率表 of 《中华人民共和国印花税法》 writes them (万分之零点五, 万分之二点五).
 func chineseDecimal(r *big.Rat) (string, bool) {
 	scaled := new(big.Rat).Mul(r, big.NewRat(1_000_000, 1))
 	if !scaled.IsInt() || r.Sign() <= 0 {

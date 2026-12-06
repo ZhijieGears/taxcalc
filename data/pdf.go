@@ -53,7 +53,6 @@ func atoi(b []byte) int {
 	return n
 }
 
-// pdfDictRef is the object number a key of a dictionary refers to, or -1.
 func pdfDictRef(dict []byte, key string) int {
 	m := regexp.MustCompile(`/` + key + `\s*(\d+) 0 R`).FindSubmatch(dict)
 	if m == nil {
@@ -203,15 +202,28 @@ func pdfHex(h []byte) uint32 {
 	return uint32(n)
 }
 
+func nibble(c byte) byte {
+	switch {
+	case c >= 'a':
+		return c - 'a' + 10
+	case c >= 'A':
+		return c - 'A' + 10
+	}
+	return c - '0'
+}
+
 func pdfUTF16(h []byte) string {
 	var u []uint16
 	for i := 0; i+4 <= len(h); i += 4 {
-		u = append(u, uint16(pdfHex(h[i:i+4])))
+		var v uint16
+		for _, c := range h[i : i+4] {
+			v = v<<4 | uint16(nibble(c))
+		}
+		u = append(u, v)
 	}
 	return string(utf16.Decode(u))
 }
 
-// pdfShow writes the text a content stream shows, a line per text object (BT ... ET).
 func pdfShow(s []byte, fonts map[string]pdfCMap, out *strings.Builder) error {
 	var font pdfCMap
 	var operands [][]byte
@@ -259,7 +271,7 @@ func pdfShow(s []byte, fonts map[string]pdfCMap, out *strings.Builder) error {
 			}
 			str := make([]byte, len(h)/2)
 			for k := range str {
-				str[k] = byte(pdfHex(h[2*k : 2*k+2]))
+				str[k] = nibble(h[2*k])<<4 | nibble(h[2*k+1])
 			}
 			operands = append(operands, append([]byte{'('}, str...))
 			i += j + 1

@@ -41,7 +41,7 @@ var cnRules = countryRules{
 		{"cn-gd-2011-10.html", "https://guangdong.chinatax.gov.cn/gdsw/ssfggds/201104/0e7fa17199fa4b5b9a1f8d492b3802eb.shtml", "粤府办〔2011〕10号", "广东省人民政府办公厅印发广东省地方教育附加征收使用管理暂行办法的通知（粤府办〔2011〕10号）"},
 		{"cn-stamp-law-2021.pdf", "https://fgw.sh.gov.cn/cmsres/6e/6e0ae5b039b94614b734f9247c9ea53e/3e2664f9a24fdac2bbe6085ba7a3680e.pdf", "印花税税目税率表", "中华人民共和国印花税法（中华人民共和国主席令第八十九号）"},
 		{"cn-2023-39.html", "https://www.gov.cn/zhengce/zhengceku/202308/content_6900443.htm", "公告2023年第39号", "财政部 税务总局关于减半征收证券交易印花税的公告（财政部 税务总局公告2023年第39号）"},
-		{"cn-cit-law-2007.html", "http://www.gov.cn/gongbao/content/2007/content_609907.htm", "第二十八条符合条件的小型微利企业", "中华人民共和国企业所得税法（中华人民共和国主席令第六十三号）"},
+		{"cn-cit-law-2007.html", "https://www.gov.cn/gongbao/content/2007/content_609907.htm", "第二十八条符合条件的小型微利企业", "中华人民共和国企业所得税法（中华人民共和国主席令第六十三号）"},
 		{"cn-2025-57.html", "https://www.gov.cn/zhengce/202502/content_7006605.htm", "国家税务总局令第57号", "个人所得税综合所得汇算清缴管理办法（国家税务总局令第57号）"},
 	},
 	rules: `

@@ -197,7 +197,7 @@ functions:
       country: CN
       data: [taxrules]
       note: 居民企业按月或按季累计预缴企业所得税：累计实际利润（调用方算出，亏损为负）× 计入比例 × 税率，四舍五入到分一次，减去已预缴的；类型由调用方声明：一般 25%（企业所得税法 第四条）、高新技术企业 15%（第二十八条）、小型微利企业减按 25% 计入、按 20%（公告2023年第12号 第三条，300 万元以内，2023–2027 年）。比的是税率与计入比例是否按日期取对、限额与舍入是否对、是否带出处
-      refs: [{title: 中华人民共和国企业所得税法, url: http://www.gov.cn/gongbao/content/2007/content_609907.htm}, {title: 财政部 税务总局公告2023年第12号, url: https://www.gov.cn/zhengce/zhengceku/202308/content_6896379.htm}]
+      refs: [{title: 中华人民共和国企业所得税法, url: https://www.gov.cn/gongbao/content/2007/content_609907.htm}, {title: 财政部 税务总局公告2023年第12号, url: https://www.gov.cn/zhengce/zhengceku/202308/content_6896379.htm}]
       search:
         standard: [电子税务局]
         complete: none
@@ -205,7 +205,7 @@ functions:
         best: {go: none, rust: none, c_cpp: none, python: none, java: none, javascript: none}
         new: none
         sources: [pkg.go.dev, crates.io, PyPI, Maven Central, npm, GitHub, chinatax.gov.cn, kb知识库]
-      data_sources: [{for: CN, title: 中华人民共和国企业所得税法与财政部 税务总局公告2023年第12号（存档在 data/taxrules/sources）, url: http://www.gov.cn/gongbao/content/2007/content_609907.htm}]
+      data_sources: [{for: CN, title: 中华人民共和国企业所得税法与财政部 税务总局公告2023年第12号（存档在 data/taxrules/sources）, url: https://www.gov.cn/gongbao/content/2007/content_609907.htm}]
       no_reference: 没有可调用的实现：官方的计算只在电子税务局的预缴申报表里；GitHub 与各包索引上搜“企业所得税 预缴”只有表格模板与文章。用例的期望值由独立的 Decimal 实现核对
       candidates:
         - {own: true, lang: go, cases: 12/12}
