@@ -225,7 +225,9 @@ func numbers(v any) []string {
 // spellings gives the ways a source may write a number: with or without thousands separators (comma, full stop or
 // space) and with a decimal point or a decimal comma, trailing zeros of the decimals added up to two; whole numbers
 // also in Chinese numerals (四千, 三万六千) and in ten thousands (6万), as 国家税务总局公告2018年第61号 and
-// 国家税务总局公告2020年第19号 write them; a share of 50 also as 减半 (halved), as 财政部 税务总局公告2023年第12号 writes it.
+// 国家税务总局公告2020年第19号 write them; a share of 50 also as 减半 (halved), as 财政部 税务总局公告2023年第12号 writes it;
+// a percentage also per ten thousand and per thousand in Chinese numerals (0.005 万分之零点五, 0.1 千分之一), as the
+// 印花税税目税率表 of 《中华人民共和国印花税法》 writes rates.
 func spellings(n string) []string {
 	n = strings.TrimPrefix(n, "-")
 	whole, frac, _ := strings.Cut(n, ".")
@@ -237,6 +239,16 @@ func spellings(n string) []string {
 		}
 		if i%10000 == 0 {
 			out = append(out, strconv.Itoa(i/10000)+"万")
+		}
+	}
+	if r, ok := new(big.Rat).SetString(n); ok {
+		for _, f := range []struct {
+			prefix string
+			times  int64
+		}{{"万分之", 100}, {"千分之", 10}} {
+			if c, ok := chineseDecimal(new(big.Rat).Mul(r, big.NewRat(f.times, 1))); ok {
+				out = append(out, f.prefix+c)
+			}
 		}
 	}
 	fracs := []string{frac}
@@ -301,6 +313,35 @@ func chinese(n int) string {
 	return s
 }
 
+// chineseDecimal writes a positive decimal below 10^8 with at most six decimals in Chinese numerals, the decimals
+// digit by digit after 点 (零点五, 二点五).
+func chineseDecimal(r *big.Rat) (string, bool) {
+	scaled := new(big.Rat).Mul(r, big.NewRat(1_000_000, 1))
+	if !scaled.IsInt() || r.Sign() <= 0 {
+		return "", false
+	}
+	s := strings.TrimRight(r.FloatString(6), "0")
+	s = strings.TrimSuffix(s, ".")
+	whole, frac, _ := strings.Cut(s, ".")
+	w, err := strconv.Atoi(whole)
+	if err != nil || w >= 100000000 {
+		return "", false
+	}
+	out := "零"
+	if w > 0 {
+		out = chinese(w)
+	}
+	if frac == "" {
+		return out, true
+	}
+	digits := []rune("零一二三四五六七八九")
+	out += "点"
+	for _, d := range frac {
+		out += string(digits[d-'0'])
+	}
+	return out, true
+}
+
 func group(whole, sep string) string {
 	if sep == "" || len(whole) <= 3 {
 		return whole
@@ -334,6 +375,9 @@ func text(file string, b []byte) (string, error) {
 		return squeeze(html.UnescapeString(stripTags(string(x)))), nil
 	case strings.HasSuffix(file, ".html"):
 		return squeeze(html.UnescapeString(stripTags(string(b)))), nil
+	case strings.HasSuffix(file, ".pdf"):
+		t, err := pdfText(b)
+		return squeeze(t), err
 	}
 	return squeeze(string(b)), nil
 }

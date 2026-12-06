@@ -21,6 +21,11 @@ func TestSpellings(t *testing.T) {
 			t.Errorf("spellings(12450.5) lacks %s: %v", want, got)
 		}
 	}
+	for n, want := range map[string]string{"0.005": "万分之零点五", "0.03": "万分之三", "0.025": "万分之二点五", "0.1": "千分之一"} {
+		if !slices.Contains(spellings(n), want) {
+			t.Errorf("spellings(%s) lacks %s: %v", n, want, spellings(n))
+		}
+	}
 	if !slices.Contains(spellings("50"), "减半") {
 		t.Errorf("spellings(50) lacks 减半: %v", spellings("50"))
 	}

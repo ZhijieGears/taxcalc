@@ -12,7 +12,9 @@ package data
 // and their halving for small-scale taxpayers, small low-profit enterprises and individual businesses by 公告2023年第12号
 // 第二条. 地方教育附加 is set by each province (财综〔2010〕98号 unified it at 2%, each province from its own date):
 // Jiangsu (苏政发〔2011〕3号), Heilongjiang (黑政发〔2011〕13号), Hunan (湘财综〔2011〕5号) and Guangdong (粤府办〔2011〕10号)
-// are transcribed, from the day each started the 2%; the earlier 1% and the other provinces are not.
+// are transcribed, from the day each started the 2%; the earlier 1% and the other provinces are not. Stamp duty: the
+// 印花税税目税率表 of 中华人民共和国印花税法 (from 2022-07-01; the 1988 regulations before it are not transcribed), the
+// securities rate halved by 公告2023年第39号 from 2023-08-28; 公告2023年第12号 halves the others for small businesses.
 var cnRules = countryRules{
 	sources: []source{
 		{"cn-iit-law-2018.html", "https://jiangsu.chinatax.gov.cn/art/2018/8/31/art_23636_1794.html", "第六条应纳税所得额的计算", "中华人民共和国个人所得税法（2018年修正）"},
@@ -34,6 +36,8 @@ var cnRules = countryRules{
 		{"cn-hl-2011-13.html", "https://www.hlj.gov.cn/hlj/c108372/201403/c00_31184920.shtml", "黑政发〔2011〕13号", "黑龙江省人民政府关于调整地方教育附加征收标准的通知（黑政发〔2011〕13号）"},
 		{"cn-hn-2011-5.html", "http://hunan.gov.cn/hnszf/xxgk/wjk/szbm_1/szfzcbm_19689/sczt_19750/gfxwj_19751/201109/t20110907_4884810.html", "湘财综〔2011〕5号", "湖南省财政厅 湖南省地方税务局关于调整地方教育附加征收标准的通知（湘财综〔2011〕5号）"},
 		{"cn-gd-2011-10.html", "https://guangdong.chinatax.gov.cn/gdsw/ssfggds/201104/0e7fa17199fa4b5b9a1f8d492b3802eb.shtml", "粤府办〔2011〕10号", "广东省人民政府办公厅印发广东省地方教育附加征收使用管理暂行办法的通知（粤府办〔2011〕10号）"},
+		{"cn-stamp-law-2021.pdf", "https://fgw.sh.gov.cn/cmsres/6e/6e0ae5b039b94614b734f9247c9ea53e/3e2664f9a24fdac2bbe6085ba7a3680e.pdf", "印花税税目税率表", "中华人民共和国印花税法（中华人民共和国主席令第八十九号）"},
+		{"cn-2023-39.html", "https://www.gov.cn/zhengce/zhengceku/202308/content_6900443.htm", "公告2023年第39号", "财政部 税务总局关于减半征收证券交易印花税的公告（财政部 税务总局公告2023年第39号）"},
 		{"cn-2025-57.html", "https://www.gov.cn/zhengce/202502/content_7006605.htm", "国家税务总局令第57号", "个人所得税综合所得汇算清缴管理办法（国家税务总局令第57号）"},
 	},
 	rules: `
@@ -71,6 +75,24 @@ levy.local_education CN-JS 2011-02-01 - cn-js-2011-3.html {"rate":"2"}
 levy.local_education CN-HL 2011-02-01 - cn-hl-2011-13.html {"rate":"2"}
 levy.local_education CN-HN 2011-02-01 - cn-hn-2011-5.html {"rate":"2"}
 levy.local_education CN-GD 2011-01-01 - cn-gd-2011-10.html {"rate":"2"}
-relief.small_business - 2023-01-01 2028-01-01 cn-2023-12.html {"share":"50","levies":["urban_maintenance_city","urban_maintenance_county_town","urban_maintenance_other","education","local_education"]}
+levy.stamp_loan - 2022-07-01 - cn-stamp-law-2021.pdf {"rate":"0.005"}
+levy.stamp_financing_lease - 2022-07-01 - cn-stamp-law-2021.pdf {"rate":"0.005"}
+levy.stamp_sale - 2022-07-01 - cn-stamp-law-2021.pdf {"rate":"0.03"}
+levy.stamp_contracting - 2022-07-01 - cn-stamp-law-2021.pdf {"rate":"0.03"}
+levy.stamp_construction - 2022-07-01 - cn-stamp-law-2021.pdf {"rate":"0.03"}
+levy.stamp_transport - 2022-07-01 - cn-stamp-law-2021.pdf {"rate":"0.03"}
+levy.stamp_technology - 2022-07-01 - cn-stamp-law-2021.pdf {"rate":"0.03"}
+levy.stamp_lease - 2022-07-01 - cn-stamp-law-2021.pdf {"rate":"0.1"}
+levy.stamp_custody - 2022-07-01 - cn-stamp-law-2021.pdf {"rate":"0.1"}
+levy.stamp_warehousing - 2022-07-01 - cn-stamp-law-2021.pdf {"rate":"0.1"}
+levy.stamp_property_insurance - 2022-07-01 - cn-stamp-law-2021.pdf {"rate":"0.1"}
+levy.stamp_land_use_transfer - 2022-07-01 - cn-stamp-law-2021.pdf {"rate":"0.05"}
+levy.stamp_property_transfer - 2022-07-01 - cn-stamp-law-2021.pdf {"rate":"0.05"}
+levy.stamp_equity_transfer - 2022-07-01 - cn-stamp-law-2021.pdf {"rate":"0.05"}
+levy.stamp_ip_transfer - 2022-07-01 - cn-stamp-law-2021.pdf {"rate":"0.03"}
+levy.stamp_business_books - 2022-07-01 - cn-stamp-law-2021.pdf {"rate":"0.025"}
+levy.stamp_securities - 2022-07-01 2023-08-28 cn-stamp-law-2021.pdf {"rate":"0.1"}
+levy.stamp_securities - 2023-08-28 - cn-stamp-law-2021.pdf,cn-2023-39.html {"rate":"0.1","share":"50"}
+relief.small_business - 2023-01-01 2028-01-01 cn-2023-12.html {"share":"50","levies":["urban_maintenance_city","urban_maintenance_county_town","urban_maintenance_other","education","local_education","stamp_loan","stamp_financing_lease","stamp_sale","stamp_contracting","stamp_construction","stamp_transport","stamp_technology","stamp_lease","stamp_custody","stamp_warehousing","stamp_property_insurance","stamp_land_use_transfer","stamp_property_transfer","stamp_equity_transfer","stamp_ip_transfer","stamp_business_books"]}
 `,
 }

@@ -211,9 +211,17 @@ func (s *Server) handleAssessIncomeTaxRequest(args [0]string, argsEscaped bool, 
 // a city district, in a county seat or town, elsewhere, from 2021-09-01; which applies is the
 // caller's, the province sets the places), education (教育费附加, from 2005-10-01),
 // local_education (地方教育附加, set per province: region CN-JS, CN-HL, CN-HN from 2011-02-01
-// and CN-GD from 2011-01-01). CN reliefs: small_business (halving for small-scale VAT taxpayers, small
+// and CN-GD from 2011-01-01), and 印花税 by the 印花税税目税率表 of
+// 中华人民共和国印花税法 from 2022-07-01 (base: the amount the document lists without the
+// value added tax, the capital of the books, the price of a securities trade, 第五条): stamp_loan,
+// stamp_financing_lease, stamp_sale, stamp_contracting, stamp_construction, stamp_transport,
+// stamp_technology, stamp_lease, stamp_custody, stamp_warehousing, stamp_property_insurance,
+// stamp_land_use_transfer, stamp_property_transfer, stamp_equity_transfer, stamp_ip_transfer,
+// stamp_business_books, stamp_securities (halved from 2023-08-28 by 财政部
+// 税务总局公告2023年第39号, for every payer). A levy a country halves for every payer carries
+// the share in its rule. CN reliefs: small_business (halving for small-scale VAT taxpayers, small
 // low-profit enterprises and individual businesses, 财政部 税务总局公告 2023年第12号,
-// 2023-01-01 to 2027-12-31).
+// 2023-01-01 to 2027-12-31; every levy above but stamp_securities).
 //
 // POST /levies
 func (s *Server) handleCalculateLeviesRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {

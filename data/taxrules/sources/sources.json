@@ -72,6 +72,12 @@
   "sha256": "b88046fadcb57201dcd49fd614841db15b37f1cd94ebff6ca65fa5a2c941360e"
  },
  {
+  "file": "cn-2023-39.html",
+  "url": "https://www.gov.cn/zhengce/zhengceku/202308/content_6900443.htm",
+  "retrieved": "2026-12-06",
+  "sha256": "66704a735da25e688a0b94f32a5afd3e4afaf0a71855e1931a24da2ba7951522"
+ },
+ {
   "file": "cn-2025-57.html",
   "url": "https://www.gov.cn/zhengce/202502/content_7006605.htm",
   "retrieved": "2026-12-05",
@@ -106,6 +112,12 @@
   "url": "https://www.jiangsu.gov.cn/art/2011/1/19/art_46810_2680802.html",
   "retrieved": "2026-12-06",
   "sha256": "cadb6147abe0646fe6707875909ed614db33837295d82a38845d93cf97856c98"
+ },
+ {
+  "file": "cn-stamp-law-2021.pdf",
+  "url": "https://fgw.sh.gov.cn/cmsres/6e/6e0ae5b039b94614b734f9247c9ea53e/3e2664f9a24fdac2bbe6085ba7a3680e.pdf",
+  "retrieved": "2026-12-06",
+  "sha256": "6ad099955f54f21fdc1443b339f000e5aa1f6f8fd33f9d70bfc0bcf3d0a9af72"
  },
  {
   "file": "cn-urban-maintenance-law-2020.html",

@@ -45,7 +45,8 @@ func levy(rules *Rules, it gen.LevyItem) gen.LevyResult {
 		return levyInvalid(f)
 	}
 	u := rules.Using(d)
-	rate := u.GetIn(name, region).Rate
+	lv := u.GetIn(name, region)
+	rate := lv.Rate
 	reliefs := make([]Value, len(it.Reliefs))
 	for i, r := range it.Reliefs {
 		reliefs[i] = u.Get("relief." + r)
@@ -54,7 +55,7 @@ func levy(rules *Rules, it gen.LevyItem) gen.LevyResult {
 		f.add(ProblemRange, "date")
 		return levyInvalid(f)
 	}
-	keep := Whole(100)
+	keep := Whole(100) - lv.Share
 	for i, r := range reliefs {
 		if !slices.Contains(r.Levies, it.Levy) {
 			f.add(ProblemRelief, fmt.Sprintf("reliefs[%d]", i))

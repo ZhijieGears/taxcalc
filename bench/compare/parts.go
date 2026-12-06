@@ -116,6 +116,12 @@ func OwnVat(c map[string]any) any {
 	return f(rules()[country(c)], gen.VatRounding(mode), *itemOf[gen.VatItem](c))
 }
 
+func stamp(c map[string]any) bool {
+	it, _ := c["item"].(map[string]any)
+	s, _ := it["levy"].(string)
+	return strings.HasPrefix(s, "stamp_")
+}
+
 func OwnLevy(c map[string]any) any {
 	f, _ := ops.Levy(country(c))
 	return f(rules()[country(c)], *itemOf[gen.LevyItem](c))
@@ -144,7 +150,12 @@ var Parts = []Part{
 	},
 	{
 		Name: "中国城市维护建设税与教育费附加", File: "calculate-levies.json", Input: []string{"item"},
-		Select:     func(c map[string]any) bool { return country(c) == "CN" },
+		Select:     func(c map[string]any) bool { return country(c) == "CN" && !stamp(c) },
+		Candidates: []Candidate{{Name: Own, Footprint: "own", Run: OwnLevy}},
+	},
+	{
+		Name: "中国印花税", File: "calculate-levies.json", Input: []string{"item"},
+		Select:     func(c map[string]any) bool { return country(c) == "CN" && stamp(c) },
 		Candidates: []Candidate{{Name: Own, Footprint: "own", Run: OwnLevy}},
 	},
 	{

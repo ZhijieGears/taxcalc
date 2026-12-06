@@ -154,3 +154,21 @@ functions:
         - {name: eu-vat-rates-data, project: https://pypi.org/project/eu-vat-rates-data, lang: python, license: MIT, fit: {extras: 同 vatnode/eu-vat-rates-data-go, coverage: 欧洲，没有中国, released: none, commits: 30, license_use: project, deploy: Python 包, vulns: none}, why: 与 vatnode/eu-vat-rates-data-go 同一份数据的 Python 版，同样没有历史与中国}
         - {name: ibericode/vat-rates, project: https://github.com/ibericode/vat-rates, lang: json, license: MIT, fit: {extras: 按生效日期的税率期间、按邮编的例外地区, coverage: 欧盟成员国，没有中国, released: none, commits: 1, license_use: project, deploy: JSON 文件, vulns: none}, why: 西班牙只有一个从 0000-01-01 起的期间（21/10/4），2012-09-01 之前的 18/8/4 没有，按日期算会错；只有数据，不计算；近一年 1 个提交}
         - {name: valeriansaliou/node-sales-tax, project: https://github.com/valeriansaliou/node-sales-tax, version: v2.24.0, lang: javascript, license: MIT, fit: {extras: 各国的标准税率、增值税号校验, coverage: 全世界的标准税率（中国 13%、西班牙 21% 与加那利群岛等例外）, released: none, commits: 12, license_use: project, deploy: npm 包（Node）, vulns: none}, why: 每国只有一个标准税率，没有低税率、服务税率与征收率，也没有历史；金额与税率用浮点数}
+    - part: 中国印花税
+      status: 进行中
+      country: CN
+      data: [taxrules]
+      note: 应税凭证与证券交易的印花税：计税依据（调用方算出，合同所列不含增值税的金额、账簿的实收资本与资本公积、证券成交金额，印花税法 第五条）× 印花税税目税率表的税率（中华人民共和国印花税法，2022-07-01 起；证券交易 2023-08-28 起减半，公告2023年第39号），调用方声明的减免（公告2023年第12号 第二条，不含证券交易），四舍五入到分一次。比的是税目与税率是否按日期取对、减半与舍入是否对、是否带出处
+      refs: [{title: 中华人民共和国印花税法, url: https://fgw.sh.gov.cn/cmsres/6e/6e0ae5b039b94614b734f9247c9ea53e/3e2664f9a24fdac2bbe6085ba7a3680e.pdf}, {title: 财政部 税务总局公告2023年第39号, url: https://www.gov.cn/zhengce/zhengceku/202308/content_6900443.htm}]
+      search:
+        standard: [电子税务局]
+        complete: none
+        used: none
+        best: {go: none, rust: none, c_cpp: none, python: none, java: none, javascript: none}
+        new: none
+        sources: [pkg.go.dev, crates.io, PyPI, Maven Central, npm, GitHub, chinatax.gov.cn, kb知识库]
+      data_sources: [{for: CN, title: 中华人民共和国印花税法（上海市发展和改革委员会网站的 PDF）与财政部 税务总局公告2023年第39号（存档在 data/taxrules/sources）, url: https://fgw.sh.gov.cn/cmsres/6e/6e0ae5b039b94614b734f9247c9ea53e/3e2664f9a24fdac2bbe6085ba7a3680e.pdf}]
+      no_reference: 没有可调用的实现：官方的计算只在电子税务局的申报里；GitHub 与各包索引上搜“印花税”“stamp duty china”没有计算中国印花税的项目。用例的期望值由独立的 Decimal 实现核对
+      candidates:
+        - {own: true, lang: go, cases: 22/22}
+        - {name: 电子税务局, project: https://etax.chinatax.gov.cn/, lang: none, license: proprietary, fit: {extras: 印花税的申报, coverage: 中国, released: none, commits: 0, license_use: none, deploy: 国家税务总局的网站，没有可调用的接口与可下载的实现, vulns: none}, why: 官方的计算只在申报的网站里，不能调用}
