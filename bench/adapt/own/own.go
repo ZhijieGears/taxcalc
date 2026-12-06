@@ -38,7 +38,7 @@ func prepare[I, R any](c map[string]any, pick func(string) (func(*ops.Rules, I) 
 }
 
 func run[I, R any](in any) any {
-	c := in.(call[I, R])
+	c, _ := in.(call[I, R])
 	return c.f(c.rules, c.item)
 }
 
@@ -76,6 +76,6 @@ func VatPrepare(c map[string]any) any {
 }
 
 func VatRun(in any) any {
-	c := in.(vatCall)
+	c, _ := in.(vatCall)
 	return c.f(c.rules, c.mode, c.item)
 }

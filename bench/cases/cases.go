@@ -24,7 +24,6 @@ var Sources = map[string]Source{
 	"西班牙增值税计算":        {File: "calculate-vat.json", Select: Country("ES")},
 }
 
-// CountryOf is the case's batch parameter country.
 func CountryOf(c map[string]any) string {
 	p, _ := c["params"].(map[string]any)
 	s, _ := p["country"].(string)

@@ -73,7 +73,7 @@ func Prepare(c map[string]any) any {
 // Run computes the invoice with the Spanish regime of invopop/gobl v0.513.0 and returns it in the contract's shape;
 // gobl carries no sources of its rates, so rules stay empty (the part's Check leaves them out).
 func Run(a any) any {
-	in := a.(input)
+	in, _ := a.(input)
 	invalid := gen.VatResult{Rounding: in.mode}
 	if !in.valid {
 		return invalid
