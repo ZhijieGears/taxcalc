@@ -1,0 +1,434 @@
+{
+ "operation": "calculateLevies",
+ "note": "中国：城市维护建设税（中华人民共和国城市维护建设税法 第四条）与教育费附加（国务院令第448号），按调用方声明的减免（财政部 税务总局公告2023年第12号 第二条的减半）；金额 = 基数 × 税率 × 减免后保留的比例，四舍五入到分一次。期望值由独立的 Decimal 实现算出。",
+ "cases": [
+  {
+   "params": {
+    "country": "CN"
+   },
+   "item": {
+    "date": "2025-06-30",
+    "levy": "urban_maintenance_city",
+    "base": "13000.00"
+   },
+   "note": "中华人民共和国城市维护建设税法 第四条：纳税人所在地在市区 7%",
+   "valid": true,
+   "problems": [],
+   "rate": "7",
+   "amount": "910.00",
+   "rules": [
+    {
+     "rule": "levy.urban_maintenance_city",
+     "region": "",
+     "valid_from": "2021-09-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "中华人民共和国城市维护建设税法",
+       "url": "https://fgk.chinatax.gov.cn/zcfgk/c100009/c5193055/content.html"
+      }
+     ]
+    }
+   ],
+   "rules_version": "2026.12.06"
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "item": {
+    "date": "2025-06-30",
+    "levy": "urban_maintenance_county_town",
+    "base": "13000.00"
+   },
+   "note": "中华人民共和国城市维护建设税法 第四条：在县城、镇 5%",
+   "valid": true,
+   "problems": [],
+   "rate": "5",
+   "amount": "650.00",
+   "rules": [
+    {
+     "rule": "levy.urban_maintenance_county_town",
+     "region": "",
+     "valid_from": "2021-09-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "中华人民共和国城市维护建设税法",
+       "url": "https://fgk.chinatax.gov.cn/zcfgk/c100009/c5193055/content.html"
+      }
+     ]
+    }
+   ],
+   "rules_version": "2026.12.06"
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "item": {
+    "date": "2025-06-30",
+    "levy": "urban_maintenance_other",
+    "base": "13000.00"
+   },
+   "note": "中华人民共和国城市维护建设税法 第四条：不在市区、县城或者镇 1%",
+   "valid": true,
+   "problems": [],
+   "rate": "1",
+   "amount": "130.00",
+   "rules": [
+    {
+     "rule": "levy.urban_maintenance_other",
+     "region": "",
+     "valid_from": "2021-09-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "中华人民共和国城市维护建设税法",
+       "url": "https://fgk.chinatax.gov.cn/zcfgk/c100009/c5193055/content.html"
+      }
+     ]
+    }
+   ],
+   "rules_version": "2026.12.06"
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "item": {
+    "date": "2021-09-01",
+    "levy": "urban_maintenance_city",
+    "base": "0.07"
+   },
+   "note": "中华人民共和国城市维护建设税法 第四条：自 2021-09-01 起施行的第一天",
+   "valid": true,
+   "problems": [],
+   "rate": "7",
+   "amount": "0.00",
+   "rules": [
+    {
+     "rule": "levy.urban_maintenance_city",
+     "region": "",
+     "valid_from": "2021-09-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "中华人民共和国城市维护建设税法",
+       "url": "https://fgk.chinatax.gov.cn/zcfgk/c100009/c5193055/content.html"
+      }
+     ]
+    }
+   ],
+   "rules_version": "2026.12.06"
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "item": {
+    "date": "2025-06-30",
+    "levy": "education",
+    "base": "0.15"
+   },
+   "note": "舍入到分：0.07 × 7% = 0.0049 舍入为 0.00；0.15 × 3% = 0.0045 也舍入为 0.00",
+   "valid": true,
+   "problems": [],
+   "rate": "3",
+   "amount": "0.00",
+   "rules": [
+    {
+     "rule": "levy.education",
+     "region": "",
+     "valid_from": "2005-10-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "国务院关于修改《征收教育费附加的暂行规定》的决定（国务院令第448号）",
+       "url": "https://www.gov.cn/gongbao/content/2005/content_91662.htm"
+      }
+     ]
+    }
+   ],
+   "rules_version": "2026.12.06"
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "item": {
+    "date": "2005-10-01",
+    "levy": "education",
+    "base": "9999.99"
+   },
+   "note": "国务院令第448号：教育费附加率 3%（2005-10-01 起）",
+   "valid": true,
+   "problems": [],
+   "rate": "3",
+   "amount": "300.00",
+   "rules": [
+    {
+     "rule": "levy.education",
+     "region": "",
+     "valid_from": "2005-10-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "国务院关于修改《征收教育费附加的暂行规定》的决定（国务院令第448号）",
+       "url": "https://www.gov.cn/gongbao/content/2005/content_91662.htm"
+      }
+     ]
+    }
+   ],
+   "rules_version": "2026.12.06"
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "item": {
+    "date": "2023-01-01",
+    "levy": "urban_maintenance_city",
+    "base": "1000.01",
+    "reliefs": [
+     "small_business"
+    ]
+   },
+   "note": "财政部 税务总局公告2023年第12号 第二条：小规模纳税人等减半征收城市维护建设税",
+   "valid": true,
+   "problems": [],
+   "rate": "7",
+   "amount": "35.00",
+   "rules": [
+    {
+     "rule": "levy.urban_maintenance_city",
+     "region": "",
+     "valid_from": "2021-09-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "中华人民共和国城市维护建设税法",
+       "url": "https://fgk.chinatax.gov.cn/zcfgk/c100009/c5193055/content.html"
+      }
+     ]
+    },
+    {
+     "rule": "relief.small_business",
+     "region": "",
+     "valid_from": "2023-01-01",
+     "valid_until": "2028-01-01",
+     "sources": [
+      {
+       "title": "财政部 税务总局关于进一步支持小微企业和个体工商户发展有关税费政策的公告（财政部 税务总局公告2023年第12号）",
+       "url": "https://www.gov.cn/zhengce/zhengceku/202308/content_6896379.htm"
+      }
+     ]
+    }
+   ],
+   "rules_version": "2026.12.06"
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "item": {
+    "date": "2027-12-31",
+    "levy": "education",
+    "base": "0.50",
+    "reliefs": [
+     "small_business"
+    ]
+   },
+   "note": "减半后再舍入一次：0.50 × 3% × 50% = 0.0075 舍入为 0.01",
+   "valid": true,
+   "problems": [],
+   "rate": "3",
+   "amount": "0.01",
+   "rules": [
+    {
+     "rule": "levy.education",
+     "region": "",
+     "valid_from": "2005-10-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "国务院关于修改《征收教育费附加的暂行规定》的决定（国务院令第448号）",
+       "url": "https://www.gov.cn/gongbao/content/2005/content_91662.htm"
+      }
+     ]
+    },
+    {
+     "rule": "relief.small_business",
+     "region": "",
+     "valid_from": "2023-01-01",
+     "valid_until": "2028-01-01",
+     "sources": [
+      {
+       "title": "财政部 税务总局关于进一步支持小微企业和个体工商户发展有关税费政策的公告（财政部 税务总局公告2023年第12号）",
+       "url": "https://www.gov.cn/zhengce/zhengceku/202308/content_6896379.htm"
+      }
+     ]
+    }
+   ],
+   "rules_version": "2026.12.06"
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "item": {
+    "date": "2025-06-30",
+    "levy": "education",
+    "base": "100.00",
+    "region": "CN-JS"
+   },
+   "note": "全国统一的税率，给了地区也照用全国的规则",
+   "valid": true,
+   "problems": [],
+   "rate": "3",
+   "amount": "3.00",
+   "rules": [
+    {
+     "rule": "levy.education",
+     "region": "",
+     "valid_from": "2005-10-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "国务院关于修改《征收教育费附加的暂行规定》的决定（国务院令第448号）",
+       "url": "https://www.gov.cn/gongbao/content/2005/content_91662.htm"
+      }
+     ]
+    }
+   ],
+   "rules_version": "2026.12.06"
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "item": {
+    "date": "2021-08-31",
+    "levy": "urban_maintenance_city",
+    "base": "100.00"
+   },
+   "note": "城建税法施行之前（1985 年的暂行条例没有转录）",
+   "valid": false,
+   "problems": [
+    {
+     "code": "range",
+     "field": "date"
+    }
+   ],
+   "rate": "",
+   "amount": "",
+   "rules": [],
+   "rules_version": ""
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "item": {
+    "date": "2028-01-01",
+    "levy": "education",
+    "base": "100.00",
+    "reliefs": [
+     "small_business"
+    ]
+   },
+   "note": "减半政策到 2027-12-31 为止",
+   "valid": false,
+   "problems": [
+    {
+     "code": "range",
+     "field": "date"
+    }
+   ],
+   "rate": "",
+   "amount": "",
+   "rules": [],
+   "rules_version": ""
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "item": {
+    "date": "2025-06-30",
+    "levy": "local_education",
+    "base": "100.00",
+    "region": "CN-JS"
+   },
+   "note": "地方教育附加按省定，还没有转录",
+   "valid": false,
+   "problems": [
+    {
+     "code": "category",
+     "field": "levy"
+    }
+   ],
+   "rate": "",
+   "amount": "",
+   "rules": [],
+   "rules_version": ""
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "item": {
+    "date": "2025-06-30",
+    "levy": "education",
+    "base": "-1.00",
+    "reliefs": [
+     "small_business",
+     "small_business",
+     "nonsense"
+    ]
+   },
+   "note": "没有的减免、重复的减免与负的基数一起报出",
+   "valid": false,
+   "problems": [
+    {
+     "code": "amount",
+     "field": "base"
+    },
+    {
+     "code": "relief",
+     "field": "reliefs[1]"
+    },
+    {
+     "code": "relief",
+     "field": "reliefs[2]"
+    }
+   ],
+   "rate": "",
+   "amount": "",
+   "rules": [],
+   "rules_version": ""
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "item": {
+    "date": "2025-06-30",
+    "levy": "education@CN-JS",
+    "base": "1.00"
+   },
+   "note": "类别只能是小写字母与下划线",
+   "valid": false,
+   "problems": [
+    {
+     "code": "category",
+     "field": "levy"
+    }
+   ],
+   "rate": "",
+   "amount": "",
+   "rules": [],
+   "rules_version": ""
+  }
+ ]
+}

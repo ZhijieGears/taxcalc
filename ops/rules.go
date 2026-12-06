@@ -33,6 +33,7 @@ type Value struct {
 	Share        Dec       `json:"share"`
 	ExpenseShare Dec       `json:"expense_share"`
 	AuthorShare  Dec       `json:"author_share"`
+	Levies       []string  `json:"levies"`
 }
 
 // Bracket is a band of a progressive scale (国家税务总局公告2018年第61号 预扣率表一): the rate applies to the part above Over; Quick is the quick deduction
@@ -102,6 +103,8 @@ func (r *Rules) At(name, region string, d int64) *Rule {
 }
 
 func (r *Rules) Known(name string) bool { return len(r.byKey[name]) > 0 }
+
+func (r *Rules) KnownIn(name, region string) bool { return len(r.byKey[name+"@"+region]) > 0 }
 
 type Using struct {
 	rules   *Rules

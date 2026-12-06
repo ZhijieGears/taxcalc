@@ -7,6 +7,7 @@ type OperationName = string
 
 const (
 	AssessIncomeTaxOperation   OperationName = "AssessIncomeTax"
+	CalculateLeviesOperation   OperationName = "CalculateLevies"
 	CalculateVatOperation      OperationName = "CalculateVat"
 	GrossFromNetOperation      OperationName = "GrossFromNet"
 	WithholdIncomeTaxOperation OperationName = "WithholdIncomeTax"

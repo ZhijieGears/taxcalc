@@ -13,6 +13,7 @@
 | `withholdIncomeTax` | 支付给居民个人时预扣的个人所得税 | CN |
 | `assessIncomeTax` | 居民个人一个纳税年度的个人所得税（年度汇算） | CN |
 | `grossFromNet` | 由到手反算税前 | CN |
+| `calculateLevies` | 按基数与法定税率算附加的税费（城市维护建设税、教育费附加），带调用方声明的减免 | CN |
 | `calculateVat` | 一张单据的各行按类别在当天的税率算增值税，含税或不含税，整张单据或逐行舍入 | CN、ES |
 
 - 每个操作收国家与一批项，按项返回结果；一项算不了是正常的结果（`valid: false` 与问题），不是错误。国家没有规则是 `gear.invalid_request`，规则的数据包没装是 `gear.data_missing`。

@@ -40,6 +40,22 @@ type Invoker interface {
 	//
 	// POST /income-tax/annual
 	AssessIncomeTax(ctx context.Context, request *AnnualRequest) (*AssessIncomeTaxOK, error)
+	// CalculateLevies invokes calculateLevies operation.
+	//
+	// Amount is base times the rate of levy in force on date, in region when the country sets the levy per
+	// region, less the share of each relief the caller declares that applies to the levy, rounded to the
+	// cent half away from zero once. base is the amount the levy is charged on, which the caller works out
+	// (for CN 城市维护建设税 and 教育费附加, the value added and consumption tax actually
+	// paid, 中华人民共和国城市维护建设税法 第二条). Whether the payer qualifies for a
+	// relief is the caller's: the result names the rules used. CN levies: urban_maintenance_city,
+	// urban_maintenance_county_town, urban_maintenance_other (城市维护建设税 of a payer located in
+	// a city district, in a county seat or town, elsewhere, from 2021-09-01; which applies is the
+	// caller's, the province sets the places), education (教育费附加, from 2005-10-01). CN reliefs:
+	// small_business (halving for small-scale VAT taxpayers, small low-profit enterprises and individual
+	// businesses, 财政部 税务总局公告 2023年第12号, 2023-01-01 to 2027-12-31).
+	//
+	// POST /levies
+	CalculateLevies(ctx context.Context, request *LevyRequest) (*CalculateLeviesOK, error)
 	// CalculateVat invokes calculateVat operation.
 	//
 	// An item is a document (an invoice, a receipt) dated date, its lines each an amount of a category,
@@ -216,6 +232,99 @@ func (c *Client) sendAssessIncomeTax(ctx context.Context, request *AnnualRequest
 
 	stage = "DecodeResponse"
 	result, err := decodeAssessIncomeTaxResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// CalculateLevies invokes calculateLevies operation.
+//
+// Amount is base times the rate of levy in force on date, in region when the country sets the levy per
+// region, less the share of each relief the caller declares that applies to the levy, rounded to the
+// cent half away from zero once. base is the amount the levy is charged on, which the caller works out
+// (for CN 城市维护建设税 and 教育费附加, the value added and consumption tax actually
+// paid, 中华人民共和国城市维护建设税法 第二条). Whether the payer qualifies for a
+// relief is the caller's: the result names the rules used. CN levies: urban_maintenance_city,
+// urban_maintenance_county_town, urban_maintenance_other (城市维护建设税 of a payer located in
+// a city district, in a county seat or town, elsewhere, from 2021-09-01; which applies is the
+// caller's, the province sets the places), education (教育费附加, from 2005-10-01). CN reliefs:
+// small_business (halving for small-scale VAT taxpayers, small low-profit enterprises and individual
+// businesses, 财政部 税务总局公告 2023年第12号, 2023-01-01 to 2027-12-31).
+//
+// POST /levies
+func (c *Client) CalculateLevies(ctx context.Context, request *LevyRequest) (*CalculateLeviesOK, error) {
+	res, err := c.sendCalculateLevies(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendCalculateLevies(ctx context.Context, request *LevyRequest) (res *CalculateLeviesOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("calculateLevies"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/levies"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, CalculateLeviesOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/levies"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeCalculateLeviesRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeCalculateLeviesResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}

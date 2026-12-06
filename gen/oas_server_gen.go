@@ -21,6 +21,22 @@ type Handler interface {
 	//
 	// POST /income-tax/annual
 	AssessIncomeTax(ctx context.Context, req *AnnualRequest) (*AssessIncomeTaxOK, error)
+	// CalculateLevies implements calculateLevies operation.
+	//
+	// Amount is base times the rate of levy in force on date, in region when the country sets the levy per
+	// region, less the share of each relief the caller declares that applies to the levy, rounded to the
+	// cent half away from zero once. base is the amount the levy is charged on, which the caller works out
+	// (for CN 城市维护建设税 and 教育费附加, the value added and consumption tax actually
+	// paid, 中华人民共和国城市维护建设税法 第二条). Whether the payer qualifies for a
+	// relief is the caller's: the result names the rules used. CN levies: urban_maintenance_city,
+	// urban_maintenance_county_town, urban_maintenance_other (城市维护建设税 of a payer located in
+	// a city district, in a county seat or town, elsewhere, from 2021-09-01; which applies is the
+	// caller's, the province sets the places), education (教育费附加, from 2005-10-01). CN reliefs:
+	// small_business (halving for small-scale VAT taxpayers, small low-profit enterprises and individual
+	// businesses, 财政部 税务总局公告 2023年第12号, 2023-01-01 to 2027-12-31).
+	//
+	// POST /levies
+	CalculateLevies(ctx context.Context, req *LevyRequest) (*CalculateLeviesOK, error)
 	// CalculateVat implements calculateVat operation.
 	//
 	// An item is a document (an invoice, a receipt) dated date, its lines each an amount of a category,

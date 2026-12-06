@@ -93,7 +93,25 @@ functions:
         - {name: openfisca-core, project: https://github.com/openfisca/openfisca-core, version: 46.1.1, lang: python, license: AGPL-3.0-or-later, fit: {extras: 规则引擎与按日期的参数, coverage: 没有中国的国家包（有法国、突尼斯、塞内加尔等）, released: "2026-11-30", commits: 100, license_use: none, deploy: Python 包, vulns: none}, why: 只是规则引擎，没有中国的规则；AGPL 不能放进项目}
         - {name: policyengine-core, project: https://github.com/PolicyEngine/policyengine-core, version: 3.43.0, lang: python, license: AGPL-3.0, fit: {extras: OpenFisca 的分支, coverage: 美国、英国、加拿大等，没有中国, released: "2026-12-04", commits: 100, license_use: none, deploy: Python 包, vulns: none}, why: 没有中国的规则；AGPL}
   "社会保险与住房公积金类缴费：按国家与地区的基数与比例": []
-  "各种法定规费（按国家与地区）": []
+  "各种法定规费（按国家与地区）":
+    - part: 中国城市维护建设税与教育费附加
+      status: 进行中
+      country: CN
+      data: [taxrules]
+      note: 以实际缴纳的增值税、消费税为基数（调用方算出）的附加：城市维护建设税按纳税人所在地 7%、5%、1%（中华人民共和国城市维护建设税法 第四条，2021-09-01 起；所在地属于哪一档由调用方定），教育费附加 3%（国务院令第448号，2005-10-01 起）；调用方声明的减免（财政部 税务总局公告2023年第12号 第二条的减半，2023–2027 年）。金额 = 基数 × 税率 × 保留的比例，四舍五入到分一次。地方教育附加按省定，还没有转录。比的是税率与减免是否按日期取对、舍入是否对、是否带出处
+      refs: [{title: 中华人民共和国城市维护建设税法, url: https://fgk.chinatax.gov.cn/zcfgk/c100009/c5193055/content.html}, {title: 国务院令第448号, url: https://www.gov.cn/gongbao/content/2005/content_91662.htm}, {title: 财政部 税务总局公告2023年第12号, url: https://www.gov.cn/zhengce/zhengceku/202308/content_6896379.htm}]
+      search:
+        standard: [电子税务局]
+        complete: none
+        used: none
+        best: {go: none, rust: none, c_cpp: none, python: none, java: none, javascript: none}
+        new: none
+        sources: [pkg.go.dev, crates.io, PyPI, Maven Central, npm, GitHub, chinatax.gov.cn, kb知识库]
+      data_sources: [{for: CN, title: 中华人民共和国城市维护建设税法、国务院令第448号与财政部 税务总局公告2023年第12号（存档在 data/taxrules/sources）, url: https://fgk.chinatax.gov.cn/zcfgk/c100009/c5193055/content.html}]
+      no_reference: 没有可调用的实现：官方的计算只在电子税务局的申报里；GitHub 与各包索引上搜“城市维护建设税”“教育费附加”只有财税文章与表格模板。用例的期望值由独立的 Decimal 实现核对
+      candidates:
+        - {own: true, lang: go, cases: 14/14}
+        - {name: 电子税务局, project: https://etax.chinatax.gov.cn/, lang: none, license: proprietary, fit: {extras: 附加税费的申报, coverage: 中国, released: none, commits: 0, license_use: none, deploy: 国家税务总局的网站，没有可调用的接口与可下载的实现, vulns: none}, why: 官方的计算只在申报的网站里，不能调用}
   "增值税或销售税、印花税、企业所得税预缴（按国家与地区）":
     - part: 中国增值税计算
       status: 进行中

@@ -21,6 +21,15 @@ func TestSpellings(t *testing.T) {
 			t.Errorf("spellings(12450.5) lacks %s: %v", want, got)
 		}
 	}
+	if !slices.Contains(spellings("50"), "减半") {
+		t.Errorf("spellings(50) lacks 减半: %v", spellings("50"))
+	}
+}
+
+func TestSqueezeDropsEveryKindOfSpace(t *testing.T) {
+	if got := squeeze("第四条\u2002城市\u00a0维护\u3000建设 税\n"); got != "第四条城市维护建设税" {
+		t.Errorf("squeeze = %q", got)
+	}
 }
 
 func TestMistypedNumberFailsTheBuild(t *testing.T) {

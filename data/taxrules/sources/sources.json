@@ -1,5 +1,11 @@
 [
  {
+  "file": "cn-2005-448.html",
+  "url": "https://www.gov.cn/gongbao/content/2005/content_91662.htm",
+  "retrieved": "2026-12-06",
+  "sha256": "852aece6995651462cbcfdb68162b7d4160d9b642fabc584a5bfec8c34ed3596"
+ },
+ {
   "file": "cn-2016-36.html",
   "url": "https://www.gov.cn/gongbao/content/2016/content_5088782.htm",
   "retrieved": "2026-12-05",
@@ -48,6 +54,12 @@
   "sha256": "39454d098f8620f16842b5453945b887ea519c7960b77b9c7c06f7835ff58d65"
  },
  {
+  "file": "cn-2023-12.html",
+  "url": "https://www.gov.cn/zhengce/zhengceku/202308/content_6896379.htm",
+  "retrieved": "2026-12-06",
+  "sha256": "922eca2326a2eed38a8e915603cffa10968b02d0a48ddeba73116beebfc58080"
+ },
+ {
   "file": "cn-2023-19.html",
   "url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5210457/content.html",
   "retrieved": "2026-12-05",
@@ -70,6 +82,12 @@
   "url": "https://jiangsu.chinatax.gov.cn/art/2018/8/31/art_23636_1794.html",
   "retrieved": "2026-12-05",
   "sha256": "e7eaa98544bbc04bacba6ca7d7002c73da756c23368d5a1ceece7bbc23d9bc2a"
+ },
+ {
+  "file": "cn-urban-maintenance-law-2020.html",
+  "url": "https://fgk.chinatax.gov.cn/zcfgk/c100009/c5193055/content.html",
+  "retrieved": "2026-12-06",
+  "sha256": "95b4dd6e2fbf71eaef32fc55ca5e690504d9ba31ed17822683272a436a485ffb"
  },
  {
   "file": "cn-vat-law-2024.html",

@@ -26,6 +26,7 @@ func main() {
 			{"assess-income-tax.json", compare.OwnAnnual},
 			{"gross-from-net.json", compare.OwnGross},
 			{"calculate-vat.json", compare.OwnVat},
+			{"calculate-levies.json", compare.OwnLevy},
 		} {
 			b, err := os.ReadFile(filepath.Join("..", "tests", "cases", f.file))
 			if err != nil {

@@ -20,9 +20,10 @@ const (
 	ProblemMissing    gen.ProblemCode = "missing"
 	ProblemUnused     gen.ProblemCode = "unused"
 	ProblemCategory   gen.ProblemCode = "category"
+	ProblemRelief     gen.ProblemCode = "relief"
 )
 
-var Problems = []gen.ProblemCode{ProblemAmount, ProblemDate, ProblemRange, ProblemIncomeType, ProblemMonths, ProblemMissing, ProblemUnused, ProblemCategory}
+var Problems = []gen.ProblemCode{ProblemAmount, ProblemDate, ProblemRange, ProblemIncomeType, ProblemMonths, ProblemMissing, ProblemUnused, ProblemCategory, ProblemRelief}
 
 type fields struct {
 	problems []gen.ItemProblem

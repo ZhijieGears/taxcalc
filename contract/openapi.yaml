@@ -155,6 +155,39 @@ paths:
                     type: array
                     items: {$ref: '#/components/schemas/VatResult'}
         default: {$ref: '#/components/responses/Problem'}
+  /levies:
+    post:
+      operationId: calculateLevies
+      summary: A levy charged on a base at a statutory rate, with the reliefs the caller declares
+      description: |
+        amount is base times the rate of levy in force on date, in region when the country sets the levy per region,
+        less the share of each relief the caller declares that applies to the levy, rounded to the cent half away from
+        zero once. base is the amount the levy is charged on, which the caller works out (for CN 城市维护建设税 and
+        教育费附加, the value added and consumption tax actually paid, 中华人民共和国城市维护建设税法 第二条). Whether
+        the payer qualifies for a relief is the caller's: the result names the rules used.
+        CN levies: urban_maintenance_city, urban_maintenance_county_town, urban_maintenance_other (城市维护建设税 of a
+        payer located in a city district, in a county seat or town, elsewhere, from 2021-09-01; which applies is the
+        caller's, the province sets the places), education (教育费附加, from 2005-10-01). CN reliefs: small_business
+        (halving for small-scale VAT taxpayers, small low-profit enterprises and individual businesses, 财政部 税务总局公告
+        2023年第12号, 2023-01-01 to 2027-12-31).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/LevyRequest'}
+      responses:
+        '200':
+          description: One result per item
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/LevyResult'}
+        default: {$ref: '#/components/responses/Problem'}
 components:
   responses:
     Problem:
@@ -205,8 +238,9 @@ components:
         months: not a number of months from 1 to 12.
         missing: the field is required for this income type.
         unused: the field does not apply to this income type; it is not ignored, so that a mistake is not hidden.
-        category: not a tax category of the country.
-      x-extensible-enum: [amount, date, range, income_type, months, missing, unused, category]
+        category: not a tax category or levy of the country (in the region given).
+        relief: not a relief of the country, or one that does not apply to the levy.
+      x-extensible-enum: [amount, date, range, income_type, months, missing, unused, category, relief]
     Citation:
       type: object
       required: [title, url]
@@ -430,3 +464,39 @@ components:
         net: {$ref: '#/components/schemas/Money'}
         tax: {$ref: '#/components/schemas/Money'}
         gross: {$ref: '#/components/schemas/Money'}
+    LevyRequest:
+      type: object
+      required: [country, items]
+      properties:
+        country: {type: string, description: 'ISO 3166-1 alpha-2'}
+        items:
+          type: array
+          maxItems: 1000
+          items: {$ref: '#/components/schemas/LevyItem'}
+    LevyItem:
+      type: object
+      required: [date, levy, base]
+      properties:
+        date: {type: string, description: The date the levy falls due (YYYY-MM-DD); it picks the rules.}
+        levy: {type: string, description: The country's levy (see calculateLevies).}
+        region: {type: string, description: 'ISO 3166-2 code, for a levy the country sets per region.'}
+        base: {$ref: '#/components/schemas/Money'}
+        reliefs:
+          type: array
+          maxItems: 10
+          items: {type: string}
+          description: The reliefs the payer qualifies for (see calculateLevies).
+    LevyResult:
+      type: object
+      required: [valid, problems, rate, amount, rules, rules_version]
+      properties:
+        valid: {type: boolean}
+        problems:
+          type: array
+          items: {$ref: '#/components/schemas/ItemProblem'}
+        rate: {$ref: '#/components/schemas/Rate'}
+        amount: {$ref: '#/components/schemas/Money'}
+        rules:
+          type: array
+          items: {$ref: '#/components/schemas/RuleUsed'}
+        rules_version: {type: string}

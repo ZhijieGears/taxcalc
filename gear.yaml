@@ -8,6 +8,7 @@ operations:
   assessIncomeTax: {call: request}
   grossFromNet: {call: request}
   calculateVat: {call: request}
+  calculateLevies: {call: request}
 config:
   type: object
   additionalProperties: false
@@ -21,18 +22,18 @@ models: []
 data:
   - name: taxrules-country-CN
     format: 1
-    version: "2026.12.05"
-    release: https://github.com/ZhijieGears/taxcalc/releases/download/data/taxrules/2026.12.05/taxrules-country-CN.gpk
-    size: 9009
-    sha256: e8a17826a5efe09b0fa3ca1282d3e529d87dbc6224ae6de40bb3e68f4370f923
+    version: "2026.12.06"
+    release: https://github.com/ZhijieGears/taxcalc/releases/download/data/taxrules/2026.12.06/taxrules-country-CN.gpk
+    size: 10682
+    sha256: 257582329741c27b999da6a56594664b25dbb24e6c22dbaa5ddc4a052271efc2
     license: public domain
     attribution: ""
   - name: taxrules-country-ES
     format: 1
-    version: "2026.12.05"
-    release: https://github.com/ZhijieGears/taxcalc/releases/download/data/taxrules/2026.12.05/taxrules-country-ES.gpk
+    version: "2026.12.06"
+    release: https://github.com/ZhijieGears/taxcalc/releases/download/data/taxrules/2026.12.06/taxrules-country-ES.gpk
     size: 775
-    sha256: 8f35a42d350c0757d787811500f5da4b1e6a37d184b77fda08634c70a2082d7d
+    sha256: 1f4d79a9265d76a85b407060546272e262c92f867b177d04dce237122a0f8c76
     attribution: ""
     license: public domain
 provided: []

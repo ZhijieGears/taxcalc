@@ -157,3 +157,11 @@ func (g *Gear) CalculateVat(_ context.Context, req *gen.VatRequest) (*gen.Calcul
 	mode := req.Rounding.Or(gen.VatRoundingDocument)
 	return &gen.CalculateVatOK{Results: each(req.Items, func(it gen.VatItem) gen.VatResult { return calc(r, mode, it) })}, nil
 }
+
+func (g *Gear) CalculateLevies(_ context.Context, req *gen.LevyRequest) (*gen.CalculateLeviesOK, error) {
+	r, calc, err := country(g, req.Country, ops.Levy)
+	if err != nil {
+		return nil, err
+	}
+	return &gen.CalculateLeviesOK{Results: each(req.Items, func(it gen.LevyItem) gen.LevyResult { return calc(r, it) })}, nil
+}

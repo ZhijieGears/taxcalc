@@ -14,6 +14,7 @@ import (
 	"strconv"
 	"strings"
 	"time"
+	"unicode"
 
 	"github.com/ZhijieGears/gearkit/go/datapack"
 	"github.com/ZhijieGears/gearkit/go/datapack/build"
@@ -224,13 +225,16 @@ func numbers(v any) []string {
 // spellings gives the ways a source may write a number: with or without thousands separators (comma, full stop or
 // space) and with a decimal point or a decimal comma, trailing zeros of the decimals added up to two; whole numbers
 // also in Chinese numerals (四千, 三万六千) and in ten thousands (6万), as 国家税务总局公告2018年第61号 and
-// 国家税务总局公告2020年第19号 write them.
+// 国家税务总局公告2020年第19号 write them; a share of 50 also as 减半 (halved), as 财政部 税务总局公告2023年第12号 writes it.
 func spellings(n string) []string {
 	n = strings.TrimPrefix(n, "-")
 	whole, frac, _ := strings.Cut(n, ".")
 	var out []string
 	if i, err := strconv.Atoi(whole); err == nil && frac == "" {
 		out = append(out, chinese(i))
+		if i == 50 {
+			out = append(out, "减半")
+		}
 		if i%10000 == 0 {
 			out = append(out, strconv.Itoa(i/10000)+"万")
 		}
@@ -353,8 +357,7 @@ func stripTags(s string) string {
 
 func squeeze(s string) string {
 	return strings.Map(func(r rune) rune {
-		switch r {
-		case ' ', '\t', '\n', '\r', ' ', '　':
+		if unicode.IsSpace(r) {
 			return -1
 		}
 		return r

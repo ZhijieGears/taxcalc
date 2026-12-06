@@ -7,6 +7,10 @@ package data
 // 第十五条 and 第十六条, lowered by 财税〔2018〕32号 (2018-05-01) and 公告2019年第39号 (2019-04-01), then those of
 // 中华人民共和国增值税法 第十条 and 第十一条 (2026-01-01); 17% before 2018-05-01 is not transcribed. The 1% of
 // 公告2023年第19号 for small-scale taxpayers starts in 2024: 2023 fell under 公告2023年第1号, not transcribed.
+// Levies on the value added and consumption tax paid: 城市维护建设税 by 中华人民共和国城市维护建设税法 第四条 (from
+// 2021-09-01; the 1985 regulations before it are not transcribed), 教育费附加 by 国务院令第448号 (from 2005-10-01),
+// and their halving for small-scale taxpayers, small low-profit enterprises and individual businesses by 公告2023年第12号
+// 第二条. 地方教育附加 is set by each province and not transcribed.
 var cnRules = countryRules{
 	sources: []source{
 		{"cn-iit-law-2018.html", "https://jiangsu.chinatax.gov.cn/art/2018/8/31/art_23636_1794.html", "第六条应纳税所得额的计算", "中华人民共和国个人所得税法（2018年修正）"},
@@ -21,6 +25,9 @@ var cnRules = countryRules{
 		{"cn-2019-39.html", "https://www.gov.cn/zhengce/zhengceku/2019-10/17/content_5441139.htm", "公告2019年第39号", "财政部 税务总局 海关总署关于深化增值税改革有关政策的公告（财政部 税务总局 海关总署公告2019年第39号）"},
 		{"cn-2023-19.html", "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5210457/content.html", "公告2023年第19号", "财政部 税务总局关于增值税小规模纳税人减免增值税政策的公告（财政部 税务总局公告2023年第19号）"},
 		{"cn-vat-law-2024.html", "https://www.gov.cn/yaowen/liebiao/202412/content_6994557.htm", "自2026年1月1日起施行", "中华人民共和国增值税法（2024年）"},
+		{"cn-urban-maintenance-law-2020.html", "https://fgk.chinatax.gov.cn/zcfgk/c100009/c5193055/content.html", "第四条城市维护建设税税率如下", "中华人民共和国城市维护建设税法"},
+		{"cn-2005-448.html", "https://www.gov.cn/gongbao/content/2005/content_91662.htm", "国务院令第448号", "国务院关于修改《征收教育费附加的暂行规定》的决定（国务院令第448号）"},
+		{"cn-2023-12.html", "https://www.gov.cn/zhengce/zhengceku/202308/content_6896379.htm", "公告2023年第12号", "财政部 税务总局关于进一步支持小微企业和个体工商户发展有关税费政策的公告（财政部 税务总局公告2023年第12号）"},
 		{"cn-2025-57.html", "https://www.gov.cn/zhengce/202502/content_7006605.htm", "国家税务总局令第57号", "个人所得税综合所得汇算清缴管理办法（国家税务总局令第57号）"},
 	},
 	rules: `
@@ -50,5 +57,10 @@ vat.zero - 2026-01-01 - cn-vat-law-2024.html {"rate":"0"}
 vat.small_scale - 2016-05-01 2026-01-01 cn-2016-36.html {"rate":"3"}
 vat.small_scale - 2026-01-01 - cn-vat-law-2024.html {"rate":"3"}
 vat.small_scale_reduced - 2024-01-01 2028-01-01 cn-2023-19.html {"rate":"1"}
+levy.urban_maintenance_city - 2021-09-01 - cn-urban-maintenance-law-2020.html {"rate":"7"}
+levy.urban_maintenance_county_town - 2021-09-01 - cn-urban-maintenance-law-2020.html {"rate":"5"}
+levy.urban_maintenance_other - 2021-09-01 - cn-urban-maintenance-law-2020.html {"rate":"1"}
+levy.education - 2005-10-01 - cn-2005-448.html {"rate":"3"}
+relief.small_business - 2023-01-01 2028-01-01 cn-2023-12.html {"share":"50","levies":["urban_maintenance_city","urban_maintenance_county_town","urban_maintenance_other","education","local_education"]}
 `,
 }

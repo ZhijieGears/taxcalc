@@ -303,6 +303,20 @@ func (s *AssessIncomeTaxOK) SetResults(val []AnnualResult) {
 	s.Results = val
 }
 
+type CalculateLeviesOK struct {
+	Results []LevyResult `json:"results"`
+}
+
+// GetResults returns the value of Results.
+func (s *CalculateLeviesOK) GetResults() []LevyResult {
+	return s.Results
+}
+
+// SetResults sets the value of Results.
+func (s *CalculateLeviesOK) SetResults(val []LevyResult) {
+	s.Results = val
+}
+
 type CalculateVatOK struct {
 	Results []VatResult `json:"results"`
 }
@@ -639,6 +653,166 @@ func (s *ItemProblem) SetCode(val ProblemCode) {
 // SetField sets the value of Field.
 func (s *ItemProblem) SetField(val string) {
 	s.Field = val
+}
+
+// Ref: #/components/schemas/LevyItem
+type LevyItem struct {
+	// The date the levy falls due (YYYY-MM-DD); it picks the rules.
+	Date string `json:"date"`
+	// The country's levy (see calculateLevies).
+	Levy string `json:"levy"`
+	// ISO 3166-2 code, for a levy the country sets per region.
+	Region OptString `json:"region"`
+	Base   Money     `json:"base"`
+	// The reliefs the payer qualifies for (see calculateLevies).
+	Reliefs []string `json:"reliefs"`
+}
+
+// GetDate returns the value of Date.
+func (s *LevyItem) GetDate() string {
+	return s.Date
+}
+
+// GetLevy returns the value of Levy.
+func (s *LevyItem) GetLevy() string {
+	return s.Levy
+}
+
+// GetRegion returns the value of Region.
+func (s *LevyItem) GetRegion() OptString {
+	return s.Region
+}
+
+// GetBase returns the value of Base.
+func (s *LevyItem) GetBase() Money {
+	return s.Base
+}
+
+// GetReliefs returns the value of Reliefs.
+func (s *LevyItem) GetReliefs() []string {
+	return s.Reliefs
+}
+
+// SetDate sets the value of Date.
+func (s *LevyItem) SetDate(val string) {
+	s.Date = val
+}
+
+// SetLevy sets the value of Levy.
+func (s *LevyItem) SetLevy(val string) {
+	s.Levy = val
+}
+
+// SetRegion sets the value of Region.
+func (s *LevyItem) SetRegion(val OptString) {
+	s.Region = val
+}
+
+// SetBase sets the value of Base.
+func (s *LevyItem) SetBase(val Money) {
+	s.Base = val
+}
+
+// SetReliefs sets the value of Reliefs.
+func (s *LevyItem) SetReliefs(val []string) {
+	s.Reliefs = val
+}
+
+// Ref: #/components/schemas/LevyRequest
+type LevyRequest struct {
+	// ISO 3166-1 alpha-2.
+	Country string     `json:"country"`
+	Items   []LevyItem `json:"items"`
+}
+
+// GetCountry returns the value of Country.
+func (s *LevyRequest) GetCountry() string {
+	return s.Country
+}
+
+// GetItems returns the value of Items.
+func (s *LevyRequest) GetItems() []LevyItem {
+	return s.Items
+}
+
+// SetCountry sets the value of Country.
+func (s *LevyRequest) SetCountry(val string) {
+	s.Country = val
+}
+
+// SetItems sets the value of Items.
+func (s *LevyRequest) SetItems(val []LevyItem) {
+	s.Items = val
+}
+
+// Ref: #/components/schemas/LevyResult
+type LevyResult struct {
+	Valid        bool          `json:"valid"`
+	Problems     []ItemProblem `json:"problems"`
+	Rate         Rate          `json:"rate"`
+	Amount       Money         `json:"amount"`
+	Rules        []RuleUsed    `json:"rules"`
+	RulesVersion string        `json:"rules_version"`
+}
+
+// GetValid returns the value of Valid.
+func (s *LevyResult) GetValid() bool {
+	return s.Valid
+}
+
+// GetProblems returns the value of Problems.
+func (s *LevyResult) GetProblems() []ItemProblem {
+	return s.Problems
+}
+
+// GetRate returns the value of Rate.
+func (s *LevyResult) GetRate() Rate {
+	return s.Rate
+}
+
+// GetAmount returns the value of Amount.
+func (s *LevyResult) GetAmount() Money {
+	return s.Amount
+}
+
+// GetRules returns the value of Rules.
+func (s *LevyResult) GetRules() []RuleUsed {
+	return s.Rules
+}
+
+// GetRulesVersion returns the value of RulesVersion.
+func (s *LevyResult) GetRulesVersion() string {
+	return s.RulesVersion
+}
+
+// SetValid sets the value of Valid.
+func (s *LevyResult) SetValid(val bool) {
+	s.Valid = val
+}
+
+// SetProblems sets the value of Problems.
+func (s *LevyResult) SetProblems(val []ItemProblem) {
+	s.Problems = val
+}
+
+// SetRate sets the value of Rate.
+func (s *LevyResult) SetRate(val Rate) {
+	s.Rate = val
+}
+
+// SetAmount sets the value of Amount.
+func (s *LevyResult) SetAmount(val Money) {
+	s.Amount = val
+}
+
+// SetRules sets the value of Rules.
+func (s *LevyResult) SetRules(val []RuleUsed) {
+	s.Rules = val
+}
+
+// SetRulesVersion sets the value of RulesVersion.
+func (s *LevyResult) SetRulesVersion(val string) {
+	s.RulesVersion = val
 }
 
 type Money string

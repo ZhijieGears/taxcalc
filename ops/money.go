@@ -3,6 +3,7 @@ package ops
 import (
 	"errors"
 	"math"
+	"math/big"
 	"math/bits"
 	"strconv"
 	"strings"
@@ -151,4 +152,25 @@ func (a Dec) format(places int) string {
 	}
 	frac := strconv.FormatInt(n%unit+unit, 10)[1:]
 	return sign + strconv.FormatInt(n/unit, 10) + "." + frac[:places]
+}
+
+func pctPctCents(a, p, q Dec) (Dec, error) {
+	n := new(big.Int).Mul(big.NewInt(int64(a)), big.NewInt(int64(p)))
+	n.Mul(n, big.NewInt(int64(q)))
+	d := new(big.Int).Exp(big.NewInt(unit), big.NewInt(3), nil)
+	d.Mul(d, big.NewInt(100))
+	neg := n.Sign() < 0
+	n.Abs(n)
+	c, r := new(big.Int).QuoRem(n, d, new(big.Int))
+	if r.Lsh(r, 1).Cmp(d) >= 0 {
+		c.Add(c, big.NewInt(1))
+	}
+	if neg {
+		c.Neg(c)
+	}
+	c.Mul(c, big.NewInt(unit/100))
+	if !c.IsInt64() {
+		return 0, errRange
+	}
+	return Dec(c.Int64()), nil
 }

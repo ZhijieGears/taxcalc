@@ -101,6 +101,7 @@ var batch = map[string]struct {
 	"assessIncomeTax":   {"items", []string{"item"}},
 	"grossFromNet":      {"items", []string{"item"}},
 	"calculateVat":      {"items", []string{"item"}},
+	"calculateLevies":   {"items", []string{"item"}},
 }
 
 func item(c map[string]any, keys []string) any {
