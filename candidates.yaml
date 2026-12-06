@@ -1,5 +1,10 @@
 # The record of launchpad docs/platform/gears.md section 2.3, in the fields of devkit's README (candidates.yaml).
 lang: go
+load:
+  all: {ns: [1084559], mem: [105568]}
+  units:
+    - {unit: taxrules-country-CN, ns: [375621], cpu: [448000], mem: [77984]}
+    - {unit: taxrules-country-ES, ns: [374732], cpu: [450000], mem: [58056]}
 functions:
   "个人所得税：按国家的代扣与年度计算；由税后反算税前":
     - part: 中国个人所得税预扣预缴
