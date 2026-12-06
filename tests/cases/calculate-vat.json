@@ -1559,6 +1559,360 @@
   },
   {
    "params": {
+    "country": "ES"
+   },
+   "item": {
+    "date": "2025-06-30",
+    "includes_tax": true,
+    "lines": [
+     {
+      "category": "general",
+      "amount": "10.00"
+     },
+     {
+      "category": "general",
+      "amount": "10.01"
+     }
+    ]
+   },
+   "note": "tipo general 21%，含税的两行先加总再算税：20.01 × 21 ÷ 121 = 3.4728… 舍入为 3.47",
+   "valid": true,
+   "problems": [],
+   "rounding": "document",
+   "lines": [
+    {
+     "rate": "21",
+     "net": "",
+     "tax": "",
+     "gross": ""
+    },
+    {
+     "rate": "21",
+     "net": "",
+     "tax": "",
+     "gross": ""
+    }
+   ],
+   "by_rate": [
+    {
+     "rate": "21",
+     "net": "16.54",
+     "tax": "3.47",
+     "gross": "20.01"
+    }
+   ],
+   "net": "16.54",
+   "tax": "3.47",
+   "gross": "20.01",
+   "rules": [
+    {
+     "rule": "vat.general",
+     "region": "",
+     "valid_from": "2012-09-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "Real Decreto-ley 20/2012, de 13 de julio, artículo 23 (BOE-A-2012-9364)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2012-9364"
+      }
+     ]
+    }
+   ],
+   "rules_version": "2026.12.06.2"
+  },
+  {
+   "params": {
+    "country": "ES"
+   },
+   "item": {
+    "date": "2025-06-30",
+    "includes_tax": false,
+    "lines": [
+     {
+      "category": "reduced",
+      "amount": "0.05"
+     }
+    ]
+   },
+   "note": "舍入的半分向远离零的方向进：0.05 × 10% = 0.005 舍入为 0.01",
+   "valid": true,
+   "problems": [],
+   "rounding": "document",
+   "lines": [
+    {
+     "rate": "10",
+     "net": "",
+     "tax": "",
+     "gross": ""
+    }
+   ],
+   "by_rate": [
+    {
+     "rate": "10",
+     "net": "0.05",
+     "tax": "0.01",
+     "gross": "0.06"
+    }
+   ],
+   "net": "0.05",
+   "tax": "0.01",
+   "gross": "0.06",
+   "rules": [
+    {
+     "rule": "vat.reduced",
+     "region": "",
+     "valid_from": "2012-09-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "Real Decreto-ley 20/2012, de 13 de julio, artículo 23 (BOE-A-2012-9364)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2012-9364"
+      }
+     ]
+    }
+   ],
+   "rules_version": "2026.12.06.2"
+  },
+  {
+   "params": {
+    "country": "ES"
+   },
+   "item": {
+    "date": "2025-06-30",
+    "includes_tax": false,
+    "lines": [
+     {
+      "category": "general",
+      "amount": "10.10"
+     },
+     {
+      "category": "reduced",
+      "amount": "5.55"
+     },
+     {
+      "category": "super_reduced",
+      "amount": "3.33"
+     },
+     {
+      "category": "general",
+      "amount": "0.05"
+     }
+    ]
+   },
+   "note": "三种税率的不含税单据，按税率出现的先后分组（整张单据）",
+   "valid": true,
+   "problems": [],
+   "rounding": "document",
+   "lines": [
+    {
+     "rate": "21",
+     "net": "",
+     "tax": "",
+     "gross": ""
+    },
+    {
+     "rate": "10",
+     "net": "",
+     "tax": "",
+     "gross": ""
+    },
+    {
+     "rate": "4",
+     "net": "",
+     "tax": "",
+     "gross": ""
+    },
+    {
+     "rate": "21",
+     "net": "",
+     "tax": "",
+     "gross": ""
+    }
+   ],
+   "by_rate": [
+    {
+     "rate": "21",
+     "net": "10.15",
+     "tax": "2.13",
+     "gross": "12.28"
+    },
+    {
+     "rate": "10",
+     "net": "5.55",
+     "tax": "0.56",
+     "gross": "6.11"
+    },
+    {
+     "rate": "4",
+     "net": "3.33",
+     "tax": "0.13",
+     "gross": "3.46"
+    }
+   ],
+   "net": "19.03",
+   "tax": "2.82",
+   "gross": "21.85",
+   "rules": [
+    {
+     "rule": "vat.general",
+     "region": "",
+     "valid_from": "2012-09-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "Real Decreto-ley 20/2012, de 13 de julio, artículo 23 (BOE-A-2012-9364)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2012-9364"
+      }
+     ]
+    },
+    {
+     "rule": "vat.reduced",
+     "region": "",
+     "valid_from": "2012-09-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "Real Decreto-ley 20/2012, de 13 de julio, artículo 23 (BOE-A-2012-9364)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2012-9364"
+      }
+     ]
+    },
+    {
+     "rule": "vat.super_reduced",
+     "region": "",
+     "valid_from": "2012-09-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "Real Decreto-ley 20/2012, de 13 de julio, artículo 23 (BOE-A-2012-9364)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2012-9364"
+      }
+     ]
+    }
+   ],
+   "rules_version": "2026.12.06.2"
+  },
+  {
+   "params": {
+    "country": "ES"
+   },
+   "item": {
+    "date": "2025-06-30",
+    "includes_tax": true,
+    "lines": [
+     {
+      "category": "general",
+      "amount": "12.10"
+     },
+     {
+      "category": "reduced",
+      "amount": "11.00"
+     },
+     {
+      "category": "super_reduced",
+      "amount": "10.40"
+     },
+     {
+      "category": "general",
+      "amount": "0.99"
+     }
+    ]
+   },
+   "note": "三种税率的含税单据（整张单据）",
+   "valid": true,
+   "problems": [],
+   "rounding": "document",
+   "lines": [
+    {
+     "rate": "21",
+     "net": "",
+     "tax": "",
+     "gross": ""
+    },
+    {
+     "rate": "10",
+     "net": "",
+     "tax": "",
+     "gross": ""
+    },
+    {
+     "rate": "4",
+     "net": "",
+     "tax": "",
+     "gross": ""
+    },
+    {
+     "rate": "21",
+     "net": "",
+     "tax": "",
+     "gross": ""
+    }
+   ],
+   "by_rate": [
+    {
+     "rate": "21",
+     "net": "10.82",
+     "tax": "2.27",
+     "gross": "13.09"
+    },
+    {
+     "rate": "10",
+     "net": "10.00",
+     "tax": "1.00",
+     "gross": "11.00"
+    },
+    {
+     "rate": "4",
+     "net": "10.00",
+     "tax": "0.40",
+     "gross": "10.40"
+    }
+   ],
+   "net": "30.82",
+   "tax": "3.67",
+   "gross": "34.49",
+   "rules": [
+    {
+     "rule": "vat.general",
+     "region": "",
+     "valid_from": "2012-09-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "Real Decreto-ley 20/2012, de 13 de julio, artículo 23 (BOE-A-2012-9364)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2012-9364"
+      }
+     ]
+    },
+    {
+     "rule": "vat.reduced",
+     "region": "",
+     "valid_from": "2012-09-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "Real Decreto-ley 20/2012, de 13 de julio, artículo 23 (BOE-A-2012-9364)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2012-9364"
+      }
+     ]
+    },
+    {
+     "rule": "vat.super_reduced",
+     "region": "",
+     "valid_from": "2012-09-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "Real Decreto-ley 20/2012, de 13 de julio, artículo 23 (BOE-A-2012-9364)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2012-9364"
+      }
+     ]
+    }
+   ],
+   "rules_version": "2026.12.06.2"
+  },
+  {
+   "params": {
     "country": "ES",
     "rounding": "line"
    },
@@ -1637,6 +1991,190 @@
    "net": "0.22",
    "tax": "0.02",
    "gross": "0.24",
+   "rules": [
+    {
+     "rule": "vat.general",
+     "region": "",
+     "valid_from": "2012-09-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "Real Decreto-ley 20/2012, de 13 de julio, artículo 23 (BOE-A-2012-9364)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2012-9364"
+      }
+     ]
+    },
+    {
+     "rule": "vat.reduced",
+     "region": "",
+     "valid_from": "2012-09-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "Real Decreto-ley 20/2012, de 13 de julio, artículo 23 (BOE-A-2012-9364)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2012-9364"
+      }
+     ]
+    },
+    {
+     "rule": "vat.super_reduced",
+     "region": "",
+     "valid_from": "2012-09-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "Real Decreto-ley 20/2012, de 13 de julio, artículo 23 (BOE-A-2012-9364)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2012-9364"
+      }
+     ]
+    }
+   ],
+   "rules_version": "2026.12.06.2"
+  },
+  {
+   "params": {
+    "country": "ES",
+    "rounding": "line"
+   },
+   "item": {
+    "date": "2025-06-30",
+    "includes_tax": true,
+    "lines": [
+     {
+      "category": "general",
+      "amount": "10.00"
+     },
+     {
+      "category": "general",
+      "amount": "10.01"
+     }
+    ]
+   },
+   "note": "同样两行逐行：10.00 → 1.74，10.01 → 1.74，合计 3.48，与整张单据的 3.47 不同",
+   "valid": true,
+   "problems": [],
+   "rounding": "line",
+   "lines": [
+    {
+     "rate": "21",
+     "net": "8.26",
+     "tax": "1.74",
+     "gross": "10.00"
+    },
+    {
+     "rate": "21",
+     "net": "8.27",
+     "tax": "1.74",
+     "gross": "10.01"
+    }
+   ],
+   "by_rate": [
+    {
+     "rate": "21",
+     "net": "16.53",
+     "tax": "3.48",
+     "gross": "20.01"
+    }
+   ],
+   "net": "16.53",
+   "tax": "3.48",
+   "gross": "20.01",
+   "rules": [
+    {
+     "rule": "vat.general",
+     "region": "",
+     "valid_from": "2012-09-01",
+     "valid_until": "",
+     "sources": [
+      {
+       "title": "Real Decreto-ley 20/2012, de 13 de julio, artículo 23 (BOE-A-2012-9364)",
+       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2012-9364"
+      }
+     ]
+    }
+   ],
+   "rules_version": "2026.12.06.2"
+  },
+  {
+   "params": {
+    "country": "ES",
+    "rounding": "line"
+   },
+   "item": {
+    "date": "2025-06-30",
+    "includes_tax": true,
+    "lines": [
+     {
+      "category": "general",
+      "amount": "12.10"
+     },
+     {
+      "category": "reduced",
+      "amount": "11.00"
+     },
+     {
+      "category": "super_reduced",
+      "amount": "10.40"
+     },
+     {
+      "category": "general",
+      "amount": "0.99"
+     }
+    ]
+   },
+   "note": "同一张含税单据逐行舍入",
+   "valid": true,
+   "problems": [],
+   "rounding": "line",
+   "lines": [
+    {
+     "rate": "21",
+     "net": "10.00",
+     "tax": "2.10",
+     "gross": "12.10"
+    },
+    {
+     "rate": "10",
+     "net": "10.00",
+     "tax": "1.00",
+     "gross": "11.00"
+    },
+    {
+     "rate": "4",
+     "net": "10.00",
+     "tax": "0.40",
+     "gross": "10.40"
+    },
+    {
+     "rate": "21",
+     "net": "0.82",
+     "tax": "0.17",
+     "gross": "0.99"
+    }
+   ],
+   "by_rate": [
+    {
+     "rate": "21",
+     "net": "10.82",
+     "tax": "2.27",
+     "gross": "13.09"
+    },
+    {
+     "rate": "10",
+     "net": "10.00",
+     "tax": "1.00",
+     "gross": "11.00"
+    },
+    {
+     "rate": "4",
+     "net": "10.00",
+     "tax": "0.40",
+     "gross": "10.40"
+    }
+   ],
+   "net": "30.82",
+   "tax": "3.67",
+   "gross": "34.49",
    "rules": [
     {
      "rule": "vat.general",

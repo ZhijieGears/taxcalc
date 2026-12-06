@@ -36,7 +36,13 @@
 
 每个部分都选自己写的实现：中国的个人所得税三部分（预扣预缴、年度汇算、由税后反算税前）找到的现成实现都只带当年一套规则、不注出处，多数没有许可证或停止维护，唯一较新的 npm 包 china-iit-engine 用浮点、按元舍入、全年一次性奖金用错了税率表、只有一年的规则，明显落后；增值税（中国、西班牙）找到的都只是税率数据，不计算，多数只有当前一套税率，带历史的 ibericode/vat-rates 缺西班牙 2012 年以前的税率；城市维护建设税与教育费附加、印花税、企业所得税预缴没有可调用的实现（只有电子税务局的申报）；西班牙的社会保险缴费只有一个生成报表的脚本与一个没有许可证的项目。没有能当参照的实现，用例的期望值由独立的 Decimal 实现与官方例题核对。每项约 1–2 µs（由税后反算税前约 31 µs，要逐档求解），读数与理由见 `candidates.yaml`。
 
-用 devkit 的 `gearbench` 量（用法与 `bench/` 的约定见 devkit 的 README），原始输出在 `bench/results/`。`bench/compare/parts.go` 列出每个部分的用例与 Go 的对比程序跑的候选（还在竞争、有的用例不过的写 `Same: true`；用例要靠程序生成的——太大不便提交，或由参数造出来——写 `Generate`，生成的接在文件里的用例之后；结果不能按 JSON 原样比的——像素、有损编码——写 `Check`，代替原样比较），别的语言按原生方式量的候选列在 `bench/native.yaml`。
+用 devkit 的 `gearbench` 量（用法与 `bench/` 的约定见 devkit 的 README），原始输出在 `bench/results/`；报“可以测了”之前跑 `gearbench -check <部分名>…`。`bench/` 的分工：
+
+- `bench/cases`：每个部分的用例，`Sources[<部分名>] = cases.Source{…}`：`File` 是 `tests/cases/` 下的文件，`Select` 从中挑；要靠程序生成的（太大不便提交，或由参数造出来）写 `Generate`，接在选出的之后，只用生成的时不写 `File`。
+- `bench/adapt/<候选>`：每个候选怎样调，`Prepare(用例) 输入` 与 `Run(输入) 结果`。把用例变成候选要的输入（编码、组请求、建对象）都放在 `Prepare` 里：每个用例只做一次、在计时之外，计时的只有 `Run`；不要在 `Run` 里再按用例内容找缓存。
+- `bench/compare/parts.go`：每个部分的 `Part`，列出候选（`Name`、`Footprint`、它的 `Prepare` 与 `Run`；还在竞争、有的用例不过的写 `Same: true`）；结果不能按 JSON 原样比的（像素、有损编码）写 `Check`，代替原样比较。
+- `bench/footprint/<程序>/main.go`：只有一行 `measure.Run(<部分名>, <候选>.Prepare, <候选>.Run)`，`baseline` 是 `measure.Run("", nil, nil)`。`measure` 带着每个程序共有的部分（Gear 的 `gen`、读用例），所以 `baseline` 不会比候选重；测试守着每个程序都从 `measure` 起。
+- 别的语言按原生方式量的候选列在 `bench/native.yaml`。
 
 ## 版本
 

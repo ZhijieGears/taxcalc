@@ -12,15 +12,15 @@ functions:
         standard: [个税APP]
         complete: [china-iit-engine]
         used: [wb14123/tax_counter, WingkySky/TaxCalculatorWeb]
-        best: {go: [ericluj/tax, MarsBighead/individual-income-tax-calculator], rust: none, c_cpp: [caspian-yez/china-individual-income-tax-calculator], python: [Luckydajiupro/salary-engine, openfisca-core, policyengine-core], java: [yan-tu/pitax_calculator], javascript: [china-iit-engine, turbobo/netpay-calc, weante/city-salary]}
-        new: [china-iit-engine, WingkySky/TaxCalculatorWeb]
+        best: {go: [ericluj/tax, MarsBighead/individual-income-tax-calculator, vector090/tax, cxy200927099/CalcPersonalTax2019], rust: none, c_cpp: [caspian-yez/china-individual-income-tax-calculator, ctkqiang/IncomeTAX, githubforex/SalaryCalc], python: [Luckydajiupro/salary-engine, openfisca-core, policyengine-core, FinchTech-AI/income-tax-calculator, Xhelyz/winshun-labor-tax, RubiaCx/CNTaxCalculator, dandanmylady/2019_new_tax_calculator, zag0543/personal-income-tax-calculator, jarLiao/china-tax-calculator, beyondliu/personal_tax, slDeng1003/TaxCalculator, fs1862/aftertax], java: [yan-tu/pitax_calculator, zjx-io/personalTaxCalculator, zhangchaoxu/MoneyKiller], javascript: [china-iit-engine, turbobo/netpay-calc, weante/city-salary, ikiwihome/income-calc, aaa-mvc/tax-calculator, wangruofeng/tax-calc, dsh-payroll-audit, YutHelloWorld/personal-income-tax-calculator, LinBrick/income-tax-calculation, wxqee/2019-CN-PIT, Zencere/tax-calculator, DragonRollGH/TaxLevelSpy, 2i32050314-alt/labor-fee-calc]}
+        new: [china-iit-engine, WingkySky/TaxCalculatorWeb, ikiwihome/income-calc, aaa-mvc/tax-calculator, wangruofeng/tax-calc, FinchTech-AI/income-tax-calculator, Xhelyz/winshun-labor-tax, dsh-payroll-audit, RubiaCx/CNTaxCalculator, zag0543/personal-income-tax-calculator, jarLiao/china-tax-calculator, Zencere/tax-calculator, DragonRollGH/TaxLevelSpy, githubforex/SalaryCalc, 2i32050314-alt/labor-fee-calc]
         sources: [pkg.go.dev, crates.io, PyPI, Maven Central, npm, GitHub, chinatax.gov.cn, kb知识库]
       data_sources: [{for: CN, title: 中华人民共和国个人所得税法与国家税务总局、财政部的公告（存档在 data/taxrules/sources）, url: https://www.gov.cn/gongbao/content/2019/content_5386991.htm}]
       no_reference: 找到的实现都不能当参照：官方的个税APP不能调用；china-iit-engine 用浮点、按元舍入、年终奖用错税率表、只有一年的规则；其余没有许可证或停止维护、只有当年一套规则。用例的期望值由独立的 Decimal 实现与官方公布的例题核对
       rewrite: {condition: flawed, why: 现成的实现都不合用：china-iit-engine 用浮点、按元舍入、年终奖用错税率表、只有一年的规则，其余没有许可证或停止维护、只有当年一套规则，都不带出处；自己的实现按日期取转录的规则、精确小数、税额一次舍入到分，用例全过}
       candidates:
         - {own: true, lang: go, cases: 33/33, ns: [1640, 1331], cpu: [1928, 1564], alloc: [772, 772], mem: [272768], chosen: true}
-        - {name: 个税APP, project: https://etax.chinatax.gov.cn/, version: none, lang: none, license: proprietary, fit: {extras: 全部所得项目与申报, coverage: 中国, released: none, commits: 0, license_use: none, deploy: 国家税务总局的手机应用与网站，没有接口与可下载的实现, vulns: none}, why: 官方的计算只在应用与网站里，不能调用、不能下载；只能用它公布的例题当用例}
+        - {name: 个税APP, project: https://etax.chinatax.gov.cn/, version: none, lang: none, license: proprietary, fit: {extras: 全部所得项目与申报, coverage: 中国, released: none, commits: none, license_use: none, deploy: 国家税务总局的手机应用与网站，没有接口与可下载的实现, vulns: none}, why: 官方的计算只在应用与网站里，不能调用、不能下载；只能用它公布的例题当用例}
         - {name: china-iit-engine, project: https://github.com/AbigailDavised/china-iit-engine, version: 1.0.0, lang: typescript, license: MIT, fit: {extras: 六个城市的社保上下限、外籍人员的免税补贴, coverage: 中国 2026–2027 年, released: "2026-11-16", commits: 5, license_use: project, deploy: npm 包（Node），子进程或单独的服务, vulns: none}, why: 明显落后，读源码可见的缺陷：金额用浮点、税额四舍五入到元（Math.round）；全年一次性奖金用年度税率表定档与速算扣除数（奖金 50000 元得 2480，按月度税率表应为 4790）；只有 2026–2027 年的一套规则，没有劳务报酬、稿酬与特许权使用费}
         - {name: WingkySky/TaxCalculatorWeb, project: https://github.com/WingkySky/TaxCalculatorWeb, version: none, lang: javascript, license: none, fit: {extras: 三险一金、年终奖择优, coverage: 中国, released: none, commits: 78, license_use: none, deploy: 浏览器里的单页, vulns: none}, why: 没有许可证，不能放进项目也不能当蓝本；没有发布版本，只有当年一套规则}
         - {name: turbobo/netpay-calc, project: https://github.com/turbobo/netpay-calc, version: none, lang: typescript, license: none, fit: {extras: 五险一金, coverage: 中国, released: none, commits: 45, license_use: none, deploy: 网页, vulns: none}, why: 没有许可证；没有发布版本}
@@ -33,6 +33,31 @@ functions:
         - {name: yan-tu/pitax_calculator, project: https://github.com/yan-tu/pitax_calculator, version: none, lang: java, license: none, fit: {extras: 成都的社保, coverage: 中国成都, released: none, commits: 0, license_use: none, deploy: Java 程序, vulns: none}, why: 没有许可证；2019 年以后没有提交}
         - {name: openfisca-core, project: https://github.com/openfisca/openfisca-core, version: 46.1.1, lang: python, license: AGPL-3.0-or-later, fit: {extras: 规则引擎与按日期的参数, coverage: 没有中国的国家包（有法国、突尼斯、塞内加尔等）, released: "2026-11-30", commits: 100, license_use: none, deploy: Python 包, vulns: none}, why: 只是规则引擎，没有中国的规则；AGPL 不能放进项目}
         - {name: policyengine-core, project: https://github.com/PolicyEngine/policyengine-core, version: 3.43.0, lang: python, license: AGPL-3.0, fit: {extras: OpenFisca 的分支, coverage: 美国、英国、加拿大等，没有中国, released: "2026-12-04", commits: 100, license_use: none, deploy: Python 包, vulns: none}, why: 没有中国的规则；AGPL}
+        - {name: ikiwihome/income-calc, project: https://github.com/ikiwihome/income-calc, version: 2.0.0, lang: typescript, license: MIT, fit: {extras: 2023–2026 年各城市的社保公积金基数与比例, coverage: 中国的工资薪金, released: "2026-08-28", commits: 13, license_use: project, deploy: Nuxt 网页应用，计算在浏览器里, vulns: none}, why: 金额用浮点数（app/utils/taxCalculator.ts 的 cents 是 Math.round((v+Number.EPSILON)*100)/100）；是网页应用，不是可调用的库；只有工资薪金，没有全年一次性奖金、劳务报酬、稿酬与特许权使用费}
+        - {name: aaa-mvc/tax-calculator, project: https://github.com/aaa-mvc/tax-calculator, version: none, lang: javascript, license: MIT, fit: {extras: 年终奖、大病医疗, coverage: 中国, released: none, commits: 4, license_use: project, deploy: 浏览器里的网页（js/calculator.js）, vulns: none}, why: 税额用 Math.round 舍入到元（js/calculator.js 的 taxThisMonth、totalTax）且用浮点数；没有发布；只有一套不带日期的税率表}
+        - {name: wangruofeng/tax-calc, project: https://github.com/wangruofeng/tax-calc, version: none, lang: javascript, license: MIT, fit: {extras: 五险一金、专项附加扣除、年终奖筹划, coverage: 中国, released: none, commits: 2, license_use: project, deploy: 单个 HTML 文件的网页，不是可调用的库, vulns: none}, why: 是单页网页，计算写在 index.html 里，不能调用；浮点数加 toFixed(2)；没有发布，只有一套不带日期的规则}
+        - {name: FinchTech-AI/income-tax-calculator, project: https://github.com/FinchTech-AI/income-tax-calculator, version: none, lang: python, license: MIT, fit: {extras: 给 AI 助手的技能形式, coverage: 中国的工资薪金, released: none, commits: 2, license_use: project, deploy: Python 脚本（AI 助手的技能），子进程, vulns: none}, why: 金额全程用 float，只在输出前经 Decimal 舍入（income_tax_calculator.py 的 round2 收 float）；只有工资薪金的累计预扣与年度汇算，没有年终奖、劳务报酬、稿酬与特许权使用费；一套不带日期的规则；没有发布}
+        - {name: Xhelyz/winshun-labor-tax, project: https://github.com/Xhelyz/winshun-labor-tax, version: v1.0.0, lang: python, license: MIT, fit: {extras: 劳务报酬的税后反推税前（按档分段求逆）, coverage: 中国的劳务报酬, released: "2026-11-09", commits: 1, license_use: project, deploy: Python 插件（calc.py），子进程或服务, vulns: none}, why: 只有劳务报酬一种所得、一套不带日期的预扣率表二（calc.py 的 TABLE），没有工资薪金的累计预扣、年终奖、稿酬与特许权使用费；Decimal 与四舍五入到分是对的，但覆盖的只是我们用例的一小部分}
+        - {name: dsh-payroll-audit, project: https://github.com/PerryLink/dsh-payroll-audit, version: 0.1.6, lang: typescript, license: Apache-2.0, fit: {extras: 按给定参数核对工资表、逐条给出差异, coverage: 中国, released: "2026-11-22", commits: 37, license_use: project, deploy: npm 包与命令行（Node）, vulns: none}, why: 是核对工资表的工具：参数由用户提供，自己不带按日期的税率与出处；金额用浮点数（src/shared/rows-quality.ts 用 toFixed 取整）}
+        - {name: RubiaCx/CNTaxCalculator, project: https://github.com/RubiaCx/CNTaxCalculator, version: none, lang: python, license: none, fit: {extras: none, coverage: 中国 2025 年, released: none, commits: 6, license_use: none, deploy: Python 脚本, vulns: none}, why: 没有许可证，不能放进项目也不能当蓝本；只有 2025 年一套规则；没有发布}
+        - {name: dandanmylady/2019_new_tax_calculator, project: https://github.com/dandanmylady/2019_new_tax_calculator, version: none, lang: python, license: none, fit: {extras: none, coverage: 中国 2019 年, released: none, commits: 0, license_use: none, deploy: Python 脚本, vulns: none}, why: 没有许可证，不能放进项目也不能当蓝本；2021 年以后没有提交}
+        - {name: zjx-io/personalTaxCalculator, project: https://github.com/zjx-io/personalTaxCalculator, version: 1.0.0, lang: java, license: none, fit: {extras: 五险一金, coverage: 中国, released: "2023-05-10", commits: 0, license_use: none, deploy: Java 程序, vulns: none}, why: 没有许可证，不能放进项目也不能当蓝本；2023 年以后没有提交}
+        - {name: zhangchaoxu/MoneyKiller, project: https://github.com/zhangchaoxu/MoneyKiller, version: none, lang: java, license: Apache-2.0, fit: {extras: none, coverage: 中国 2011–2018 年, released: none, commits: 0, license_use: project, deploy: Android 应用, vulns: none}, why: 2015 年以后没有提交，只有 2019 年以前按月计税的旧规则，没有累计预扣法}
+        - {name: YutHelloWorld/personal-income-tax-calculator, project: https://github.com/YutHelloWorld/personal-income-tax-calculator, version: none, lang: javascript, license: none, fit: {extras: none, coverage: 中国 2019 年, released: none, commits: 0, license_use: none, deploy: 网页, vulns: none}, why: 没有许可证，不能放进项目也不能当蓝本；2023 年以后没有提交，只有 2019 年的规则}
+        - {name: LinBrick/income-tax-calculation, project: https://github.com/LinBrick/income-tax-calculation, version: none, lang: javascript, license: none, fit: {extras: none, coverage: 中国, released: none, commits: 0, license_use: none, deploy: 网页, vulns: none}, why: 没有许可证，不能放进项目也不能当蓝本；2022 年以后没有提交}
+        - {name: wxqee/2019-CN-PIT, project: https://github.com/wxqee/2019-CN-PIT, version: none, lang: javascript, license: none, fit: {extras: none, coverage: 中国 2019 年, released: none, commits: 0, license_use: none, deploy: 网页, vulns: none}, why: 没有许可证，不能放进项目也不能当蓝本；2019 年以后没有提交}
+        - {name: vector090/tax, project: https://github.com/vector090/tax, version: "1.0", lang: go, license: none, fit: {extras: none, coverage: 中国 2019 年, released: "2018-12-27", commits: 0, license_use: none, deploy: Go 程序, vulns: none}, why: 没有许可证，不能放进项目也不能当蓝本；2018 年以后没有提交}
+        - {name: cxy200927099/CalcPersonalTax2019, project: https://github.com/cxy200927099/CalcPersonalTax2019, version: none, lang: go, license: none, fit: {extras: none, coverage: 中国 2019 年, released: none, commits: 0, license_use: none, deploy: Go 程序, vulns: none}, why: 没有许可证，不能放进项目也不能当蓝本；2018 年以后没有提交}
+        - {name: zag0543/personal-income-tax-calculator, project: https://github.com/zag0543/personal-income-tax-calculator, version: v2.2.0, lang: python, license: none, fit: {extras: 专项附加扣除、年终奖择优、多年度退税, coverage: 中国, released: "2026-04-29", commits: 20, license_use: none, deploy: Python 程序, vulns: none}, why: 没有许可证，不能放进项目也不能当蓝本}
+        - {name: jarLiao/china-tax-calculator, project: https://github.com/jarLiao/china-tax-calculator, version: none, lang: python, license: none, fit: {extras: 年终奖计税对比、专项附加扣除, coverage: 中国, released: none, commits: 6, license_use: none, deploy: Python 程序, vulns: none}, why: 没有许可证，不能放进项目也不能当蓝本；没有发布}
+        - {name: Zencere/tax-calculator, project: https://github.com/Zencere/tax-calculator, version: none, lang: typescript, license: none, fit: {extras: 各城市五险一金、年终奖单独或合并, coverage: 中国, released: none, commits: 8, license_use: none, deploy: 离线的静态网页, vulns: none}, why: 没有许可证，不能放进项目也不能当蓝本；没有发布}
+        - {name: beyondliu/personal_tax, project: https://github.com/beyondliu/personal_tax, version: none, lang: python, license: MIT, fit: {extras: none, coverage: 中国 2011–2018 年, released: none, commits: 0, license_use: project, deploy: Python 脚本, vulns: none}, why: 2018 年以后没有提交，只有 2019 年以前按月计税的旧规则，没有累计预扣法}
+        - {name: slDeng1003/TaxCalculator, project: https://github.com/slDeng1003/TaxCalculator, version: none, lang: python, license: none, fit: {extras: 按城市的五险一金, coverage: 中国, released: none, commits: 0, license_use: none, deploy: Python 程序, vulns: none}, why: 没有许可证，不能放进项目也不能当蓝本；近一年没有提交}
+        - {name: fs1862/aftertax, project: https://github.com/fs1862/aftertax, version: none, lang: python, license: none, fit: {extras: 北京的五险一金, coverage: 中国北京, released: none, commits: 2, license_use: none, deploy: Python 脚本，读写 xlsx, vulns: none}, why: 没有许可证，不能放进项目也不能当蓝本；只有北京}
+        - {name: DragonRollGH/TaxLevelSpy, project: https://github.com/DragonRollGH/TaxLevelSpy, version: none, lang: javascript, license: none, fit: {extras: 税档跳升的月份、反查月薪, coverage: 中国, released: none, commits: 2, license_use: none, deploy: 网页, vulns: none}, why: 没有许可证，不能放进项目也不能当蓝本；没有发布}
+        - {name: ctkqiang/IncomeTAX, project: https://github.com/ctkqiang/IncomeTAX, version: none, lang: cpp, license: none, fit: {extras: 马来西亚的个税, coverage: 中国、马来西亚, released: none, commits: 0, license_use: none, deploy: C++ 桌面程序, vulns: none}, why: 没有许可证，不能放进项目也不能当蓝本；近一年没有提交}
+        - {name: githubforex/SalaryCalc, project: https://github.com/githubforex/SalaryCalc, version: "1.0", lang: cpp, license: none, fit: {extras: 逐月明细, coverage: 中国, released: "2026-03-04", commits: 1, license_use: none, deploy: C++ 桌面程序, vulns: none}, why: 没有许可证，不能放进项目也不能当蓝本}
+        - {name: 2i32050314-alt/labor-fee-calc, project: https://github.com/2i32050314-alt/labor-fee-calc, version: none, lang: javascript, license: none, fit: {extras: 劳务费的增值税、附加税费与个税，税后反算, coverage: 中国的劳务报酬（2026-11 起的代扣口径）, released: none, commits: 2, license_use: none, deploy: 单个 HTML 文件的网页, vulns: none}, why: 没有许可证，不能放进项目也不能当蓝本；浮点数加 toFixed；只有当前一套规则，没有日期与省份}
     - part: 中国综合所得年度汇算
       status: 已发布
       country: CN
@@ -43,15 +68,15 @@ functions:
         standard: [个税APP]
         complete: [china-iit-engine]
         used: [wb14123/tax_counter, WingkySky/TaxCalculatorWeb]
-        best: {go: [ericluj/tax, MarsBighead/individual-income-tax-calculator], rust: none, c_cpp: [caspian-yez/china-individual-income-tax-calculator], python: [Luckydajiupro/salary-engine, openfisca-core, policyengine-core], java: [yan-tu/pitax_calculator], javascript: [china-iit-engine, turbobo/netpay-calc, weante/city-salary]}
-        new: [china-iit-engine, WingkySky/TaxCalculatorWeb]
+        best: {go: [ericluj/tax, MarsBighead/individual-income-tax-calculator], rust: none, c_cpp: [caspian-yez/china-individual-income-tax-calculator], python: [Luckydajiupro/salary-engine, openfisca-core, policyengine-core, FinchTech-AI/income-tax-calculator, zag0543/personal-income-tax-calculator], java: [yan-tu/pitax_calculator], javascript: [china-iit-engine, turbobo/netpay-calc, weante/city-salary, aaa-mvc/tax-calculator, dsh-payroll-audit]}
+        new: [china-iit-engine, WingkySky/TaxCalculatorWeb, aaa-mvc/tax-calculator, FinchTech-AI/income-tax-calculator, zag0543/personal-income-tax-calculator, dsh-payroll-audit]
         sources: [pkg.go.dev, crates.io, PyPI, Maven Central, npm, GitHub, chinatax.gov.cn, kb知识库]
       data_sources: [{for: CN, title: 中华人民共和国个人所得税法与国家税务总局的公告（存档在 data/taxrules/sources）, url: https://www.gov.cn/zhengce/202502/content_7006605.htm}]
       no_reference: 找到的实现都不能当参照：官方的个税APP不能调用；china-iit-engine 用浮点、按元舍入、年终奖用错税率表、只有一年的规则；其余没有许可证或停止维护、只有当年一套规则。用例的期望值由独立的 Decimal 实现与官方公布的例题核对
       rewrite: {condition: flawed, why: 同中国个人所得税预扣预缴：现成的实现用浮点或没有许可证、只有当年一套规则、不带出处；自己的实现用例全过}
       candidates:
         - {own: true, lang: go, cases: 9/9, ns: [1376, 1388], cpu: [1763, 1762], alloc: [1292, 1292], mem: [272768], chosen: true}
-        - {name: 个税APP, project: https://etax.chinatax.gov.cn/, version: none, lang: none, license: proprietary, fit: {extras: 全部所得项目与申报, coverage: 中国, released: none, commits: 0, license_use: none, deploy: 国家税务总局的手机应用与网站，没有接口与可下载的实现, vulns: none}, why: 官方的计算只在应用与网站里，不能调用、不能下载；只能用它公布的例题当用例}
+        - {name: 个税APP, project: https://etax.chinatax.gov.cn/, version: none, lang: none, license: proprietary, fit: {extras: 全部所得项目与申报, coverage: 中国, released: none, commits: none, license_use: none, deploy: 国家税务总局的手机应用与网站，没有接口与可下载的实现, vulns: none}, why: 官方的计算只在应用与网站里，不能调用、不能下载；只能用它公布的例题当用例}
         - {name: china-iit-engine, project: https://github.com/AbigailDavised/china-iit-engine, version: 1.0.0, lang: typescript, license: MIT, fit: {extras: 六个城市的社保上下限、外籍人员的免税补贴, coverage: 中国 2026–2027 年, released: "2026-11-16", commits: 5, license_use: project, deploy: npm 包（Node），子进程或单独的服务, vulns: none}, why: 明显落后，读源码可见的缺陷：金额用浮点、税额四舍五入到元（Math.round）；全年一次性奖金用年度税率表定档与速算扣除数（奖金 50000 元得 2480，按月度税率表应为 4790）；只有 2026–2027 年的一套规则，没有劳务报酬、稿酬与特许权使用费}
         - {name: WingkySky/TaxCalculatorWeb, project: https://github.com/WingkySky/TaxCalculatorWeb, version: none, lang: javascript, license: none, fit: {extras: 三险一金、年终奖择优, coverage: 中国, released: none, commits: 78, license_use: none, deploy: 浏览器里的单页, vulns: none}, why: 没有许可证，不能放进项目也不能当蓝本；没有发布版本，只有当年一套规则}
         - {name: turbobo/netpay-calc, project: https://github.com/turbobo/netpay-calc, version: none, lang: typescript, license: none, fit: {extras: 五险一金, coverage: 中国, released: none, commits: 45, license_use: none, deploy: 网页, vulns: none}, why: 没有许可证；没有发布版本}
@@ -64,6 +89,10 @@ functions:
         - {name: yan-tu/pitax_calculator, project: https://github.com/yan-tu/pitax_calculator, version: none, lang: java, license: none, fit: {extras: 成都的社保, coverage: 中国成都, released: none, commits: 0, license_use: none, deploy: Java 程序, vulns: none}, why: 没有许可证；2019 年以后没有提交}
         - {name: openfisca-core, project: https://github.com/openfisca/openfisca-core, version: 46.1.1, lang: python, license: AGPL-3.0-or-later, fit: {extras: 规则引擎与按日期的参数, coverage: 没有中国的国家包（有法国、突尼斯、塞内加尔等）, released: "2026-11-30", commits: 100, license_use: none, deploy: Python 包, vulns: none}, why: 只是规则引擎，没有中国的规则；AGPL 不能放进项目}
         - {name: policyengine-core, project: https://github.com/PolicyEngine/policyengine-core, version: 3.43.0, lang: python, license: AGPL-3.0, fit: {extras: OpenFisca 的分支, coverage: 美国、英国、加拿大等，没有中国, released: "2026-12-04", commits: 100, license_use: none, deploy: Python 包, vulns: none}, why: 没有中国的规则；AGPL}
+        - {name: aaa-mvc/tax-calculator, project: https://github.com/aaa-mvc/tax-calculator, version: none, lang: javascript, license: MIT, fit: {extras: 年终奖、大病医疗, coverage: 中国, released: none, commits: 4, license_use: project, deploy: 浏览器里的网页（js/calculator.js）, vulns: none}, why: 税额用 Math.round 舍入到元（js/calculator.js 的 taxThisMonth、totalTax）且用浮点数；没有发布；只有一套不带日期的税率表}
+        - {name: FinchTech-AI/income-tax-calculator, project: https://github.com/FinchTech-AI/income-tax-calculator, version: none, lang: python, license: MIT, fit: {extras: 给 AI 助手的技能形式, coverage: 中国的工资薪金, released: none, commits: 2, license_use: project, deploy: Python 脚本（AI 助手的技能），子进程, vulns: none}, why: 金额全程用 float，只在输出前经 Decimal 舍入（income_tax_calculator.py 的 round2 收 float）；只有工资薪金的累计预扣与年度汇算，没有年终奖、劳务报酬、稿酬与特许权使用费；一套不带日期的规则；没有发布}
+        - {name: zag0543/personal-income-tax-calculator, project: https://github.com/zag0543/personal-income-tax-calculator, version: v2.2.0, lang: python, license: none, fit: {extras: 专项附加扣除、年终奖择优、多年度退税, coverage: 中国, released: "2026-04-29", commits: 20, license_use: none, deploy: Python 程序, vulns: none}, why: 没有许可证，不能放进项目也不能当蓝本}
+        - {name: dsh-payroll-audit, project: https://github.com/PerryLink/dsh-payroll-audit, version: 0.1.6, lang: typescript, license: Apache-2.0, fit: {extras: 按给定参数核对工资表、逐条给出差异, coverage: 中国, released: "2026-11-22", commits: 37, license_use: project, deploy: npm 包与命令行（Node）, vulns: none}, why: 是核对工资表的工具：参数由用户提供，自己不带按日期的税率与出处；金额用浮点数（src/shared/rows-quality.ts 用 toFixed 取整）}
     - part: 中国由税后反算税前
       status: 已发布
       country: CN
@@ -74,15 +103,15 @@ functions:
         standard: [个税APP]
         complete: [china-iit-engine]
         used: [wb14123/tax_counter, WingkySky/TaxCalculatorWeb]
-        best: {go: [ericluj/tax, MarsBighead/individual-income-tax-calculator], rust: none, c_cpp: [caspian-yez/china-individual-income-tax-calculator], python: [Luckydajiupro/salary-engine, openfisca-core, policyengine-core], java: [yan-tu/pitax_calculator], javascript: [china-iit-engine, turbobo/netpay-calc, weante/city-salary]}
-        new: [china-iit-engine, WingkySky/TaxCalculatorWeb]
+        best: {go: [ericluj/tax, MarsBighead/individual-income-tax-calculator], rust: none, c_cpp: [caspian-yez/china-individual-income-tax-calculator], python: [Luckydajiupro/salary-engine, openfisca-core, policyengine-core, Xhelyz/winshun-labor-tax], java: [yan-tu/pitax_calculator], javascript: [china-iit-engine, turbobo/netpay-calc, weante/city-salary, 2i32050314-alt/labor-fee-calc, DragonRollGH/TaxLevelSpy]}
+        new: [china-iit-engine, WingkySky/TaxCalculatorWeb, Xhelyz/winshun-labor-tax, 2i32050314-alt/labor-fee-calc, DragonRollGH/TaxLevelSpy]
         sources: [pkg.go.dev, crates.io, PyPI, Maven Central, npm, GitHub, chinatax.gov.cn, kb知识库]
       data_sources: [{for: CN, title: 同中国个人所得税预扣预缴, url: https://www.gov.cn/gongbao/content/2019/content_5386991.htm}]
       no_reference: 找到的实现都不能当参照：官方的个税APP不能调用；china-iit-engine 用浮点、按元舍入、年终奖用错税率表、只有一年的规则；其余没有许可证或停止维护、只有当年一套规则。用例的期望值由独立的 Decimal 实现与官方公布的例题核对
       rewrite: {condition: flawed, why: 现成的实现没有按税率档分段求最小税前的（年终奖在档的边界上到手会下跌），且同样用浮点、只有当年的规则；自己的实现用例全过}
       candidates:
         - {own: true, lang: go, cases: 8/8, ns: [31556, 31258], cpu: [36734, 36268], alloc: [17678, 17678], mem: [272768], chosen: true}
-        - {name: 个税APP, project: https://etax.chinatax.gov.cn/, version: none, lang: none, license: proprietary, fit: {extras: 全部所得项目与申报, coverage: 中国, released: none, commits: 0, license_use: none, deploy: 国家税务总局的手机应用与网站，没有接口与可下载的实现, vulns: none}, why: 官方的计算只在应用与网站里，不能调用、不能下载；只能用它公布的例题当用例}
+        - {name: 个税APP, project: https://etax.chinatax.gov.cn/, version: none, lang: none, license: proprietary, fit: {extras: 全部所得项目与申报, coverage: 中国, released: none, commits: none, license_use: none, deploy: 国家税务总局的手机应用与网站，没有接口与可下载的实现, vulns: none}, why: 官方的计算只在应用与网站里，不能调用、不能下载；只能用它公布的例题当用例}
         - {name: china-iit-engine, project: https://github.com/AbigailDavised/china-iit-engine, version: 1.0.0, lang: typescript, license: MIT, fit: {extras: 六个城市的社保上下限、外籍人员的免税补贴, coverage: 中国 2026–2027 年, released: "2026-11-16", commits: 5, license_use: project, deploy: npm 包（Node），子进程或单独的服务, vulns: none}, why: 明显落后，读源码可见的缺陷：金额用浮点、税额四舍五入到元（Math.round）；全年一次性奖金用年度税率表定档与速算扣除数（奖金 50000 元得 2480，按月度税率表应为 4790）；只有 2026–2027 年的一套规则，没有劳务报酬、稿酬与特许权使用费}
         - {name: WingkySky/TaxCalculatorWeb, project: https://github.com/WingkySky/TaxCalculatorWeb, version: none, lang: javascript, license: none, fit: {extras: 三险一金、年终奖择优, coverage: 中国, released: none, commits: 78, license_use: none, deploy: 浏览器里的单页, vulns: none}, why: 没有许可证，不能放进项目也不能当蓝本；没有发布版本，只有当年一套规则}
         - {name: turbobo/netpay-calc, project: https://github.com/turbobo/netpay-calc, version: none, lang: typescript, license: none, fit: {extras: 五险一金, coverage: 中国, released: none, commits: 45, license_use: none, deploy: 网页, vulns: none}, why: 没有许可证；没有发布版本}
@@ -95,9 +124,13 @@ functions:
         - {name: yan-tu/pitax_calculator, project: https://github.com/yan-tu/pitax_calculator, version: none, lang: java, license: none, fit: {extras: 成都的社保, coverage: 中国成都, released: none, commits: 0, license_use: none, deploy: Java 程序, vulns: none}, why: 没有许可证；2019 年以后没有提交}
         - {name: openfisca-core, project: https://github.com/openfisca/openfisca-core, version: 46.1.1, lang: python, license: AGPL-3.0-or-later, fit: {extras: 规则引擎与按日期的参数, coverage: 没有中国的国家包（有法国、突尼斯、塞内加尔等）, released: "2026-11-30", commits: 100, license_use: none, deploy: Python 包, vulns: none}, why: 只是规则引擎，没有中国的规则；AGPL 不能放进项目}
         - {name: policyengine-core, project: https://github.com/PolicyEngine/policyengine-core, version: 3.43.0, lang: python, license: AGPL-3.0, fit: {extras: OpenFisca 的分支, coverage: 美国、英国、加拿大等，没有中国, released: "2026-12-04", commits: 100, license_use: none, deploy: Python 包, vulns: none}, why: 没有中国的规则；AGPL}
+        - {name: Xhelyz/winshun-labor-tax, project: https://github.com/Xhelyz/winshun-labor-tax, version: v1.0.0, lang: python, license: MIT, fit: {extras: 劳务报酬的税后反推税前（按档分段求逆）, coverage: 中国的劳务报酬, released: "2026-11-09", commits: 1, license_use: project, deploy: Python 插件（calc.py），子进程或服务, vulns: none}, why: 只有劳务报酬一种所得、一套不带日期的预扣率表二（calc.py 的 TABLE），没有工资薪金的累计预扣、年终奖、稿酬与特许权使用费；Decimal 与四舍五入到分是对的，但覆盖的只是我们用例的一小部分}
+        - {name: 2i32050314-alt/labor-fee-calc, project: https://github.com/2i32050314-alt/labor-fee-calc, version: none, lang: javascript, license: none, fit: {extras: 劳务费的增值税、附加税费与个税，税后反算, coverage: 中国的劳务报酬（2026-11 起的代扣口径）, released: none, commits: 2, license_use: none, deploy: 单个 HTML 文件的网页, vulns: none}, why: 没有许可证，不能放进项目也不能当蓝本；浮点数加 toFixed；只有当前一套规则，没有日期与省份}
+        - {name: jsbyfl/iTax, project: https://github.com/jsbyfl/iTax, version: "1.0", lang: objective-c, license: none, fit: {extras: 税前税后互算, coverage: 中国 2011–2018 年, released: "2016-03-31", commits: 0, license_use: none, deploy: iOS 应用, vulns: none}, why: 没有许可证，不能放进项目也不能当蓝本；2016 年以后没有提交，只有旧规则}
+        - {name: DragonRollGH/TaxLevelSpy, project: https://github.com/DragonRollGH/TaxLevelSpy, version: none, lang: javascript, license: none, fit: {extras: 税档跳升的月份、反查月薪, coverage: 中国, released: none, commits: 2, license_use: none, deploy: 网页, vulns: none}, why: 没有许可证，不能放进项目也不能当蓝本；没有发布}
   "社会保险与住房公积金类缴费：按国家与地区的基数与比例":
     - part: 西班牙社会保险缴费
-      status: 进行中
+      status: 已发布
       country: ES
       data: [taxrules]
       note: Régimen General 一个月的缴费，雇主与雇员各自的部分：基数为计入的报酬（调用方算出）夹在缴费组的最低与最高基数之间（第 8–11 组按日基数乘天数），各项（contingencias comunes、mecanismo de equidad intergeneracional、accidentes de trabajo 按调用方给的费率、desempleo 按合同、FOGASA、formación profesional）为基数 × 费率、各自舍入到分；超过最高基数的部分按三档缴 cotización adicional de solidaridad。依据每年的 Orden de cotización（2025：Orden PJC/178/2025；2026：Orden PJC/297/2026）。比的是基数与费率是否按日期取对、各项与舍入是否对、是否带出处
@@ -111,9 +144,10 @@ functions:
         sources: [pkg.go.dev, crates.io, PyPI, Maven Central, npm, GitHub, seg-social.es, boe.es, kb知识库]
       data_sources: [{for: ES, title: Orden de cotización de cada año（BOE，存档在 data/taxrules/sources）, url: https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296}]
       no_reference: 没有能当参照的实现：官方的计算在 Sistema RED（企业的申报系统，不能调用）；找到的两个项目一个是生成 Excel 的年薪分析脚本、一个没有许可证。用例的期望值由独立的 Decimal 实现核对
+      rewrite: {condition: flawed, why: 没有可调用的现成实现（官方的计算在 Sistema RED，找到的项目一个只生成 Excel、一个没有许可证）；自己的实现按日期取转录的基数与费率、每项舍入到分，用例全过}
       candidates:
-        - {own: true, lang: go, cases: 15/15}
-        - {name: Sistema RED, project: https://www.seg-social.es/, version: none, lang: none, license: proprietary, fit: {extras: 缴费申报与清算, coverage: 西班牙, released: none, commits: 0, license_use: none, deploy: Tesorería General de la Seguridad Social 给企业的申报系统，没有可调用的计算, vulns: none}, why: 官方的计算只在申报系统里，不能调用}
+        - {own: true, lang: go, cases: 15/15, chosen: true, note: 没有可比的候选，不测}
+        - {name: Sistema RED, project: https://www.seg-social.es/, version: none, lang: none, license: proprietary, fit: {extras: 缴费申报与清算, coverage: 西班牙, released: none, commits: none, license_use: none, deploy: Tesorería General de la Seguridad Social 给企业的申报系统，没有可调用的计算, vulns: none}, why: 官方的计算只在申报系统里，不能调用}
         - {name: jongonzlz/Calculadora-de-Salarios-y-Progresividad-en-Fr-o, project: https://github.com/jongonzlz/Calculadora-de-Salarios-y-Progresividad-en-Fr-o, version: none, lang: python, license: MIT, fit: {extras: 2012–2026 年的个人所得税与通胀分析, coverage: 西班牙, released: none, commits: 4, license_use: project, deploy: 生成 Excel 的脚本（pandas），不是可调用的库, vulns: none}, why: 明显落后：按年薪算、没有缴费组的最低基数与按日基数，也没有按合同的 desempleo 与 accidentes de trabajo 费率；用 pandas 的浮点；是生成报表的脚本，不能按项调用}
         - {name: robertobouses/blue-salary, project: https://github.com/robertobouses/blue-salary, version: none, lang: go, license: none, fit: {extras: 员工与工资单管理, coverage: 西班牙, released: none, commits: 0, license_use: none, deploy: Go 的后端服务, vulns: none}, why: 没有许可证，不能放进项目也不能当蓝本；2025 年 8 月以后没有提交}
   "各种法定规费（按国家与地区）":
@@ -127,15 +161,19 @@ functions:
         standard: [电子税务局]
         complete: none
         used: none
-        best: {go: none, rust: none, c_cpp: none, python: none, java: none, javascript: none}
-        new: none
+        best: {go: none, rust: [shellwalker/labor-fee-calculator], c_cpp: none, python: none, java: none, javascript: [2i32050314-alt/labor-fee-calc]}
+        new: [2i32050314-alt/labor-fee-calc, shellwalker/labor-fee-calculator]
         sources: [pkg.go.dev, crates.io, PyPI, Maven Central, npm, GitHub, chinatax.gov.cn, kb知识库]
       data_sources: [{for: CN, title: 中华人民共和国城市维护建设税法、国务院令第448号、财政部 税务总局公告2023年第12号与各省的地方教育附加文件（存档在 data/taxrules/sources）, url: https://fgk.chinatax.gov.cn/zcfgk/c100009/c5193055/content.html}]
-      no_reference: 没有可调用的实现：官方的计算只在电子税务局的申报里；GitHub 与各包索引上搜“城市维护建设税”“教育费附加”只有财税文章与表格模板。用例的期望值由独立的 Decimal 实现核对
+      no_reference: 没有可调用的实现：官方的计算只在电子税务局的申报里；GitHub 上找到的三个计算器（2i32050314-alt/labor-fee-calc、shellwalker/labor-fee-calculator、776328941/Tax-related-toolbox）都没有许可证，Odoo l10n_cn 只有会计科目。用例的期望值由独立的 Decimal 实现核对
       rewrite: {condition: flawed, why: 没有可调用的现成实现（只有电子税务局的申报）；自己的实现按日期与地区取转录的税率与减免，用例全过}
       candidates:
         - {own: true, lang: go, cases: 21/21, ns: [984, 961], cpu: [1146, 1120], alloc: [501, 501], mem: [272768], chosen: true}
-        - {name: 电子税务局, project: https://etax.chinatax.gov.cn/, version: none, lang: none, license: proprietary, fit: {extras: 附加税费的申报, coverage: 中国, released: none, commits: 0, license_use: none, deploy: 国家税务总局的网站，没有可调用的接口与可下载的实现, vulns: none}, why: 官方的计算只在申报的网站里，不能调用}
+        - {name: 电子税务局, project: https://etax.chinatax.gov.cn/, version: none, lang: none, license: proprietary, fit: {extras: 附加税费的申报, coverage: 中国, released: none, commits: none, license_use: none, deploy: 国家税务总局的网站，没有可调用的接口与可下载的实现, vulns: none}, why: 官方的计算只在申报的网站里，不能调用}
+        - {name: 2i32050314-alt/labor-fee-calc, project: https://github.com/2i32050314-alt/labor-fee-calc, version: none, lang: javascript, license: none, fit: {extras: 劳务费的增值税与个税, coverage: 中国：城建税 7%、5%、1%，教育费附加 3%，地方教育附加，六税两费减半, released: none, commits: 2, license_use: none, deploy: 单个 HTML 文件的网页, vulns: none}, why: 没有许可证，不能放进项目也不能当蓝本；浮点数加 toFixed；税率不带日期，地方教育附加不分省份}
+        - {name: shellwalker/labor-fee-calculator, project: https://github.com/shellwalker/labor-fee-calculator, version: none, lang: rust, license: none, fit: {extras: 劳务报酬的增值税与个税, coverage: 中国, released: none, commits: 1, license_use: none, deploy: Rust 的桌面、命令行与网页程序, vulns: none}, why: 没有许可证，不能放进项目也不能当蓝本；没有发布}
+        - {name: 776328941/Tax-related-toolbox, project: https://github.com/776328941/Tax-related-toolbox, version: none, lang: php, license: none, fit: {extras: 个税、企业所得税、增值税计算器与报税日历, coverage: 中国, released: none, commits: 0, license_use: none, deploy: PHP 网站, vulns: none}, why: 没有许可证，不能放进项目也不能当蓝本；近一年没有提交；是网站的页面，不是库}
+        - {name: Odoo l10n_cn, project: https://github.com/odoo/odoo/tree/master/addons/l10n_cn, version: none, lang: python, license: LGPL-3.0, fit: {extras: 中国的会计科目与增值税, coverage: 中国, released: none, commits: 100, license_use: project, deploy: Odoo 的模块，要整套 Odoo 服务器与 PostgreSQL, vulns: none}, why: 只有附加税费的会计科目，没有城建税与教育费附加的计算；要整套 Odoo 才能运行}
   "增值税或销售税、印花税、企业所得税预缴（按国家与地区）":
     - part: 中国增值税计算
       status: 已发布
@@ -145,43 +183,58 @@ functions:
       refs: [{title: 财政部 税务总局 海关总署公告2019年第39号, url: https://www.gov.cn/zhengce/zhengceku/2019-10/17/content_5441139.htm}, {title: 中华人民共和国增值税法, url: https://www.gov.cn/yaowen/liebiao/202412/content_6994557.htm}, {title: 财税〔2016〕36号, url: https://www.gov.cn/gongbao/content/2016/content_5088782.htm}]
       search:
         standard: [电子税务局]
-        complete: none
-        used: [valeriansaliou/node-sales-tax]
-        best: {go: none, rust: none, c_cpp: none, python: none, java: none, javascript: [valeriansaliou/node-sales-tax]}
+        complete: [Odoo l10n_cn]
+        used: [valeriansaliou/node-sales-tax, Odoo l10n_cn]
+        best: {go: none, rust: [franzos/world-tax-rs], c_cpp: none, python: [Odoo l10n_cn, saoxia/erpnext_china], java: none, javascript: [valeriansaliou/node-sales-tax]}
         new: none
         sources: [pkg.go.dev, crates.io, PyPI, Maven Central, npm, GitHub, chinatax.gov.cn, kb知识库]
       data_sources: [{for: CN, title: 财政部、税务总局的增值税税率文件与中华人民共和国增值税法（存档在 data/taxrules/sources）, url: https://www.gov.cn/zhengce/zhengceku/2019-10/17/content_5441139.htm}]
-      no_reference: 找到的都只是税率数据或官方的网站，没有可调用的计算；用例的期望值由独立的 Decimal 实现核对
-      rewrite: {condition: flawed, why: 找到的只有税率数据（node-sales-tax 每国一个标准税率、浮点）与官方的网站，没有按日期取税率、按单据或逐行舍入的计算；自己的实现用例全过}
+      no_reference: 能算一张单据的只有 Odoo l10n_cn，要部署整套 Odoo 与 PostgreSQL，税率不带日期；其余只是税率数据或官方的网站；用例的期望值由独立的 Decimal 实现核对
+      rewrite: {condition: flawed, why: 找到的只有税率数据（node-sales-tax、world-tax-rs 每国一个标准税率）、要整套 Odoo 且税率不带日期的 l10n_cn 与官方的网站，没有按日期取税率、按单据或逐行舍入的计算；自己的实现用例全过}
       candidates:
         - {own: true, lang: go, cases: 25/25, ns: [2065, 2018], cpu: [2462, 2389], alloc: [1059, 1059], mem: [272768], chosen: true}
-        - {name: 电子税务局, project: https://etax.chinatax.gov.cn/, version: none, lang: none, license: proprietary, fit: {extras: 开票与申报, coverage: 中国, released: none, commits: 0, license_use: none, deploy: 国家税务总局的网站，没有可调用的接口与可下载的实现, vulns: none}, why: 官方的计算只在开票与申报的网站里，不能调用}
+        - {name: 电子税务局, project: https://etax.chinatax.gov.cn/, version: none, lang: none, license: proprietary, fit: {extras: 开票与申报, coverage: 中国, released: none, commits: none, license_use: none, deploy: 国家税务总局的网站，没有可调用的接口与可下载的实现, vulns: none}, why: 官方的计算只在开票与申报的网站里，不能调用}
         - {name: valeriansaliou/node-sales-tax, project: https://github.com/valeriansaliou/node-sales-tax, version: v2.24.0, lang: javascript, license: MIT, fit: {extras: 各国的标准税率、增值税号校验, coverage: 全世界的标准税率（中国 13%、西班牙 21% 与加那利群岛等例外）, released: none, commits: 12, license_use: project, deploy: npm 包（Node）, vulns: none}, why: 每国只有一个标准税率，没有低税率、服务税率与征收率，也没有历史；金额与税率用浮点数}
+        - {name: Odoo l10n_cn, project: https://github.com/odoo/odoo/tree/master/addons/l10n_cn, version: none, lang: python, license: LGPL-3.0, fit: {extras: 会计科目、按发票类型分的税码、逐行或整张单据舍入（Odoo 的 tax_calculation_rounding_method）, coverage: 中国：master 分支有 13、9、6、5、3、0 与免税（19.0 只有 13、9、6）, released: none, commits: 100, license_use: project, deploy: Odoo 的模块，要整套 Odoo 服务器（Python）与 PostgreSQL，经 Odoo 的接口调用, vulns: none}, why: 税率是不带日期的税码记录（data/template/account.tax-cn_common.csv），按日期算过去的单据会用错税率（16%、10% 没有）；不带出处；要部署整套 Odoo 与 PostgreSQL 才能算一张单据}
+        - {name: franzos/world-tax-rs, project: https://github.com/franzos/world-tax-rs, version: v0.5.2, lang: rust, license: MIT, fit: {extras: 各国的销售税率与贸易协定, coverage: 全世界；中国只有标准税率 13%, released: "2026-07-02", commits: 4, license_use: project, deploy: Rust crate（world-tax）, vulns: none}, why: 中国只有一个 13% 的标准税率（vat_rates.json），没有低税率、服务税率与征收率，也没有历史；作者标为 alpha}
+        - {name: saoxia/erpnext_china, project: https://github.com/saoxia/erpnext_china, version: 15.34.0, lang: python, license: MIT, fit: {extras: ERPNext 的中国本地化（企业微信登录、线索分配等）, coverage: 中国, released: "2024-11-21", commits: 2, license_use: project, deploy: ERPNext（Frappe）的应用，要整套 ERPNext, vulns: none}, why: 代码里没有增值税税率与计算，只是 ERPNext 的本地化定制}
     - part: 西班牙增值税计算
-      status: 已发布
+      status: 进行中
       country: ES
       data: [taxrules]
       note: Impuesto sobre el Valor Añadido：一张单据的各行按类别在日期当天的税率算税，换算与舍入同中国增值税计算。tipo general 21%、reducido 10%、superreducido 4%（Real Decreto-ley 20/2012 artículo 23，2012-09-01 起）；加那利群岛、休达与梅利利亚不征 IVA，是否在其地域内由调用方定。比的是税率是否按日期取对、换算与舍入是否对、是否带出处
       refs: [{title: Real Decreto-ley 20/2012 artículo 23, url: https://www.boe.es/buscar/doc.php?id=BOE-A-2012-9364}]
       search:
-        standard: [Taxes in Europe Database]
-        complete: none
-        used: [ibericode/vat-rates, valeriansaliou/node-sales-tax]
-        best: {go: [vatnode/eu-vat-rates-data-go], rust: none, c_cpp: none, python: [eu-vat-rates-data], java: none, javascript: [valeriansaliou/node-sales-tax]}
-        new: [vatnode/eu-vat-rates-data-go]
+        standard: [Taxes in Europe Database, EU TEDB VAT Retrieval Service, AEAT Tipos impositivos de IVA]
+        complete: [invopop/gobl]
+        used: [ibericode/vat-rates, valeriansaliou/node-sales-tax, invopop/gobl, ibericode/vat, josemmo/Facturae-PHP]
+        best: {go: [vatnode/eu-vat-rates-data-go, invopop/gobl, dannyvankooten/vat], rust: [franzos/world-tax-rs], c_cpp: none, python: [eu-vat-rates-data, Odoo l10n_es, OCA/l10n-spain, facturae (PyPI), pyvat], java: [ZUGFeRD/mustangproject], javascript: [valeriansaliou/node-sales-tax, FacturaHub-com/facturahub-iva]}
+        new: [vatnode/eu-vat-rates-data-go, FacturaHub-com/facturahub-iva]
         sources: [pkg.go.dev, crates.io, PyPI, Maven Central, npm, GitHub, ec.europa.eu, agenciatributaria.es, kb知识库]
       data_sources: [{for: ES, title: Real Decreto-ley 20/2012（BOE，存档在 data/taxrules/sources）, url: https://www.boe.es/buscar/doc.php?id=BOE-A-2012-9364}]
-      no_reference: 找到的都只是税率数据或官方的网站，没有可调用的计算；用例的期望值由独立的 Decimal 实现核对
       rewrite: {condition: flawed, why: 找到的只有税率数据：vatnode 与 eu-vat-rates-data 只有当前一套税率，ibericode/vat-rates 缺 2012 年以前的税率，都不计算、不舍入、不带出处；自己的实现用例全过}
       candidates:
         - {own: true, lang: go, cases: 6/6, ns: [1706, 1710], cpu: [2006, 2004], alloc: [974, 974], mem: [272768], chosen: true}
-        - {name: Taxes in Europe Database, project: https://ec.europa.eu/taxation_customs/tedb/, version: none, lang: none, license: proprietary, fit: {extras: 欧盟各国的税种与税率, coverage: 欧盟成员国，没有中国, released: none, commits: 0, license_use: none, deploy: 欧盟委员会的查询网站，只给税率，不计算, vulns: none}, why: 只是税率的查询库，不计算；没有中国；西班牙的税率以 BOE 原文为准}
+        - {name: Taxes in Europe Database, project: https://ec.europa.eu/taxation_customs/tedb/, version: none, lang: none, license: proprietary, fit: {extras: 欧盟各国的税种与税率, coverage: 欧盟成员国，没有中国, released: none, commits: none, license_use: none, deploy: 欧盟委员会的查询网站，只给税率，不计算, vulns: none}, why: 只是税率的查询库，不计算；没有中国；西班牙的税率以 BOE 原文为准}
         - {name: vatnode/eu-vat-rates-data-go, project: https://github.com/vatnode/eu-vat-rates-data-go, version: v2026.4.2, lang: go, license: MIT, fit: {extras: 欧洲 45 个地区的当前税率, coverage: 欧洲，没有中国, released: none, commits: 30, license_use: project, deploy: Go 包，税率在编译时嵌入, vulns: none}, why: 只有当前的一套税率，没有历史与生效日期，按日期算过去的单据会用错税率；不计算、不舍入、不带出处；没有中国}
         - {name: eu-vat-rates-data, project: https://pypi.org/project/eu-vat-rates-data, version: none, lang: python, license: MIT, fit: {extras: 同 vatnode/eu-vat-rates-data-go, coverage: 欧洲，没有中国, released: none, commits: 30, license_use: project, deploy: Python 包, vulns: none}, why: 与 vatnode/eu-vat-rates-data-go 同一份数据的 Python 版，同样没有历史与中国}
         - {name: ibericode/vat-rates, project: https://github.com/ibericode/vat-rates, version: none, lang: json, license: MIT, fit: {extras: 按生效日期的税率期间、按邮编的例外地区, coverage: 欧盟成员国，没有中国, released: none, commits: 1, license_use: project, deploy: JSON 文件, vulns: none}, why: 西班牙只有一个从 0000-01-01 起的期间（21/10/4），2012-09-01 之前的 18/8/4 没有，按日期算会错；只有数据，不计算；近一年 1 个提交}
         - {name: valeriansaliou/node-sales-tax, project: https://github.com/valeriansaliou/node-sales-tax, version: v2.24.0, lang: javascript, license: MIT, fit: {extras: 各国的标准税率、增值税号校验, coverage: 全世界的标准税率（中国 13%、西班牙 21% 与加那利群岛等例外）, released: none, commits: 12, license_use: project, deploy: npm 包（Node）, vulns: none}, why: 每国只有一个标准税率，没有低税率、服务税率与征收率，也没有历史；金额与税率用浮点数}
+        - {name: invopop/gobl, project: https://github.com/invopop/gobl, version: v0.513.0, lang: go, license: Apache-2.0, roles: [measured, reference], fit: {extras: 1993 年起的税率历史（21/18/16/15、10/8/7/6、4/3）、recargo de equivalencia、加那利群岛的 IGIC 与休达、梅利利亚的 IPSI、IRPF 的预扣，整张发票的计算与电子发票格式, coverage: 多个国家的税制（regimes/），西班牙全, released: "2026-12-04", commits: 100, license_use: project, deploy: Go 模块，进程内；带进来它的依赖, vulns: none}}
+        - {name: josemmo/Facturae-PHP, project: https://github.com/josemmo/Facturae-PHP, version: v1.8.6, lang: php, license: MIT, fit: {extras: Facturae 电子发票的生成、签名与提交，逐行或整张发票舍入（PRECISION_LINE、PRECISION_INVOICE），recargo de equivalencia, coverage: 西班牙, released: "2026-11-03", commits: 10, license_use: project, deploy: PHP 库，要 PHP 运行时，子进程或服务, vulns: none}, why: 税率由调用方给，自己不带按日期的税率与出处；要 PHP 运行时；计算是同一类事，gobl 在 Go 里进程内做得更全}
+        - {name: ibericode/vat, project: https://github.com/ibericode/vat, version: 2.2.2, lang: php, license: MIT, fit: {extras: 增值税号校验、按日期查欧盟税率（数据来自 ibericode/vat-rates）, coverage: 欧盟成员国, released: "2026-10-20", commits: 23, license_use: project, deploy: PHP 库，要 PHP 运行时, vulns: none}, why: 只查税率与校验税号，不计算、不舍入；税率数据西班牙缺 2012-09-01 以前的期间（见 ibericode/vat-rates）}
+        - {name: dannyvankooten/vat, project: https://github.com/dannyvankooten/vat, version: 1.0.1, lang: go, license: MIT, fit: {extras: 增值税号校验、当前税率, coverage: 欧盟成员国, released: "2023-11-07", commits: 0, license_use: project, deploy: Go 包，税率联网取, vulns: none}, why: 2023 年以后没有提交；只有当前税率，不计算}
+        - {name: Odoo l10n_es, project: https://github.com/odoo/odoo/tree/master/addons/l10n_es, version: none, lang: python, license: LGPL-3.0, fit: {extras: 会计科目、税码、recargo de equivalencia 与申报模型, coverage: 西班牙, released: none, commits: 100, license_use: project, deploy: Odoo 的模块，要整套 Odoo 服务器与 PostgreSQL, vulns: none}, why: 税率是不带日期的税码记录，没有历史与出处；要部署整套 Odoo 与 PostgreSQL 才能算一张单据}
+        - {name: OCA/l10n-spain, project: https://github.com/OCA/l10n-spain, version: none, lang: python, license: AGPL-3.0, fit: {extras: AEAT 的申报模型、SII 与 TicketBAI, coverage: 西班牙, released: none, commits: 100, license_use: none, deploy: Odoo 的模块集，要整套 Odoo, vulns: none}, why: AGPL 不能放进项目；计算用 Odoo 本身的税码，同 Odoo l10n_es}
+        - {name: franzos/world-tax-rs, project: https://github.com/franzos/world-tax-rs, version: v0.5.2, lang: rust, license: MIT, fit: {extras: 各国的销售税率与贸易协定, coverage: 全世界；西班牙 21/10/4, released: "2026-07-02", commits: 4, license_use: project, deploy: Rust crate（world-tax）, vulns: none}, why: 只有当前一套税率（vat_rates.json），没有历史与出处；作者标为 alpha}
+        - {name: FacturaHub-com/facturahub-iva, project: https://github.com/FacturaHub-com/facturahub-iva, version: 0.1.0, lang: typescript, license: MIT, fit: {extras: recargo de equivalencia、IRPF 的预扣与发票分项, coverage: 西班牙, released: none, commits: 3, license_use: project, deploy: npm 包（Node）, vulns: none}, why: 金额用浮点数（src/index.ts 用 Math.round((n+Number.EPSILON)*100)/100）；只有 21/10/4 一套不带日期的税率；GitHub 上没有发布}
+        - {name: facturae (PyPI), project: https://github.com/gisce/facturae, version: 2.2.1, lang: python, license: GPL-3.0, fit: {extras: Facturae 电子发票的 XML 生成, coverage: 西班牙, released: "2026-10-13", commits: 100, license_use: none, deploy: Python 包, vulns: none}, why: GPL-3.0 不能放进项目；只生成 Facturae 的 XML，税额由调用方给，不带税率}
+        - {name: pyvat, project: https://github.com/iconfinder/pyvat, version: 1.3.18, lang: python, license: none, fit: {extras: 增值税号校验与当前税率, coverage: 欧盟成员国, released: "2024-01-25", commits: 0, license_use: none, deploy: Python 包, vulns: none}, why: GitHub 上没有可认出的许可证（NOASSERTION）；2024 年以后没有提交；只有当前税率，不计算}
+        - {name: ZUGFeRD/mustangproject, project: https://github.com/ZUGFeRD/mustangproject, version: core-2.26.0, lang: java, license: Apache-2.0, fit: {extras: Factur-X、ZUGFeRD 与 XRechnung 电子发票的生成与校验, coverage: 德国、法国的电子发票格式, released: "2026-08-25", commits: 100, license_use: project, deploy: Java 库，要 JVM, vulns: none}, why: 没有西班牙的税率，税率由调用方给；要 JVM}
+        - {name: EU TEDB VAT Retrieval Service, project: https://ec.europa.eu/taxation_customs/tedb/ws/VatRetrievalService.wsdl, version: none, lang: none, license: proprietary, fit: {extras: 按日期（situationOn、from、to）查欧盟各国的税率与类别, coverage: 欧盟成员国, released: none, commits: none, license_use: none, deploy: 欧盟委员会的 SOAP 服务，要联网, vulns: none}, why: 只给税率，不计算；运行时联网不合 Gear 的规矩（数据随 Gear 发布）；西班牙的税率以 BOE 原文为准}
+        - {name: AEAT Tipos impositivos de IVA, project: https://sede.agenciatributaria.gob.es/Sede/iva/calculo-iva-repercutido-clientes/tipos-impositivos-iva.html, version: none, lang: none, license: proprietary, fit: {extras: 现行各类商品与服务适用的税率说明, coverage: 西班牙, released: none, commits: none, license_use: none, deploy: AEAT 网站的说明页, vulns: none}, why: 是现行税率的说明页，不计算；税率的出处用 BOE 的法律原文}
     - part: 中国印花税
-      status: 进行中
+      status: 已发布
       country: CN
       data: [taxrules]
       note: 应税凭证与证券交易的印花税：计税依据（调用方算出，合同所列不含增值税的金额、账簿的实收资本与资本公积、证券成交金额，印花税法 第五条）× 印花税税目税率表的税率（中华人民共和国印花税法，2022-07-01 起；证券交易 2023-08-28 起减半，公告2023年第39号），调用方声明的减免（公告2023年第12号 第二条，不含证券交易），四舍五入到分一次。比的是税目与税率是否按日期取对、减半与舍入是否对、是否带出处
@@ -195,11 +248,12 @@ functions:
         sources: [pkg.go.dev, crates.io, PyPI, Maven Central, npm, GitHub, chinatax.gov.cn, kb知识库]
       data_sources: [{for: CN, title: 中华人民共和国印花税法（上海市发展和改革委员会网站的 PDF）与财政部 税务总局公告2023年第39号（存档在 data/taxrules/sources）, url: https://fgw.sh.gov.cn/cmsres/6e/6e0ae5b039b94614b734f9247c9ea53e/3e2664f9a24fdac2bbe6085ba7a3680e.pdf}]
       no_reference: 没有可调用的实现：官方的计算只在电子税务局的申报里；GitHub 与各包索引上搜“印花税”“stamp duty china”没有计算中国印花税的项目。用例的期望值由独立的 Decimal 实现核对
+      rewrite: {condition: flawed, why: 没有可调用的现成实现（只有电子税务局的申报）；自己的实现按日期取转录的税目税率与减免，用例全过}
       candidates:
-        - {own: true, lang: go, cases: 22/22}
-        - {name: 电子税务局, project: https://etax.chinatax.gov.cn/, version: none, lang: none, license: proprietary, fit: {extras: 印花税的申报, coverage: 中国, released: none, commits: 0, license_use: none, deploy: 国家税务总局的网站，没有可调用的接口与可下载的实现, vulns: none}, why: 官方的计算只在申报的网站里，不能调用}
+        - {own: true, lang: go, cases: 22/22, chosen: true, note: 没有可比的候选，不测}
+        - {name: 电子税务局, project: https://etax.chinatax.gov.cn/, version: none, lang: none, license: proprietary, fit: {extras: 印花税的申报, coverage: 中国, released: none, commits: none, license_use: none, deploy: 国家税务总局的网站，没有可调用的接口与可下载的实现, vulns: none}, why: 官方的计算只在申报的网站里，不能调用}
     - part: 中国企业所得税预缴
-      status: 进行中
+      status: 已发布
       country: CN
       data: [taxrules]
       note: 居民企业按月或按季累计预缴企业所得税：累计实际利润（调用方算出，亏损为负）× 计入比例 × 税率，四舍五入到分一次，减去已预缴的；类型由调用方声明：一般 25%（企业所得税法 第四条）、高新技术企业 15%（第二十八条）、小型微利企业减按 25% 计入、按 20%（公告2023年第12号 第三条，300 万元以内，2023–2027 年）。比的是税率与计入比例是否按日期取对、限额与舍入是否对、是否带出处
@@ -213,6 +267,7 @@ functions:
         sources: [pkg.go.dev, crates.io, PyPI, Maven Central, npm, GitHub, chinatax.gov.cn, kb知识库]
       data_sources: [{for: CN, title: 中华人民共和国企业所得税法与财政部 税务总局公告2023年第12号（存档在 data/taxrules/sources）, url: https://www.gov.cn/gongbao/content/2007/content_609907.htm}]
       no_reference: 没有可调用的实现：官方的计算只在电子税务局的预缴申报表里；GitHub 与各包索引上搜“企业所得税 预缴”只有表格模板与文章。用例的期望值由独立的 Decimal 实现核对
+      rewrite: {condition: flawed, why: 没有可调用的现成实现（只有电子税务局的申报）；自己的实现按日期取转录的税率与小型微利企业的优惠，用例全过}
       candidates:
-        - {own: true, lang: go, cases: 12/12}
-        - {name: 电子税务局, project: https://etax.chinatax.gov.cn/, version: none, lang: none, license: proprietary, fit: {extras: 预缴申报表, coverage: 中国, released: none, commits: 0, license_use: none, deploy: 国家税务总局的网站，没有可调用的接口与可下载的实现, vulns: none}, why: 官方的计算只在申报的网站里，不能调用}
+        - {own: true, lang: go, cases: 12/12, chosen: true, note: 没有可比的候选，不测}
+        - {name: 电子税务局, project: https://etax.chinatax.gov.cn/, version: none, lang: none, license: proprietary, fit: {extras: 预缴申报表, coverage: 中国, released: none, commits: none, license_use: none, deploy: 国家税务总局的网站，没有可调用的接口与可下载的实现, vulns: none}, why: 官方的计算只在申报的网站里，不能调用}
