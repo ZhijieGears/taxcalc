@@ -45,3 +45,9 @@ func TestRounding(t *testing.T) {
 		t.Errorf("Rate = %s", got)
 	}
 }
+
+func TestGrossSearchBounds(t *testing.T) {
+	if cent != Dec(unit/100) || limit != Whole(1_000_000_000_000) {
+		t.Errorf("cent %d, limit %d: want a cent and 10^12 in millionths", cent, limit)
+	}
+}

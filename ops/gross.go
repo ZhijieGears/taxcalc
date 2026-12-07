@@ -18,10 +18,9 @@ func grossInvalid(f *fields) gen.GrossFromNetResult {
 	return gen.GrossFromNetResult{Problems: f.sorted(), Rules: []gen.RuleUsed{}}
 }
 
-// gremlins v0.7.0 reports mutants of constant expressions as not covered: every grossFromNet case depends on these.
 const (
-	cent  = Dec(unit / 100)
-	limit = Dec(1_000_000_000_000 * unit)
+	cent  Dec = 10_000
+	limit Dec = 1_000_000_000_000_000_000
 )
 
 var errNoGross = errors.New("no gross below the limit reaches the net")
