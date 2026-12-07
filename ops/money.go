@@ -70,7 +70,7 @@ func (a Dec) Pct(p Dec) (Dec, error) {
 func (a Dec) Div(n int64) Dec {
 	q, r := int64(a)/n, int64(a)%n
 	if 2*abs64(r) >= n {
-		// gremlins v0.7.0 CONDITIONALS_BOUNDARY (a <= 0) equals this: a is not 0 here, its remainder would be 0.
+		// equivalent mutant: CONDITIONALS_BOUNDARY: (a <= 0) a is not 0 here, its remainder would be 0.
 		if a < 0 {
 			q--
 		} else {
@@ -85,8 +85,7 @@ func (a Dec) toCents(b Dec, d uint64) (Dec, error) {
 	if err != nil {
 		return 0, err
 	}
-	// gremlins v0.7.0 CONDITIONALS_BOUNDARY, INVERT_LOGICAL and ARITHMETIC_BASE equal this: the callers pass amounts of
-	// at most 12 integer digits, not negative, times at most 100%, far inside both limits.
+	// equivalent mutant: CONDITIONALS_BOUNDARY, INVERT_LOGICAL, ARITHMETIC_BASE: callers pass at most 12 digits × 100%.
 	if c > math.MaxInt64/(unit/100) || c < math.MinInt64/(unit/100) {
 		return 0, errRange
 	}
@@ -94,11 +93,10 @@ func (a Dec) toCents(b Dec, d uint64) (Dec, error) {
 }
 
 func (a Dec) mulDiv(b Dec, d uint64) (Dec, error) {
-	// gremlins v0.7.0 CONDITIONALS_BOUNDARY (a <= 0, b <= 0) equals this: a zero operand gives 0 either sign.
+	// equivalent mutant: CONDITIONALS_BOUNDARY: (a <= 0, b <= 0) a zero operand gives 0 either sign.
 	neg := (a < 0) != (b < 0)
 	hi, lo := bits.Mul64(magnitude(a), magnitude(b))
-	// gremlins v0.7.0 CONDITIONALS_BOUNDARY (hi > d, q >= math.MaxInt64) equals these: the boundaries need products
-	// near 2^64·d, far beyond 12 integer digits × 100%.
+	// equivalent mutant: CONDITIONALS_BOUNDARY: (hi > d) needs a product near 2^64·d, far beyond 12 digits × 100%.
 	if hi >= d {
 		return 0, errRange
 	}
@@ -106,6 +104,7 @@ func (a Dec) mulDiv(b Dec, d uint64) (Dec, error) {
 	if r >= d-r {
 		q++
 	}
+	// equivalent mutant: CONDITIONALS_BOUNDARY: (q >= math.MaxInt64) needs a product near 2^63·d, far beyond 12 digits × 100%.
 	if q > math.MaxInt64 {
 		return 0, errRange
 	}
@@ -115,8 +114,8 @@ func (a Dec) mulDiv(b Dec, d uint64) (Dec, error) {
 	return Dec(q), nil
 }
 
-// gremlins v0.7.0 CONDITIONALS_BOUNDARY (<= 0) equals magnitude and abs64: 0 gives 0 on either branch.
 func magnitude(d Dec) uint64 {
+	// equivalent mutant: CONDITIONALS_BOUNDARY: (d <= 0) 0 gives 0 on either branch.
 	if d < 0 {
 		return uint64(-(d + 1)) + 1 //nolint:gosec // -(d+1) is not negative for d < 0, even for math.MinInt64
 	}
@@ -124,6 +123,7 @@ func magnitude(d Dec) uint64 {
 }
 
 func abs64(n int64) int64 {
+	// equivalent mutant: CONDITIONALS_BOUNDARY: (n <= 0) 0 gives 0 on either branch.
 	if n < 0 {
 		return -n
 	}
@@ -174,7 +174,7 @@ func pctPctCents(a, p, q Dec) (Dec, error) {
 	n.Mul(n, big.NewInt(int64(q)))
 	d := new(big.Int).Exp(big.NewInt(unit), big.NewInt(3), nil)
 	d.Mul(d, big.NewInt(100))
-	// gremlins v0.7.0 CONDITIONALS_BOUNDARY (<= 0) equals this: a product of 0 gives 0 with either sign.
+	// equivalent mutant: CONDITIONALS_BOUNDARY: (<= 0) a product of 0 gives 0 with either sign.
 	neg := n.Sign() < 0
 	n.Abs(n)
 	c, r := new(big.Int).QuoRem(n, d, new(big.Int))

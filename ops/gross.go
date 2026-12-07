@@ -37,8 +37,7 @@ func smallestGross(segments []segment, target Dec, net func(Dec) (Dec, error)) (
 		if hi == 0 {
 			hi = limit
 		}
-		// gremlins v0.7.0 CONDITIONALS_BOUNDARY (hi <= s.lo) equals this: hi == lo would take two brackets a cent
-		// apart, which no rule has.
+		// equivalent mutant: CONDITIONALS_BOUNDARY: (hi <= s.lo) hi == lo would take two brackets a cent apart, which no rule has.
 		if hi < s.lo {
 			continue
 		}
