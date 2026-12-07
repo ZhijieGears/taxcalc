@@ -15,6 +15,6 @@ func withholdingInvalid(f *fields) gen.WithholdingResult {
 }
 
 func withholdingResult(u *Using, r gen.WithholdingResult) gen.WithholdingResult {
-	r.Valid, r.Problems, r.Rules, r.RulesVersion = true, []gen.ItemProblem{}, u.used, u.rules.Version
+	r.Valid, r.Problems, r.Rules, r.RulesVersion, r.RulesStale = true, []gen.ItemProblem{}, u.used, u.rules.Version, u.rules.Stale
 	return r
 }

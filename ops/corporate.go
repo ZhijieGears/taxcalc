@@ -50,5 +50,6 @@ func corporatePrepayment(rules *Rules, it gen.CorporatePrepaymentItem) gen.Corpo
 		Valid: true, Problems: []gen.ItemProblem{}, Rate: gen.Rate(regime.Rate.Rate()),
 		TaxableIncome: gen.Exact(taxable.Exact()), CumulativeTax: gen.Money(tax.Money()),
 		Balance: gen.Money((tax - prepaid).Money()), Rules: u.used, RulesVersion: rules.Version,
+		RulesStale: rules.Stale,
 	}
 }

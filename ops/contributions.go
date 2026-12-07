@@ -118,7 +118,7 @@ func contributionsES(rules *Rules, it gen.ContributionItem) gen.ContributionResu
 		f.add(ProblemAmount, "remuneration")
 		return contributionsInvalid(f)
 	}
-	r.Valid, r.Problems, r.Rules, r.RulesVersion = true, []gen.ItemProblem{}, u.used, rules.Version
+	r.Valid, r.Problems, r.Rules, r.RulesVersion, r.RulesStale = true, []gen.ItemProblem{}, u.used, rules.Version, rules.Stale
 	return r
 }
 

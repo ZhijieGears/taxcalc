@@ -475,19 +475,24 @@ func (s *AnnualResult) encodeFields(e *jx.Encoder) {
 		e.FieldStart("rules_version")
 		e.Str(s.RulesVersion)
 	}
+	{
+		e.FieldStart("rules_stale")
+		e.Bool(s.RulesStale)
+	}
 }
 
-var jsonFieldsNameOfAnnualResult = [10]string{
-	0: "valid",
-	1: "problems",
-	2: "income_amount",
-	3: "taxable_income",
-	4: "rate",
-	5: "quick_deduction",
-	6: "tax",
-	7: "balance",
-	8: "rules",
-	9: "rules_version",
+var jsonFieldsNameOfAnnualResult = [11]string{
+	0:  "valid",
+	1:  "problems",
+	2:  "income_amount",
+	3:  "taxable_income",
+	4:  "rate",
+	5:  "quick_deduction",
+	6:  "tax",
+	7:  "balance",
+	8:  "rules",
+	9:  "rules_version",
+	10: "rules_stale",
 }
 
 // Decode decodes AnnualResult from json.
@@ -619,6 +624,18 @@ func (s *AnnualResult) Decode(d *jx.Decoder) error {
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"rules_version\"")
 			}
+		case "rules_stale":
+			requiredBitSet[1] |= 1 << 2
+			if err := func() error {
+				v, err := d.Bool()
+				s.RulesStale = bool(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"rules_stale\"")
+			}
 		default:
 			return d.Skip()
 		}
@@ -630,7 +647,7 @@ func (s *AnnualResult) Decode(d *jx.Decoder) error {
 	var failures []validate.FieldError
 	for i, mask := range [2]uint8{
 		0b11111111,
-		0b00000011,
+		0b00000111,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -1752,9 +1769,13 @@ func (s *ContributionResult) encodeFields(e *jx.Encoder) {
 		e.FieldStart("rules_version")
 		e.Str(s.RulesVersion)
 	}
+	{
+		e.FieldStart("rules_stale")
+		e.Bool(s.RulesStale)
+	}
 }
 
-var jsonFieldsNameOfContributionResult = [7]string{
+var jsonFieldsNameOfContributionResult = [8]string{
 	0: "valid",
 	1: "problems",
 	2: "lines",
@@ -1762,6 +1783,7 @@ var jsonFieldsNameOfContributionResult = [7]string{
 	4: "employee",
 	5: "rules",
 	6: "rules_version",
+	7: "rules_stale",
 }
 
 // Decode decodes ContributionResult from json.
@@ -1871,6 +1893,18 @@ func (s *ContributionResult) Decode(d *jx.Decoder) error {
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"rules_version\"")
 			}
+		case "rules_stale":
+			requiredBitSet[0] |= 1 << 7
+			if err := func() error {
+				v, err := d.Bool()
+				s.RulesStale = bool(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"rules_stale\"")
+			}
 		default:
 			return d.Skip()
 		}
@@ -1881,7 +1915,7 @@ func (s *ContributionResult) Decode(d *jx.Decoder) error {
 	// Validate required fields.
 	var failures []validate.FieldError
 	for i, mask := range [1]uint8{
-		0b01111111,
+		0b11111111,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -2244,9 +2278,13 @@ func (s *CorporatePrepaymentResult) encodeFields(e *jx.Encoder) {
 		e.FieldStart("rules_version")
 		e.Str(s.RulesVersion)
 	}
+	{
+		e.FieldStart("rules_stale")
+		e.Bool(s.RulesStale)
+	}
 }
 
-var jsonFieldsNameOfCorporatePrepaymentResult = [8]string{
+var jsonFieldsNameOfCorporatePrepaymentResult = [9]string{
 	0: "valid",
 	1: "problems",
 	2: "rate",
@@ -2255,6 +2293,7 @@ var jsonFieldsNameOfCorporatePrepaymentResult = [8]string{
 	5: "balance",
 	6: "rules",
 	7: "rules_version",
+	8: "rules_stale",
 }
 
 // Decode decodes CorporatePrepaymentResult from json.
@@ -2262,7 +2301,7 @@ func (s *CorporatePrepaymentResult) Decode(d *jx.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode CorporatePrepaymentResult to nil")
 	}
-	var requiredBitSet [1]uint8
+	var requiredBitSet [2]uint8
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
@@ -2366,6 +2405,18 @@ func (s *CorporatePrepaymentResult) Decode(d *jx.Decoder) error {
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"rules_version\"")
 			}
+		case "rules_stale":
+			requiredBitSet[1] |= 1 << 0
+			if err := func() error {
+				v, err := d.Bool()
+				s.RulesStale = bool(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"rules_stale\"")
+			}
 		default:
 			return d.Skip()
 		}
@@ -2375,8 +2426,9 @@ func (s *CorporatePrepaymentResult) Decode(d *jx.Decoder) error {
 	}
 	// Validate required fields.
 	var failures []validate.FieldError
-	for i, mask := range [1]uint8{
+	for i, mask := range [2]uint8{
 		0b11111111,
+		0b00000001,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -3035,9 +3087,13 @@ func (s *GrossFromNetResult) encodeFields(e *jx.Encoder) {
 		e.FieldStart("rules_version")
 		e.Str(s.RulesVersion)
 	}
+	{
+		e.FieldStart("rules_stale")
+		e.Bool(s.RulesStale)
+	}
 }
 
-var jsonFieldsNameOfGrossFromNetResult = [7]string{
+var jsonFieldsNameOfGrossFromNetResult = [8]string{
 	0: "valid",
 	1: "problems",
 	2: "gross",
@@ -3045,6 +3101,7 @@ var jsonFieldsNameOfGrossFromNetResult = [7]string{
 	4: "net",
 	5: "rules",
 	6: "rules_version",
+	7: "rules_stale",
 }
 
 // Decode decodes GrossFromNetResult from json.
@@ -3146,6 +3203,18 @@ func (s *GrossFromNetResult) Decode(d *jx.Decoder) error {
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"rules_version\"")
 			}
+		case "rules_stale":
+			requiredBitSet[0] |= 1 << 7
+			if err := func() error {
+				v, err := d.Bool()
+				s.RulesStale = bool(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"rules_stale\"")
+			}
 		default:
 			return d.Skip()
 		}
@@ -3156,7 +3225,7 @@ func (s *GrossFromNetResult) Decode(d *jx.Decoder) error {
 	// Validate required fields.
 	var failures []validate.FieldError
 	for i, mask := range [1]uint8{
-		0b01111111,
+		0b11111111,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -3652,15 +3721,20 @@ func (s *LevyResult) encodeFields(e *jx.Encoder) {
 		e.FieldStart("rules_version")
 		e.Str(s.RulesVersion)
 	}
+	{
+		e.FieldStart("rules_stale")
+		e.Bool(s.RulesStale)
+	}
 }
 
-var jsonFieldsNameOfLevyResult = [6]string{
+var jsonFieldsNameOfLevyResult = [7]string{
 	0: "valid",
 	1: "problems",
 	2: "rate",
 	3: "amount",
 	4: "rules",
 	5: "rules_version",
+	6: "rules_stale",
 }
 
 // Decode decodes LevyResult from json.
@@ -3752,6 +3826,18 @@ func (s *LevyResult) Decode(d *jx.Decoder) error {
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"rules_version\"")
 			}
+		case "rules_stale":
+			requiredBitSet[0] |= 1 << 6
+			if err := func() error {
+				v, err := d.Bool()
+				s.RulesStale = bool(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"rules_stale\"")
+			}
 		default:
 			return d.Skip()
 		}
@@ -3762,7 +3848,7 @@ func (s *LevyResult) Decode(d *jx.Decoder) error {
 	// Validate required fields.
 	var failures []validate.FieldError
 	for i, mask := range [1]uint8{
-		0b00111111,
+		0b01111111,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -5359,19 +5445,24 @@ func (s *VatResult) encodeFields(e *jx.Encoder) {
 		e.FieldStart("rules_version")
 		e.Str(s.RulesVersion)
 	}
+	{
+		e.FieldStart("rules_stale")
+		e.Bool(s.RulesStale)
+	}
 }
 
-var jsonFieldsNameOfVatResult = [10]string{
-	0: "valid",
-	1: "problems",
-	2: "rounding",
-	3: "lines",
-	4: "by_rate",
-	5: "net",
-	6: "tax",
-	7: "gross",
-	8: "rules",
-	9: "rules_version",
+var jsonFieldsNameOfVatResult = [11]string{
+	0:  "valid",
+	1:  "problems",
+	2:  "rounding",
+	3:  "lines",
+	4:  "by_rate",
+	5:  "net",
+	6:  "tax",
+	7:  "gross",
+	8:  "rules",
+	9:  "rules_version",
+	10: "rules_stale",
 }
 
 // Decode decodes VatResult from json.
@@ -5520,6 +5611,18 @@ func (s *VatResult) Decode(d *jx.Decoder) error {
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"rules_version\"")
 			}
+		case "rules_stale":
+			requiredBitSet[1] |= 1 << 2
+			if err := func() error {
+				v, err := d.Bool()
+				s.RulesStale = bool(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"rules_stale\"")
+			}
 		default:
 			return d.Skip()
 		}
@@ -5531,7 +5634,7 @@ func (s *VatResult) Decode(d *jx.Decoder) error {
 	var failures []validate.FieldError
 	for i, mask := range [2]uint8{
 		0b11111111,
-		0b00000011,
+		0b00000111,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -6164,9 +6267,13 @@ func (s *WithholdingResult) encodeFields(e *jx.Encoder) {
 		e.FieldStart("rules_version")
 		e.Str(s.RulesVersion)
 	}
+	{
+		e.FieldStart("rules_stale")
+		e.Bool(s.RulesStale)
+	}
 }
 
-var jsonFieldsNameOfWithholdingResult = [9]string{
+var jsonFieldsNameOfWithholdingResult = [10]string{
 	0: "valid",
 	1: "problems",
 	2: "tax",
@@ -6176,6 +6283,7 @@ var jsonFieldsNameOfWithholdingResult = [9]string{
 	6: "cumulative_tax",
 	7: "rules",
 	8: "rules_version",
+	9: "rules_stale",
 }
 
 // Decode decodes WithholdingResult from json.
@@ -6299,6 +6407,18 @@ func (s *WithholdingResult) Decode(d *jx.Decoder) error {
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"rules_version\"")
 			}
+		case "rules_stale":
+			requiredBitSet[1] |= 1 << 1
+			if err := func() error {
+				v, err := d.Bool()
+				s.RulesStale = bool(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"rules_stale\"")
+			}
 		default:
 			return d.Skip()
 		}
@@ -6310,7 +6430,7 @@ func (s *WithholdingResult) Decode(d *jx.Decoder) error {
 	var failures []validate.FieldError
 	for i, mask := range [2]uint8{
 		0b11111111,
-		0b00000001,
+		0b00000011,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.

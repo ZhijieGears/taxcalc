@@ -53,7 +53,7 @@ func vat(rules *Rules, mode gen.VatRounding, it gen.VatItem) gen.VatResult {
 	}
 	r := gen.VatResult{
 		Valid: true, Problems: []gen.ItemProblem{}, Rounding: mode, Lines: lines, Rules: u.used,
-		RulesVersion: rules.Version,
+		RulesVersion: rules.Version, RulesStale: rules.Stale,
 	}
 	var net, tax, gross Dec
 	for _, t := range totals {

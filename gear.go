@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"net/http"
 	"strings"
+	"time"
 
 	gearkit "github.com/ZhijieGears/gearkit/go"
 	"github.com/ZhijieGears/gearkit/go/datapack"
@@ -21,12 +22,14 @@ var Manifest []byte
 
 type Gear struct {
 	rules map[string]func() (countryRules, error)
+	now   func() time.Time
 }
 
 // countryRules carries datapack.ErrMissing when the country's package is not installed: its requests answer
 // gear.data_missing, those of the other countries work (launchpad docs/platform/gears.md section 3.3).
 type countryRules struct {
 	r       *ops.Rules
+	pack    *datapack.Pack
 	missing error
 }
 
@@ -44,7 +47,7 @@ func New(dataDir string, c gearkit.Config) (*Gear, *gearkit.Units, error) {
 	if err != nil {
 		return nil, nil, err
 	}
-	g := &Gear{rules: map[string]func() (countryRules, error){}}
+	g := &Gear{rules: map[string]func() (countryRules, error){}, now: time.Now}
 	for _, d := range m.Data {
 		cc, ok := strings.CutPrefix(d.Name, datapack.CountryPackage("taxrules", ""))
 		if !ok {
@@ -59,7 +62,7 @@ func New(dataDir string, c gearkit.Config) (*Gear, *gearkit.Units, error) {
 				return countryRules{}, err
 			}
 			r, err := ops.NewRules(p)
-			return countryRules{r: r}, err
+			return countryRules{r: r, pack: p}, err
 		})
 	}
 	if err := units.Start(); err != nil {
@@ -110,7 +113,9 @@ func country[F any](g *Gear, cc string, calc func(string) (F, bool)) (*ops.Rules
 	if r.missing != nil {
 		return nil, none, r.missing
 	}
-	return r.r, f, nil
+	rules := *r.r
+	rules.Stale = r.pack.Stale(g.now())
+	return &rules, f, nil
 }
 
 func each[V, R any](values []V, f func(V) R) []R {

@@ -533,4 +533,4 @@ func build(calc func(map[string]any) map[string]any, it map[string]any, note, so
 	return c
 }
 
-var echo = []string{"rules", "rules_version"}
+var echo = []string{"rules", "rules_version", "rules_stale"}

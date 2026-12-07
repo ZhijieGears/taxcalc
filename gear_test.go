@@ -2,6 +2,7 @@ package taxcalc
 
 import (
 	"bytes"
+	"context"
 	"encoding/json"
 	"fmt"
 	"io"
@@ -19,12 +20,15 @@ import (
 	"strings"
 	"sync"
 	"testing"
+	"time"
 
 	gearkit "github.com/ZhijieGears/gearkit/go"
+	"github.com/ZhijieGears/gearkit/go/datapack"
 	"github.com/ZhijieGears/gearkit/go/datapack/build"
 	"go.yaml.in/yaml/v4"
 
 	"github.com/ZhijieGears/taxcalc/data"
+	"github.com/ZhijieGears/taxcalc/gen"
 	"github.com/ZhijieGears/taxcalc/internal/buildcache"
 	"github.com/ZhijieGears/taxcalc/internal/casejson"
 )
@@ -529,6 +533,47 @@ func TestSpanishVatAgreesWithGobl(t *testing.T) {
 		mine := map[string]any{"lines": r["lines"], "by_rate": r["by_rate"]}
 		if r["valid"] != true || !casejson.Same(mine, v.Result) {
 			t.Errorf("%v:\n got  %v\n gobl %v", v.Item, r, v.Result)
+		}
+	}
+}
+
+// A package of a source that publishes every Updates may lag behind it once that period has passed since its version
+// (launchpad docs/platform/gears.md section 3.3); every answer says so next to rules_version, and an invalid item, which
+// used no package, says false.
+func TestAnswersSayWhenTheRulesMayBeStale(t *testing.T) {
+	m, err := datapack.ParseManifest(Manifest)
+	if err != nil {
+		t.Fatal(err)
+	}
+	i := slices.IndexFunc(m.Data, func(d datapack.Published) bool { return d.Name == "taxrules-country-ES" })
+	if i < 0 || m.Data[i].Updates != "P1Y" {
+		t.Fatalf("gear.yaml: taxrules-country-ES with updates P1Y, got %+v", m.Data)
+	}
+	retrieved, err := time.Parse("2006.01.02", m.Data[i].Version[:len("2006.01.02")])
+	if err != nil {
+		t.Fatal(err)
+	}
+	g, _, err := New(dataDir(t), gearkit.Config{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	items := []gen.VatItem{
+		{Date: "2026-03-01", Lines: []gen.VatLine{{Category: "general", Amount: "100.00"}}},
+		{Date: "2026-03-01", Lines: []gen.VatLine{{Category: "none", Amount: "100.00"}}},
+	}
+	for _, k := range []struct {
+		on    time.Time
+		stale bool
+	}{{retrieved.AddDate(1, 0, -1), false}, {retrieved.AddDate(1, 0, 0), true}} {
+		g.now = func() time.Time { return k.on }
+		res, err := g.CalculateVat(context.Background(), &gen.VatRequest{Country: "ES", Items: items})
+		if err != nil {
+			t.Fatal(err)
+		}
+		valid, invalid := res.Results[0], res.Results[1]
+		if !valid.Valid || valid.RulesVersion != m.Data[i].Version || valid.RulesStale != k.stale || invalid.Valid || invalid.RulesStale {
+			t.Errorf("on %s: rules_stale %v (version %s) and %v for the invalid item, want %v and false",
+				k.on.Format(time.DateOnly), valid.RulesStale, valid.RulesVersion, invalid.RulesStale, k.stale)
 		}
 	}
 }

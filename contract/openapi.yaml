@@ -11,9 +11,10 @@ info:
 
     Rules, rates, thresholds and bases come from the country's rules package (taxrules-country-<CC>), which carries
     their full history: each item is calculated with the rules in force on its date. Every result lists the rules it
-    used, each with its period and the official documents it was transcribed from, and the version of the package
-    (rules_version). The facts only the caller knows (which deductions a person declared, which preferential policy a
-    company qualifies for, a contribution rate the employer chose) are fields of the item, never assumed.
+    used, each with its period and the official documents it was transcribed from, the version of the package
+    (rules_version) and whether that package may be stale (rules_stale). The facts only the caller knows (which
+    deductions a person declared, which preferential policy a company qualifies for, a contribution rate the employer
+    chose) are fields of the item, never assumed.
 
     Amounts are decimal strings in the currency's major unit with at most two decimals (1234.56), never floating
     point. Rates are percentages as decimal strings (3, 0.05). Intermediate amounts are kept exact; amounts are rounded
@@ -380,7 +381,7 @@ components:
         full_year_deduction: {type: boolean}
     WithholdingResult:
       type: object
-      required: [valid, problems, tax, taxable_income, rate, quick_deduction, cumulative_tax, rules, rules_version]
+      required: [valid, problems, tax, taxable_income, rate, quick_deduction, cumulative_tax, rules, rules_version, rules_stale]
       properties:
         valid: {type: boolean}
         problems:
@@ -397,6 +398,12 @@ components:
           type: array
           items: {$ref: '#/components/schemas/RuleUsed'}
         rules_version: {type: string, description: The version of the rules package used.}
+        rules_stale:
+          type: boolean
+          description: >-
+            Whether the rules package may lag behind its sources: they publish on a schedule (the package's update
+            period, P1Y) and that period has passed since rules_version. The answer is still the package's; a newer
+            package may hold rules this one lacks. False when no package was used (valid false).
     AnnualRequest:
       type: object
       required: [country, items]
@@ -424,7 +431,7 @@ components:
         prepaid: {$ref: '#/components/schemas/Money'}
     AnnualResult:
       type: object
-      required: [valid, problems, income_amount, taxable_income, rate, quick_deduction, tax, balance, rules, rules_version]
+      required: [valid, problems, income_amount, taxable_income, rate, quick_deduction, tax, balance, rules, rules_version, rules_stale]
       properties:
         valid: {type: boolean}
         problems:
@@ -440,6 +447,7 @@ components:
           type: array
           items: {$ref: '#/components/schemas/RuleUsed'}
         rules_version: {type: string}
+        rules_stale: {type: boolean}
     GrossFromNetRequest:
       type: object
       required: [country, items]
@@ -468,7 +476,7 @@ components:
         full_year_deduction: {type: boolean}
     GrossFromNetResult:
       type: object
-      required: [valid, problems, gross, tax, net, rules, rules_version]
+      required: [valid, problems, gross, tax, net, rules, rules_version, rules_stale]
       properties:
         valid: {type: boolean}
         problems:
@@ -481,6 +489,7 @@ components:
           type: array
           items: {$ref: '#/components/schemas/RuleUsed'}
         rules_version: {type: string}
+        rules_stale: {type: boolean}
     VatRequest:
       type: object
       required: [country, items]
@@ -515,7 +524,7 @@ components:
         amount: {$ref: '#/components/schemas/Money'}
     VatResult:
       type: object
-      required: [valid, problems, rounding, lines, by_rate, net, tax, gross, rules, rules_version]
+      required: [valid, problems, rounding, lines, by_rate, net, tax, gross, rules, rules_version, rules_stale]
       properties:
         valid: {type: boolean}
         problems:
@@ -536,6 +545,7 @@ components:
           type: array
           items: {$ref: '#/components/schemas/RuleUsed'}
         rules_version: {type: string}
+        rules_stale: {type: boolean}
     VatLineResult:
       type: object
       required: [rate, net, tax, gross]
@@ -576,7 +586,7 @@ components:
           description: The reliefs the payer qualifies for (see calculateLevies).
     LevyResult:
       type: object
-      required: [valid, problems, rate, amount, rules, rules_version]
+      required: [valid, problems, rate, amount, rules, rules_version, rules_stale]
       properties:
         valid: {type: boolean}
         problems:
@@ -588,6 +598,7 @@ components:
           type: array
           items: {$ref: '#/components/schemas/RuleUsed'}
         rules_version: {type: string}
+        rules_stale: {type: boolean}
     CorporatePrepaymentRequest:
       type: object
       required: [country, items]
@@ -607,7 +618,7 @@ components:
         prepaid: {$ref: '#/components/schemas/Money'}
     CorporatePrepaymentResult:
       type: object
-      required: [valid, problems, rate, taxable_income, cumulative_tax, balance, rules, rules_version]
+      required: [valid, problems, rate, taxable_income, cumulative_tax, balance, rules, rules_version, rules_stale]
       properties:
         valid: {type: boolean}
         problems:
@@ -621,6 +632,7 @@ components:
           type: array
           items: {$ref: '#/components/schemas/RuleUsed'}
         rules_version: {type: string}
+        rules_stale: {type: boolean}
     ContributionRequest:
       type: object
       required: [country, items]
@@ -643,7 +655,7 @@ components:
         work_injury_rate: {$ref: '#/components/schemas/Rate'}
     ContributionResult:
       type: object
-      required: [valid, problems, lines, employer, employee, rules, rules_version]
+      required: [valid, problems, lines, employer, employee, rules, rules_version, rules_stale]
       properties:
         valid: {type: boolean}
         problems:
@@ -658,6 +670,7 @@ components:
           type: array
           items: {$ref: '#/components/schemas/RuleUsed'}
         rules_version: {type: string}
+        rules_stale: {type: boolean}
     ContributionLine:
       type: object
       required: [concept, base, employer_rate, employee_rate, employer, employee]

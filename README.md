@@ -6,8 +6,8 @@
 - 单独运行：`gear-taxcalc serve --socket PATH` 或 `--port N`，有数据时加 `--data DIR`，有模型时加 `--models DIR`，配置用 `--config FILE`；`/healthz`、`/manifest` 与 `Gear-Timeout` 头来自 [gearkit](https://github.com/ZhijieGears/gearkit)。
 - 每个期望值写明出处（launchpad `docs/platform/gears.md` 2.4 节）：每个用例的 `source` 是外部出处的网址（`https://…`：法规或官方的例题、官方计算器的输出、标准的测试向量），或 `reference`（`tests/make/` 的参照实现算出、或 `tests/sources/` 下存的参照输出，两者至少有一个）；实现回显的字段（例如所用规则的版本）列在文件的 `echo` 里，不参与比较。`TestCaseSources` 查每个用例都写了。
 - `tests/make/`：程序生成的用例的生成器与参照实现，一个 Go 的 `main` 包：`go run ./tests/make <目录>` 把它生成的文件按在 `tests/` 下的相对路径（`cases/<操作>.json`、`sources/…`）写进那个目录；`TestGeneratedCasesAreCurrent` 重新生成、逐字节比提交的文件，CI 里随测试一起跑；它不能导入被测的实现（模块里只许 `internal/casejson`），否则写进去的是实现回显。改了生成器后跑 `go run ./tests/make tests` 再提交。没有 `tests/make/` 时这项不跑。
-- 加载单位（数据包、原始文件、模型与从代码或数据建出来的东西）在 `New` 里登记进 `gearkit.Units`，默认启动时加载，配置的 `lazy` 改成第一次用到时（只由项目选）。测试在启动时加载的方式下跑全部用例；懒加载只验证两件事（launchpad `docs/platform/performance.md` 第 2 节）：`gear_test.go` 的 `unitCase` 给每个单位指定一条用到它的用例（文件与 `note`），`TestLazyUnitsLoadOnFirstUse` 在全懒的 Gear 上跑它，再让 8 个请求同时第一次用到它；CI 带 `-race`（`ci.yml` 的 `race: true`）。数据包的构建程序在 `data/`：`go run ./data/build`（用法见 gearkit 的 README）；测试从 `data/taxrules/sources` 的存档现建数据包，`TestPackagesAreTheReleasedOnes` 核对建出的与 `gear.yaml` 列的逐字节相同。
-- 用例的期望值：`tests/make/` 的参照实现由一个看不到实现的子代理照法规原文独立写成（launchpad `docs/platform/gears.md` 2.4 节，算错有后果的 Gear），每个操作至少 3 条官方公布的例题（`source` 是例题的网址，生成器核对参照实现算出的与例题相同）。西班牙增值税另与 invopop/gobl 差分：`bench/vectors` 把它对不含税单据算出的每个税率合计存成 `tests/sources/gobl-vat-es.json`，`TestSpanishVatAgreesWithGobl` 逐条比。所用规则与数据包的版本（`rules`、`rules_version`）是实现回显，列在 `echo` 里。
+- 加载单位（数据包、原始文件、模型与从代码或数据建出来的东西）在 `New` 里登记进 `gearkit.Units`，默认启动时加载，配置的 `lazy` 改成第一次用到时（只由项目选）。测试在启动时加载的方式下跑全部用例；懒加载只验证两件事（launchpad `docs/platform/performance.md` 第 2 节）：`gear_test.go` 的 `unitCase` 给每个单位指定一条用到它的用例（文件与 `note`），`TestLazyUnitsLoadOnFirstUse` 在全懒的 Gear 上跑它，再让 8 个请求同时第一次用到它；CI 带 `-race`（`ci.yml` 的 `race: true`）。数据包的构建程序在 `data/`：`go run ./data/build`（用法见 gearkit 的 README）；测试从 `data/taxrules/sources` 的存档建数据包，按构建读到的内容（`data/`、`gear.yaml`、`go.mod`、`go.sum`）缓存在用户的缓存目录里（`internal/buildcache`），内容不变就不重建；`TestPackagesAreTheReleasedOnes` 核对建出的与 `gear.yaml` 列的逐字节相同。
+- 用例的期望值：`tests/make/` 的参照实现由一个看不到实现的子代理照法规原文独立写成（launchpad `docs/platform/gears.md` 2.4 节，算错有后果的 Gear），每个操作至少 3 条官方公布的例题（`source` 是例题的网址，生成器核对参照实现算出的与例题相同）。西班牙增值税另与 invopop/gobl 差分：`bench/vectors` 把它对不含税单据算出的每个税率合计存成 `tests/sources/gobl-vat-es.json`，`TestSpanishVatAgreesWithGobl` 逐条比。所用规则、数据包的版本与它是否可能过期（`rules`、`rules_version`、`rules_stale`）是实现回显，列在 `echo` 里；`rules_stale` 由 `TestAnswersSayWhenTheRulesMayBeStale` 单独验证。
 
 ## 操作
 
@@ -22,7 +22,7 @@
 | `calculateVat` | 一张单据的各行按类别在当天的税率算增值税，含税或不含税，整张单据或逐行舍入 | CN、ES |
 
 - 每个操作收国家与一批项，按项返回结果；一项算不了是正常的结果（`valid: false` 与问题），不是错误。国家没有规则是 `gear.invalid_request`，规则的数据包没装是 `gear.data_missing`。
-- 规则、税率、门槛与基数都在数据包 `taxrules-country-<CC>`（`data/taxrules.go` 与 `data/taxrules_<cc>.go` 转录，来源存档在 `data/taxrules/sources`）：每条规则带有效期，按项的日期取；结果列出用到的每条规则、它的有效期与出处，以及数据包的版本。构建时核对每份来源里有它的文号，规则里的每个数都出现在它引的来源里，税率表的速算扣除数与门槛、税率相符。
+- 规则、税率、门槛与基数都在数据包 `taxrules-country-<CC>`（`data/taxrules.go` 与 `data/taxrules_<cc>.go` 转录，来源存档在 `data/taxrules/sources`）：每条规则带有效期，按项的日期取；结果列出用到的每条规则、它的有效期与出处，以及数据包的版本与它是否可能过期（`rules_stale`）。数据包带发布周期 `P1Y`：西班牙每年发一部 Orden de cotización 定当年的基数与费率；gearkit 一张表只有一个周期，中国的包也带它（中国的法律与公告没有固定周期，阶段性优惠多在 12 月 31 日到期）。版本日期过了一年，回答里 `rules_stale` 为 true，`/healthz` 列出这个包（仍回 200）。西班牙的包记 `covers: 2026-12-31`（Orden PJC/297/2026 定的是 2026 年）；中国的来源没有写内容管到哪天，不记。构建时核对每份来源里有它的文号，规则里的每个数都出现在它引的来源里，税率表的速算扣除数与门槛、税率相符。
 - 只有调用方知道的事实（申报了哪些扣除、是否适用某项优惠）是项的字段，不替调用方推定。
 - 金额是十进制字符串（最多两位小数），不用浮点；中间结果精确保留，只在结果说明的那一步四舍五入到分；按行开票的税额在哪一步舍入由请求选（`calculateVat` 的 `rounding`），结果写明用了哪种。
 

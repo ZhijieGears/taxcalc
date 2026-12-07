@@ -188,6 +188,7 @@ type AnnualResult struct {
 	Balance        Money         `json:"balance"`
 	Rules          []RuleUsed    `json:"rules"`
 	RulesVersion   string        `json:"rules_version"`
+	RulesStale     bool          `json:"rules_stale"`
 }
 
 // GetValid returns the value of Valid.
@@ -240,6 +241,11 @@ func (s *AnnualResult) GetRulesVersion() string {
 	return s.RulesVersion
 }
 
+// GetRulesStale returns the value of RulesStale.
+func (s *AnnualResult) GetRulesStale() bool {
+	return s.RulesStale
+}
+
 // SetValid sets the value of Valid.
 func (s *AnnualResult) SetValid(val bool) {
 	s.Valid = val
@@ -288,6 +294,11 @@ func (s *AnnualResult) SetRules(val []RuleUsed) {
 // SetRulesVersion sets the value of RulesVersion.
 func (s *AnnualResult) SetRulesVersion(val string) {
 	s.RulesVersion = val
+}
+
+// SetRulesStale sets the value of RulesStale.
+func (s *AnnualResult) SetRulesStale(val bool) {
+	s.RulesStale = val
 }
 
 type AssessIncomeTaxOK struct {
@@ -564,6 +575,7 @@ type ContributionResult struct {
 	Employee     Money              `json:"employee"`
 	Rules        []RuleUsed         `json:"rules"`
 	RulesVersion string             `json:"rules_version"`
+	RulesStale   bool               `json:"rules_stale"`
 }
 
 // GetValid returns the value of Valid.
@@ -601,6 +613,11 @@ func (s *ContributionResult) GetRulesVersion() string {
 	return s.RulesVersion
 }
 
+// GetRulesStale returns the value of RulesStale.
+func (s *ContributionResult) GetRulesStale() bool {
+	return s.RulesStale
+}
+
 // SetValid sets the value of Valid.
 func (s *ContributionResult) SetValid(val bool) {
 	s.Valid = val
@@ -634,6 +651,11 @@ func (s *ContributionResult) SetRules(val []RuleUsed) {
 // SetRulesVersion sets the value of RulesVersion.
 func (s *ContributionResult) SetRulesVersion(val string) {
 	s.RulesVersion = val
+}
+
+// SetRulesStale sets the value of RulesStale.
+func (s *ContributionResult) SetRulesStale(val bool) {
+	s.RulesStale = val
 }
 
 // Ref: #/components/schemas/CorporatePrepaymentItem
@@ -723,6 +745,7 @@ type CorporatePrepaymentResult struct {
 	Balance       Money         `json:"balance"`
 	Rules         []RuleUsed    `json:"rules"`
 	RulesVersion  string        `json:"rules_version"`
+	RulesStale    bool          `json:"rules_stale"`
 }
 
 // GetValid returns the value of Valid.
@@ -765,6 +788,11 @@ func (s *CorporatePrepaymentResult) GetRulesVersion() string {
 	return s.RulesVersion
 }
 
+// GetRulesStale returns the value of RulesStale.
+func (s *CorporatePrepaymentResult) GetRulesStale() bool {
+	return s.RulesStale
+}
+
 // SetValid sets the value of Valid.
 func (s *CorporatePrepaymentResult) SetValid(val bool) {
 	s.Valid = val
@@ -803,6 +831,11 @@ func (s *CorporatePrepaymentResult) SetRules(val []RuleUsed) {
 // SetRulesVersion sets the value of RulesVersion.
 func (s *CorporatePrepaymentResult) SetRulesVersion(val string) {
 	s.RulesVersion = val
+}
+
+// SetRulesStale sets the value of RulesStale.
+func (s *CorporatePrepaymentResult) SetRulesStale(val bool) {
+	s.RulesStale = val
 }
 
 type Exact string
@@ -1004,6 +1037,7 @@ type GrossFromNetResult struct {
 	Net          Money         `json:"net"`
 	Rules        []RuleUsed    `json:"rules"`
 	RulesVersion string        `json:"rules_version"`
+	RulesStale   bool          `json:"rules_stale"`
 }
 
 // GetValid returns the value of Valid.
@@ -1041,6 +1075,11 @@ func (s *GrossFromNetResult) GetRulesVersion() string {
 	return s.RulesVersion
 }
 
+// GetRulesStale returns the value of RulesStale.
+func (s *GrossFromNetResult) GetRulesStale() bool {
+	return s.RulesStale
+}
+
 // SetValid sets the value of Valid.
 func (s *GrossFromNetResult) SetValid(val bool) {
 	s.Valid = val
@@ -1074,6 +1113,11 @@ func (s *GrossFromNetResult) SetRules(val []RuleUsed) {
 // SetRulesVersion sets the value of RulesVersion.
 func (s *GrossFromNetResult) SetRulesVersion(val string) {
 	s.RulesVersion = val
+}
+
+// SetRulesStale sets the value of RulesStale.
+func (s *GrossFromNetResult) SetRulesStale(val bool) {
+	s.RulesStale = val
 }
 
 // Ref: #/components/schemas/ItemProblem
@@ -1201,6 +1245,7 @@ type LevyResult struct {
 	Amount       Money         `json:"amount"`
 	Rules        []RuleUsed    `json:"rules"`
 	RulesVersion string        `json:"rules_version"`
+	RulesStale   bool          `json:"rules_stale"`
 }
 
 // GetValid returns the value of Valid.
@@ -1233,6 +1278,11 @@ func (s *LevyResult) GetRulesVersion() string {
 	return s.RulesVersion
 }
 
+// GetRulesStale returns the value of RulesStale.
+func (s *LevyResult) GetRulesStale() bool {
+	return s.RulesStale
+}
+
 // SetValid sets the value of Valid.
 func (s *LevyResult) SetValid(val bool) {
 	s.Valid = val
@@ -1261,6 +1311,11 @@ func (s *LevyResult) SetRules(val []RuleUsed) {
 // SetRulesVersion sets the value of RulesVersion.
 func (s *LevyResult) SetRulesVersion(val string) {
 	s.RulesVersion = val
+}
+
+// SetRulesStale sets the value of RulesStale.
+func (s *LevyResult) SetRulesStale(val bool) {
+	s.RulesStale = val
 }
 
 type Money string
@@ -1925,6 +1980,7 @@ type VatResult struct {
 	Gross        Money           `json:"gross"`
 	Rules        []RuleUsed      `json:"rules"`
 	RulesVersion string          `json:"rules_version"`
+	RulesStale   bool            `json:"rules_stale"`
 }
 
 // GetValid returns the value of Valid.
@@ -1977,6 +2033,11 @@ func (s *VatResult) GetRulesVersion() string {
 	return s.RulesVersion
 }
 
+// GetRulesStale returns the value of RulesStale.
+func (s *VatResult) GetRulesStale() bool {
+	return s.RulesStale
+}
+
 // SetValid sets the value of Valid.
 func (s *VatResult) SetValid(val bool) {
 	s.Valid = val
@@ -2025,6 +2086,11 @@ func (s *VatResult) SetRules(val []RuleUsed) {
 // SetRulesVersion sets the value of RulesVersion.
 func (s *VatResult) SetRulesVersion(val string) {
 	s.RulesVersion = val
+}
+
+// SetRulesStale sets the value of RulesStale.
+func (s *VatResult) SetRulesStale(val bool) {
+	s.RulesStale = val
 }
 
 // Where the tax is rounded to the cent (see calculateVat).
@@ -2251,6 +2317,11 @@ type WithholdingResult struct {
 	Rules         []RuleUsed `json:"rules"`
 	// The version of the rules package used.
 	RulesVersion string `json:"rules_version"`
+	// Whether the rules package may lag behind its sources: they publish on a schedule (the package's
+	// update period, P1Y) and that period has passed since rules_version. The answer is still the
+	// package's; a newer package may hold rules this one lacks. False when no package was used (valid
+	// false).
+	RulesStale bool `json:"rules_stale"`
 }
 
 // GetValid returns the value of Valid.
@@ -2298,6 +2369,11 @@ func (s *WithholdingResult) GetRulesVersion() string {
 	return s.RulesVersion
 }
 
+// GetRulesStale returns the value of RulesStale.
+func (s *WithholdingResult) GetRulesStale() bool {
+	return s.RulesStale
+}
+
 // SetValid sets the value of Valid.
 func (s *WithholdingResult) SetValid(val bool) {
 	s.Valid = val
@@ -2341,4 +2417,9 @@ func (s *WithholdingResult) SetRules(val []RuleUsed) {
 // SetRulesVersion sets the value of RulesVersion.
 func (s *WithholdingResult) SetRulesVersion(val string) {
 	s.RulesVersion = val
+}
+
+// SetRulesStale sets the value of RulesStale.
+func (s *WithholdingResult) SetRulesStale(val bool) {
+	s.RulesStale = val
 }

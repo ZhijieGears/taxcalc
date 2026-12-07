@@ -76,4 +76,4 @@ var (
 	esLine = map[string]any{"country": "ES", "rounding": "line"}
 )
 
-var echo = []string{"rules", "rules_version"}
+var echo = []string{"rules", "rules_version", "rules_stale"}

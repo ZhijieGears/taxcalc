@@ -75,7 +75,7 @@ func levy(rules *Rules, it gen.LevyItem) gen.LevyResult {
 	}
 	return gen.LevyResult{
 		Valid: true, Problems: []gen.ItemProblem{}, Rate: gen.Rate(rate.Rate()), Amount: gen.Money(amount.Money()),
-		Rules: u.used, RulesVersion: rules.Version,
+		Rules: u.used, RulesVersion: rules.Version, RulesStale: rules.Stale,
 	}
 }
 

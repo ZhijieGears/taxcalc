@@ -3,7 +3,8 @@
  "note": "中国企业所得税按季（月）累计预缴：企业所得税法 第四条、第二十八条、第五十四条与小型微利企业（公告2023年第12号）。期望值来自国家税务总局及其下属税务局的算例（source 为其网址），其余由独立的参照实现按法规计算（source 为 reference）。",
  "echo": [
   "rules",
-  "rules_version"
+  "rules_version",
+  "rules_stale"
  ],
  "cases": [
   {

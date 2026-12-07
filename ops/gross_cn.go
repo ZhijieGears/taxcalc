@@ -78,6 +78,7 @@ func grossCN(rules *Rules, it gen.GrossFromNetItem) gen.GrossFromNetResult {
 	return gen.GrossFromNetResult{
 		Valid: true, Problems: []gen.ItemProblem{}, Gross: gen.Money(g.Money()), Tax: gen.Money(t.Money()),
 		Net: gen.Money((g - deducted - t).Money()), Rules: u.used, RulesVersion: rules.Version,
+		RulesStale: rules.Stale,
 	}
 }
 

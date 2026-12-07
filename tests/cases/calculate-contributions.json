@@ -3,7 +3,8 @@
  "note": "西班牙 Régimen General 的月度社会保险缴费：Orden PJC/178/2025（2025 年）与 Orden PJC/297/2026（2026 年）的 bases、topes 与 tipos，含 mecanismo de equidad intergeneracional 与 cotización adicional de solidaridad。没有找到可用的官方算例，期望值全部由独立的参照实现按两份 Orden 计算（source 为 reference）。",
  "echo": [
   "rules",
-  "rules_version"
+  "rules_version",
+  "rules_stale"
  ],
  "cases": [
   {

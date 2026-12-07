@@ -44,7 +44,7 @@ func assessCN(rules *Rules, it gen.AnnualItem) gen.AnnualResult {
 		f.add(ProblemAmount, "wages")
 		return annualInvalid(f)
 	}
-	r.Valid, r.Problems, r.Rules, r.RulesVersion = true, []gen.ItemProblem{}, u.used, rules.Version
+	r.Valid, r.Problems, r.Rules, r.RulesVersion, r.RulesStale = true, []gen.ItemProblem{}, u.used, rules.Version, rules.Stale
 	return r
 }
 
