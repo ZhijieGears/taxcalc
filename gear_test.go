@@ -25,33 +25,35 @@ import (
 	"go.yaml.in/yaml/v4"
 
 	"github.com/ZhijieGears/taxcalc/data"
+	"github.com/ZhijieGears/taxcalc/internal/buildcache"
 	"github.com/ZhijieGears/taxcalc/internal/casejson"
 )
 
-var packageSources = map[string]string{
-	"taxrules": filepath.Join("data", "taxrules", "sources"),
-}
-
+// builtData holds the data packages built from the sources archived in data/<table>/sources, once per change of what
+// the build reads (internal/buildcache); they are the ones gear.yaml lists (TestPackagesAreTheReleasedOnes), so the
+// tests run on them before a new data version is released (launchpad docs/platform/gears.md section 3.3).
 var builtData string
+
+// dataInputs are what the build reads: the recipes and archived sources in data/, the manifest and the module's
+// versions. data/ imports nothing of ops/, so a mutant of gearcheck -mutate reuses the built packages.
+var dataInputs = []string{"data", "gear.yaml", "go.mod", "go.sum"}
+
+var packages = []string{"taxrules"}
 
 func TestMain(m *testing.M) {
 	os.Exit(func() int {
-		cache, err := os.MkdirTemp("", "taxcalc-cache")
+		var err error
+		builtData, err = buildcache.Dir(".", "data", dataInputs, func(dir string) error {
+			for _, name := range packages {
+				args := []string{"build", name, filepath.Join("data", name, "sources"), dir}
+				if err := build.Run(Manifest, data.Recipes(), args, io.Discard); err != nil {
+					return err
+				}
+			}
+			return nil
+		})
 		if err != nil {
 			panic(err)
-		}
-		defer func() { _ = os.RemoveAll(cache) }()
-		if err := os.Setenv("XDG_CACHE_HOME", cache); err != nil {
-			panic(err)
-		}
-		if builtData, err = os.MkdirTemp("", "taxcalc-data"); err != nil {
-			panic(err)
-		}
-		defer func() { _ = os.RemoveAll(builtData) }()
-		for name, src := range packageSources {
-			if err := build.Run(Manifest, data.Recipes(), []string{"build", name, src, builtData}, io.Discard); err != nil {
-				panic(err)
-			}
 		}
 		return m.Run()
 	}())
@@ -60,7 +62,7 @@ func TestMain(m *testing.M) {
 func dataDir(*testing.T) string { return builtData }
 
 func TestPackagesAreTheReleasedOnes(t *testing.T) {
-	for name := range packageSources {
+	for _, name := range packages {
 		if err := build.Run(Manifest, data.Recipes(), []string{"release", name, builtData}, io.Discard); err != nil {
 			t.Errorf("%s: %v", name, err)
 		}
@@ -167,6 +169,9 @@ func readCases(t *testing.T, path string) caseFile {
 	var f caseFile
 	if err := casejson.Decode(raw, &f); err != nil {
 		t.Fatalf("%s: %v", path, err)
+	}
+	for i, c := range f.Cases {
+		f.Cases[i] = casejson.ForBuild(c)
 	}
 	return f
 }

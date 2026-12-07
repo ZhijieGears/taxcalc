@@ -4,10 +4,10 @@ github.com/LastPossum/kamino v0.0.2 h1:Zry5lS7x7TTU1hzzk3Utnp+rX8kk/wWhuW52Ha9As
 github.com/LastPossum/kamino v0.0.2/go.mod h1:H8Qm+6DGeNOoXk9hHIOEAQWS9nbo0YwK32pC/7REsOE=
 github.com/Masterminds/semver/v3 v3.3.0 h1:B8LGeaivUe71a5qox1ICM/JLl0NqZSW5CHyL+hmvYS0=
 github.com/Masterminds/semver/v3 v3.3.0/go.mod h1:4V+yj/TJE1HU9XfppCwVMZq3I84lprf4nC11bSS5beM=
-github.com/ZhijieGears/devkit/go v0.13.0 h1:vLqOIFKnpYTGJMsWS4T6GWHzSLoXD85zvmBxcDNJl9Q=
-github.com/ZhijieGears/devkit/go v0.13.0/go.mod h1:PP+5/ZLPkJgU3gdPQoIf4XJOVowAGXrJ35RWKHynSG8=
-github.com/ZhijieGears/gearkit/go v0.4.5 h1:Qgbqe8qqG3KNLU0vRYYnber6nUfRzNoyzfJqjBgQsNY=
-github.com/ZhijieGears/gearkit/go v0.4.5/go.mod h1:7ltc2zUQ8sFJIyxahunkOBYz/YnXPehSgrwC6/ch0Wo=
+github.com/ZhijieGears/devkit/go v0.14.1 h1:vf2NoGWhLd+go3FK6VmEFaQqnWts+WfBRA42cflYCic=
+github.com/ZhijieGears/devkit/go v0.14.1/go.mod h1:PP+5/ZLPkJgU3gdPQoIf4XJOVowAGXrJ35RWKHynSG8=
+github.com/ZhijieGears/gearkit/go v0.5.0 h1:ytQDTINzn3u20GTdTqIT7Usn5fs0fU6SKmGIPjy2wq4=
+github.com/ZhijieGears/gearkit/go v0.5.0/go.mod h1:7ltc2zUQ8sFJIyxahunkOBYz/YnXPehSgrwC6/ch0Wo=
 github.com/asaskevich/govalidator v0.0.0-20230301143203-a9d515a09cc2 h1:DklsrG3dyBCFEj5IhUbnKptjxatkF07cF2ak3yi77so=
 github.com/asaskevich/govalidator v0.0.0-20230301143203-a9d515a09cc2/go.mod h1:WaHUgvxTVq04UNunO+XhnAqY/wQc+bxr74GqbsZ/Jqw=
 github.com/bahlo/generic-list-go v0.2.0 h1:5sz/EEAK+ls5wF+NeqDpk5+iNdMDXrh3z3nPnH1Wvgk=

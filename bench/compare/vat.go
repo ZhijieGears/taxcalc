@@ -6,7 +6,7 @@ import (
 	"github.com/ZhijieGears/taxcalc/internal/casejson"
 )
 
-// VatAnswer is the VAT parts' Check (devkit v0.12.8 README, bench conventions) and compares what every candidate
+// VatAnswer is the VAT parts' Check (devkit v0.14.1 README, bench conventions) and compares what every candidate
 // computes: validity, each line's rate and amounts, the totals by rate and of the document. The rules with their
 // sources and the rules version are the Gear's own record and left out, as are the problems' codes (each candidate
 // reports errors its own way).
