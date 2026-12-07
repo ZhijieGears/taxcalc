@@ -12,8 +12,6 @@ import (
 	"github.com/ZhijieGears/taxcalc/gen"
 )
 
-// Rules are a country's rules package read; Stale is set per request by the Gear (datapack.Pack.Stale, gearkit
-// go/v0.5.0), as the answers carry it next to Version.
 type Rules struct {
 	Version string
 	Stale   bool

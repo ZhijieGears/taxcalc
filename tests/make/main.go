@@ -20,7 +20,6 @@ func main() {
 		os.Exit(2)
 	}
 	files := append(iit.Files(), other.Files()...)
-	//nolint:gosec // G703: the directory is the one the developer or TestGeneratedCasesAreCurrent gives
 	if err := os.MkdirAll(filepath.Join(os.Args[1], "cases"), 0o750); err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
@@ -41,5 +40,5 @@ func write(path string, f casefile.File) error {
 	if err := e.Encode(f); err != nil {
 		return err
 	}
-	return os.WriteFile(path, b.Bytes(), 0o600) //nolint:gosec // G703: a file under the directory main was given
+	return os.WriteFile(path, b.Bytes(), 0o600)
 }

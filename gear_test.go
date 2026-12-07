@@ -38,8 +38,6 @@ import (
 // tests run on them before a new data version is released (launchpad docs/platform/gears.md section 3.3).
 var builtData string
 
-// dataInputs are what the build reads: the recipes and archived sources in data/, the manifest and the module's
-// versions. data/ imports nothing of ops/, so a mutant of gearcheck -mutate reuses the built packages.
 var dataInputs = []string{"data", "gear.yaml", "go.mod", "go.sum"}
 
 var packages = []string{"taxrules"}

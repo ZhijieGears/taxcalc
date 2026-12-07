@@ -34,9 +34,6 @@ func Root() string {
 	}
 }
 
-// Rules builds the taxrules-country-<CC> packages from the sources archived in data/taxrules/sources as the tests
-// do, into the same cache keyed by what the build reads (internal/buildcache), maps them as the Gear does and reads
-// each country's rules.
 func Rules(root string) map[string]*ops.Rules {
 	dir, err := buildcache.Dir(root, "data", []string{"data", "gear.yaml", "go.mod", "go.sum"}, func(dir string) error {
 		src := filepath.Join(root, "data", "taxrules", "sources")
