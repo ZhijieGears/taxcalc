@@ -547,6 +547,9 @@ func TestAnswersSayWhenTheRulesMayBeStale(t *testing.T) {
 	if i < 0 || m.Data[i].Updates != "P1Y" {
 		t.Fatalf("gear.yaml: taxrules-country-ES with updates P1Y, got %+v", m.Data)
 	}
+	if cn := slices.IndexFunc(m.Data, func(d datapack.Published) bool { return d.Name == "taxrules-country-CN" }); cn < 0 || m.Data[cn].Updates != "" {
+		t.Fatalf("gear.yaml: taxrules-country-CN without an update period (China publishes on no schedule), got %+v", m.Data)
+	}
 	retrieved, err := time.Parse("2006.01.02", m.Data[i].Version[:len("2006.01.02")])
 	if err != nil {
 		t.Fatal(err)

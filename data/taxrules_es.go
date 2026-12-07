@@ -11,7 +11,8 @@ package data
 // covers is the last day of the year of the latest Orden de cotización transcribed (Orden PJC/297/2026: "para el
 // ejercicio 2026").
 var esRules = countryRules{
-	covers: "2026-12-31",
+	covers:  "2026-12-31",
+	updates: "P1Y",
 	sources: []source{
 		{"es-orden-2025.html", "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-3780", "Orden PJC/178/2025", "Orden PJC/178/2025, de 25 de febrero, normas legales de cotización a la Seguridad Social para 2025 (BOE-A-2025-3780)"},
 		{"es-orden-2026.html", "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296", "Orden PJC/297/2026", "Orden PJC/297/2026, de 30 de marzo, normas legales de cotización a la Seguridad Social para 2026 (BOE-A-2026-7296)"},

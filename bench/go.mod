@@ -6,7 +6,7 @@ replace github.com/ZhijieGears/taxcalc => ../
 
 require (
 	github.com/ZhijieGears/devkit/go v0.14.1
-	github.com/ZhijieGears/gearkit/go v0.5.0
+	github.com/ZhijieGears/gearkit/go v0.5.1
 	github.com/ZhijieGears/taxcalc v0.0.0
 	github.com/invopop/gobl v0.513.0
 )

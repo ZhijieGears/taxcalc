@@ -38,6 +38,7 @@ type countryRules struct {
 	sources []source
 	rules   string
 	covers  string
+	updates string
 }
 
 var countries = map[string]countryRules{"CN": cnRules, "ES": esRules}
@@ -45,12 +46,11 @@ var countries = map[string]countryRules{"CN": cnRules, "ES": esRules}
 // taxrules is split by country (launchpad docs/platform/gears.md section 3.3), each country transcribed from its
 // laws, regulations and tax authority publications. Official documents of state organs are not protected by
 // copyright (中华人民共和国著作权法 第五条; Ley de Propiedad Intelectual, Real Decreto Legislativo 1/1996, artículo 13).
-// Updates is P1Y: Spain sets the contribution bases and rates by an Orden de cotización every year (Orden PJC/178/2025
-// for 2025, Orden PJC/297/2026 for 2026). gearkit go/v0.5.0 takes one period per table, so the CN package carries it
-// as well; China's laws and announcements follow no schedule, though its time-limited reliefs mostly end on 31
-// December (公告2023年第30号 第三条: 执行至2027年12月31日).
+// Spain's package updates P1Y: Spain sets the contribution bases and rates by an Orden de cotización every year
+// (Orden PJC/178/2025 for 2025, Orden PJC/297/2026 for 2026). China's has no period: its laws and announcements
+// follow no schedule, though its time-limited reliefs mostly end on 31 December (公告2023年第30号 第三条:
+// 执行至2027年12月31日).
 var taxrules = build.Recipe{
-	Updates: "P1Y",
 	Sources: func(time.Time) map[string]string {
 		out := map[string]string{}
 		for _, c := range countries {
@@ -67,7 +67,7 @@ var taxrules = build.Recipe{
 		for i, s := range c.sources {
 			files[i] = s.file
 		}
-		return build.Package{License: "public domain", Files: files, Build: func(sources *os.Root, _ []datapack.Source) (datapack.Meta, []datapack.Row, error) {
+		return build.Package{License: "public domain", Updates: c.updates, Files: files, Build: func(sources *os.Root, _ []datapack.Source) (datapack.Meta, []datapack.Row, error) {
 			rows, err := ruleRows(c, sources)
 			return datapack.Meta{Columns: RuleColumns, Keys: map[string][]string{"key": {"key"}}, Covers: c.covers}, rows, err
 		}}

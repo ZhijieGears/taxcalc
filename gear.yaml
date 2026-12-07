@@ -26,11 +26,10 @@ data:
     format: 1
     version: "2026.12.06.3"
     release: https://github.com/ZhijieGears/taxcalc/releases/download/data/taxrules/2026.12.06.3/taxrules-country-CN.gpk
-    size: 16489
-    sha256: b315a532df64f2703a5c73f999fca69d82e7a7bf7518999971433b2d3d8df67a
+    size: 16473
+    sha256: 2fd69829493f5826c2c039e37e571df619eb48f8be5df2db15c2104ba06a28c5
     license: public domain
     attribution: ""
-    updates: P1Y
   - name: taxrules-country-ES
     format: 1
     version: "2026.12.06.3"
